@@ -10,7 +10,7 @@
     "format:check": "prettier --check .",
     "knip": "knip",
     "lint": "eslint",
-    "prepare": "husky || true",
+    "prepare": "husky",
     "start": "next start",
     "types:check": "tsc --noEmit",
     "types:generate": "next typegen"

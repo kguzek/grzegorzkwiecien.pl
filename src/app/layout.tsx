@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { cn } from "@/lib/utils";
+
 import { Navbar } from "@/components/navbar";
+import { cn } from "@/lib/utils";
 
 import "./globals.css";
 
@@ -29,7 +30,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={cn(
-          "flex flex-col antialiased min-h-svh",
+          "flex min-h-svh flex-col antialiased",
           geistSans.variable,
           geistMono.variable,
         )}

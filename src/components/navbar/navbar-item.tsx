@@ -1,5 +1,6 @@
-import { Link } from "@/components/link";
 import type { Route } from "next";
+
+import { Link } from "@/components/link";
 
 export function NavbarItem({ href, label }: { href: Route; label: string }) {
   return (

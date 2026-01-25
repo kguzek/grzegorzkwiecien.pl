@@ -4,7 +4,7 @@ import { Link } from "@/components/link";
 
 export function NavbarItem({ href, label }: { href: Route; label: string }) {
   return (
-    <li>
+    <li className="text-lg">
       <Link href={href}>{label}</Link>
     </li>
   );

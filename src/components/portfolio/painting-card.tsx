@@ -1,0 +1,17 @@
+import Image from "next/image";
+
+import { getImageUrl } from "@/api/get-image-url";
+import type { Painting } from "@/types";
+
+export function PaintingCard({ painting }: { painting: Painting }) {
+  return (
+    <div className="mt-10">
+      <Image
+        src={getImageUrl(painting.image)}
+        alt={painting.description ?? "brak opisu"}
+        width={500}
+        height={500}
+      />
+    </div>
+  );
+}

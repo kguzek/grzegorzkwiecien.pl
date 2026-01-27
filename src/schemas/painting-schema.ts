@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { STATUS_TYPES } from "@/constants";
+
 import { categorySchema } from "./category-schema";
 import { materialSchema } from "./material-schema";
 import { numericSchema } from "./numeric-schema";
@@ -18,4 +20,5 @@ export const paintingSchema = orderedModelSchema.extend({
   paints: z.array(z.object({ Paints_id: paintSchema })),
   category: categorySchema,
   material: materialSchema,
+  status: z.enum(STATUS_TYPES),
 });

@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
 
+import { API_URL } from "@/constants";
+
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
+  images: {
+    remotePatterns: [new URL(`${API_URL}/assets/*`)],
+  },
 };
 
 export default nextConfig;

@@ -7,18 +7,23 @@ export const fetchData = async <T extends z.ZodSchema>({
   endpoint,
   schema,
   fields = [],
-  status = "published",
+  status,
 }: {
   endpoint: string;
   schema: T;
   fields?: string[];
   status?: StatusType;
 }): Promise<z.infer<T>> => {
-  const params = new URLSearchParams({ "filter[status]": status });
+  const params = new URLSearchParams();
+  if (status != null) {
+    params.set("filter[status]", status);
+  }
   if (fields.length > 0) {
     params.set("fields", fields.join(","));
   }
-  const url = `${API_URL}/items/${endpoint}?${params.toString()}`;
+  const search = params.size === 0 ? "" : `?${params.toString()}`;
+  const url = `${API_URL}/items/${endpoint}${search}`;
+  console.log(url);
   const response = await fetch(url);
   if (response.status !== 200) {
     throw new Error(`HTTP Error: ${response.status} ${response.statusText}`);

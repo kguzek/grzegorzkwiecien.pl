@@ -6,10 +6,12 @@ export async function Portfolio() {
   const paintings = await getPaintings();
 
   return (
-    <div>
+    <ul className="flex flex-wrap justify-center gap-10">
       {paintings.map((painting) => (
-        <PaintingCard key={painting.id} painting={painting} />
+        <li key={painting.id}>
+          <PaintingCard painting={painting} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

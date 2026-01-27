@@ -44,6 +44,10 @@ jobs:
         run: pnpm format:check
         if: always()
 
+      - name: Generate types
+        run: pnpm types:generate
+        if: always()
+
       - name: Typecheck
         run: pnpm types:check
         if: always()

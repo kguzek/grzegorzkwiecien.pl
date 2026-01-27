@@ -1,1 +1,1 @@
-export * from "./about-section";
+export * from "./about";

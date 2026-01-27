@@ -1,22 +1,17 @@
-import Image, { StaticImageData } from "next/image";
-import { ReactNode } from "react";
+import Image from "next/image";
 
+import { getImageUrl } from "@/api/get-image-url";
 import { cn } from "@/lib/utils";
+import { AboutSectionData } from "@/types/backend";
 
 import { Heading } from "../heading";
 
 export function AboutSection({
   className,
-  image,
-  alt,
-  heading,
-  children,
+  section,
 }: {
   className?: string;
-  image: StaticImageData;
-  alt: string;
-  heading: string;
-  children: ReactNode;
+  section: AboutSectionData;
 }) {
   return (
     <div
@@ -26,10 +21,21 @@ export function AboutSection({
       )}
     >
       <section className="flex w-min flex-col items-center gap-2 lg:mt-20 lg:gap-4">
-        <Heading heading={heading} className="whitespace-nowrap italic" />
-        <p className="text-center md:text-lg lg:text-xl">{children}</p>
+        <Heading
+          heading={section.heading}
+          className="whitespace-nowrap italic"
+        />
+        <div
+          className="text-center md:text-lg lg:text-xl"
+          dangerouslySetInnerHTML={{ __html: section.content }}
+        />
       </section>
-      <Image src={image} alt={alt} />
+      <Image
+        src={getImageUrl(section.image)}
+        alt={section.imageAlt}
+        width={300}
+        height={500}
+      />
     </div>
   );
 }

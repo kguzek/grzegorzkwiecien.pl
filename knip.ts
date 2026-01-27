@@ -5,7 +5,7 @@ const config: KnipConfig = {
   ignore: [
     "src/components/ui/**", // not all shadcn components are used
   ],
-  ignoreDependencies: [".*prettier.*", ".*eslint.*", "lint-staged"],
+  ignoreDependencies: [".*prettier.*", ".*eslint.*"],
 };
 
 export default config;

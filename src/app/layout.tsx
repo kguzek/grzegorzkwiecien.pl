@@ -28,12 +28,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body
         className={cn(
           cormorantGaramond.variable,
           cagliostro.variable,
-          "flex min-h-svh flex-col font-sans antialiased",
+          "font-sans antialiased",
         )}
       >
         <Navbar />

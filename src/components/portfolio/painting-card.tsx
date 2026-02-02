@@ -9,8 +9,8 @@ export function PaintingCard({ painting }: { painting: Painting }) {
       <Image
         src={getImageUrl(painting.image)}
         alt={painting.description ?? "obraz bez opisu"}
-        width={500}
-        height={500}
+        width={300}
+        height={200}
       />
     </div>
   );

@@ -1,25 +1,17 @@
-import Image from "next/image";
-
-import backgroundImage from "@/assets/background.jpg";
+import { About } from "@/components/about";
+import { Contact } from "@/components/contact/contact";
+import { Hero } from "@/components/hero";
+import { Portfolio } from "@/components/portfolio";
 
 export default function IndexPage() {
   return (
-    <div className="relative flex flex-1">
-      <div className="grid flex-1 place-items-center">
-        <div className="flex flex-col gap-1 max-md:items-center">
-          <h1 className="font-accent mr-4 text-7xl leading-none font-bold italic md:text-[128px]">
-            Portfolio
-          </h1>
-          <h2 className="text-3xl md:ml-24 md:text-6xl lg:ml-48">
-            Grzegorz Kwiecień
-          </h2>
-        </div>
+    <div className="flex min-h-svh flex-col">
+      <Hero />
+      <div className="mt-4 px-4 tracking-tighter md:px-20 lg:px-38">
+        <About />
+        <Portfolio />
+        <Contact />
       </div>
-      <Image
-        src={backgroundImage}
-        alt="painting of clothes"
-        className="absolute inset-0 -z-10 size-full object-cover opacity-50"
-      />
     </div>
   );
 }

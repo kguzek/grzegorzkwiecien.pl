@@ -33,8 +33,9 @@ export function AboutSection({
       <Image
         src={getImageUrl(section.image)}
         alt={section.imageAlt}
-        width={300}
+        width={400}
         height={500}
+        className="object-cover"
       />
     </div>
   );

@@ -33,7 +33,7 @@ export default function RootLayout({
         className={cn(
           cormorantGaramond.variable,
           cagliostro.variable,
-          "font-sans antialiased",
+          "mb-16 font-sans antialiased",
         )}
       >
         <Navbar />

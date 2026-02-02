@@ -5,6 +5,9 @@ on:
     branches: ["main"]
   pull_request:
 
+env:
+  DIRECTUS_PUBLIC_URL: ${{ vars.DIRECTUS_PUBLIC_URL }}
+
 jobs:
   lint:
     runs-on: ubuntu-latest

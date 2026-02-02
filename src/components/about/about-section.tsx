@@ -26,7 +26,7 @@ export function AboutSection({
           className="whitespace-nowrap italic"
         />
         <div
-          className="text-center md:text-lg lg:text-xl"
+          className="md:text-lg lg:text-xl"
           dangerouslySetInnerHTML={{ __html: section.content }}
         />
       </section>

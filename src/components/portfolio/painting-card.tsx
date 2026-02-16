@@ -1,13 +1,12 @@
 import Image from "next/image";
 
-import { getImageUrl } from "@/api/get-image-url";
-import type { Painting } from "@/types";
+import type { PaintingWithUrl } from "@/types";
 
-export function PaintingCard({ painting }: { painting: Painting }) {
+export function PaintingCard({ painting }: { painting: PaintingWithUrl }) {
   return (
     <div className="mt-10">
       <Image
-        src={getImageUrl(painting.image)}
+        src={painting.imageUrl}
         alt={painting.description ?? "obraz bez opisu"}
         width={300}
         height={200}

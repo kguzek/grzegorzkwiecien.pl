@@ -1,7 +1,29 @@
 import type { z } from "zod";
 
 import { API_URL } from "@/constants";
-import { StatusType } from "@/types/backend";
+import { FetchFilters, StatusType } from "@/types/backend";
+
+const setFilterSearchParams = (
+  filters: FetchFilters,
+  params: URLSearchParams,
+  prefix = "filter",
+): URLSearchParams => {
+  for (const [key, value] of Object.entries(filters)) {
+    const paramKey = `${prefix}[${key}]`;
+
+    if (Array.isArray(value)) {
+      for (const v of value) {
+        params.append(`${paramKey}[]`, String(v));
+      }
+    } else if (value != null && typeof value === "object") {
+      setFilterSearchParams(value, params, paramKey);
+    } else if (value !== undefined && value !== null) {
+      params.set(paramKey, String(value));
+    }
+  }
+
+  return params;
+};
 
 export const fetchData = async <T extends z.ZodSchema>({
   endpoint,
@@ -9,12 +31,14 @@ export const fetchData = async <T extends z.ZodSchema>({
   fields = [],
   status,
   options,
+  filters = {},
 }: {
   endpoint: string;
   schema: T;
   fields?: string[];
   status?: StatusType;
   options?: RequestInit;
+  filters?: FetchFilters;
 }): Promise<z.infer<T>> => {
   const params = new URLSearchParams();
   if (status != null) {
@@ -23,6 +47,7 @@ export const fetchData = async <T extends z.ZodSchema>({
   if (fields.length > 0) {
     params.set("fields", fields.join(","));
   }
+  setFilterSearchParams(filters, params);
   const search = params.size === 0 ? "" : `?${params.toString()}`;
   const url = `${API_URL}/items/${endpoint}${search}`;
   console.log(url);

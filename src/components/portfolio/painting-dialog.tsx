@@ -25,7 +25,7 @@ export function PaintingDialog({
   const material = painting?.material.name ?? "nieznany materiał";
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent className="w-fit md:max-w-[unset]">
+      <DialogContent className="w-full sm:w-fit md:max-w-[unset]">
         <DialogHeader>
           <DialogTitle>
             {painting?.description || "Obraz bez opisu"}{" "}
@@ -44,7 +44,8 @@ export function PaintingDialog({
             className="size-full max-h-200 object-contain"
           />
         )}
-        {painting?.id}
+        {painting?.year}
+        {/* {painting?.id} */}
       </DialogContent>
     </Dialog>
   );

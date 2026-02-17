@@ -27,6 +27,7 @@ export function PortfolioCards({
             key={painting.id}
             style={{
               gridRowEnd: `span ${painting.rows || 1}`,
+              // gridColumnEnd: `span ${painting.columns || 1}`,
             }}
           >
             <button

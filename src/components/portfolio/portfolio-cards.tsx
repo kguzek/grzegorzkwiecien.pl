@@ -21,7 +21,7 @@ export function PortfolioCards({
         isOpen={isDialogOpen}
         setIsOpen={setIsDialogOpen}
       />
-      <ul className="grid grid-cols-1 place-items-center gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+      <ul className="grid grid-cols-1 place-items-center gap-4 md:gap-10 lg:grid-cols-2">
         {paintings.map((painting) => (
           <li
             key={painting.id}

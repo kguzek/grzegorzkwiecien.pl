@@ -7,8 +7,8 @@ export function PaintingCard({ painting }: { painting: PaintingWithUrl }) {
     <Image
       src={painting.imageUrl}
       alt={painting.description ?? "obraz bez opisu"}
-      width={300}
-      height={200}
+      width={700}
+      height={400}
     />
   );
 }

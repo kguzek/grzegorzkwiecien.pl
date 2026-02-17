@@ -59,3 +59,5 @@ services:
       ADMIN_PASSWORD: ${DIRECTUS_ADMIN_PASSWORD}
       WEBSOCKETS_ENABLED: "true"
       PUBLIC_URL: ${DIRECTUS_PUBLIC_URL}
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: "http://localhost:3000,https://grzegorzkwiecien.pl,https://malarstwo.grzegorzkwiecien.pl,https://portfolio.grzegorzkwiecien.pl,https://www.grzegorzkwiecien.pl"

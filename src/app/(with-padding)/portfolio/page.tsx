@@ -1,9 +1,5 @@
-import { Portfolio } from "@/components/portfolio";
+import { RedirectType, redirect } from "next/navigation";
 
 export default function PortfolioPage() {
-  return (
-    <main>
-      <Portfolio />
-    </main>
-  );
+  redirect("/portfolio/category/1", RedirectType.replace);
 }

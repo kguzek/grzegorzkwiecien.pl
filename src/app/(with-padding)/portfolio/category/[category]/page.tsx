@@ -1,11 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { getCategories } from "@/api/get-categories";
-import { getPaintings } from "@/api/get-paintings";
-import { Heading } from "@/components/heading";
-import { PageTitle } from "@/components/page-title";
-import { PortfolioCategoryTabs } from "@/components/portfolio/portfolio-category-tabs";
-import { Section } from "@/components/section";
+import { Portfolio } from "@/components/portfolio";
 
 export default async function PortfolioCategoryPage({
   params,
@@ -15,28 +11,16 @@ export default async function PortfolioCategoryPage({
     notFound();
   }
   const categories = await getCategories();
-  const category = categories.find((item) => String(item.id) === categoryId);
-  if (category == null) {
+  const selectedCategory = categories.find(
+    (item) => String(item.id) === categoryId,
+  );
+  if (selectedCategory == null) {
     notFound();
   }
 
-  const paintings = await getPaintings({
-    filters: { category: { id: categoryId } },
-  });
-
   return (
-    <Section id="portfolio">
-      <PageTitle>Portfolio</PageTitle>
-      <Heading
-        heading="Malarstwo"
-        subheading="1990 - 2020"
-        className="mt-2 sm:gap-4 md:gap-10 lg:ml-24 lg:gap-18"
-      />
-      <PortfolioCategoryTabs
-        paintings={paintings}
-        categories={categories}
-        selectedCategory={category}
-      />
-    </Section>
+    <main>
+      <Portfolio categories={categories} selectedCategory={selectedCategory} />
+    </main>
   );
 }

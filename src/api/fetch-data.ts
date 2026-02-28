@@ -50,7 +50,6 @@ export const fetchData = async <T extends z.ZodSchema>({
   setFilterSearchParams(filters, params);
   const search = params.size === 0 ? "" : `?${params.toString()}`;
   const url = `${API_URL}/items/${endpoint}${search}`;
-  console.log(url);
   const response = await fetch(url, {
     ...options,
     headers: { "Content-Type": "application/json", ...options?.headers },

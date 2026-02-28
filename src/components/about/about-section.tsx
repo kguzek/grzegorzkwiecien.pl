@@ -5,13 +5,16 @@ import { cn } from "@/lib/utils";
 import { AboutSectionData } from "@/types/backend";
 
 import { Heading } from "../heading";
+import { SeeMore } from "../see-more";
 
 export function AboutSection({
   className,
   section,
+  showSeeMore = false,
 }: {
   className?: string;
   section: AboutSectionData;
+  showSeeMore?: boolean;
 }) {
   return (
     <div
@@ -29,6 +32,7 @@ export function AboutSection({
           className="md:text-lg lg:text-xl"
           dangerouslySetInnerHTML={{ __html: section.content }}
         />
+        {showSeeMore ? <SeeMore className="self-end" href="/about" /> : null}
       </section>
       <Image
         src={getImageUrl(section.image)}

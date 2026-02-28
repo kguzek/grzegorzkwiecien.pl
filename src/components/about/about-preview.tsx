@@ -11,7 +11,7 @@ export async function AboutPreview() {
       id="about"
       className="mt-4 flex flex-col items-center gap-10 pb-10 md:gap-30 lg:mt-16"
     >
-      <AboutSection section={sections[0]} className="flex-row-reverse" />
+      <AboutSection section={sections[0]} showSeeMore />
     </Section>
   );
 }

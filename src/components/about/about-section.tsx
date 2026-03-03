@@ -6,14 +6,16 @@ import { SeeMore } from "@/components/navigation-links";
 import { cn } from "@/lib/utils";
 import { AboutSectionData } from "@/types/backend";
 
+import { HomepageHeading } from "../homepage";
+
 export function AboutSection({
   className,
   section,
-  showSeeMore = false,
+  isPreview = false,
 }: {
   className?: string;
   section: AboutSectionData;
-  showSeeMore?: boolean;
+  isPreview?: boolean;
 }) {
   return (
     <div
@@ -22,16 +24,26 @@ export function AboutSection({
         className,
       )}
     >
-      <section className="flex w-min flex-col items-center gap-2 lg:mt-20 lg:gap-4">
+      {isPreview ? (
+        <HomepageHeading className="max-lg:mt-5 lg:absolute lg:left-0 lg:mt-10">
+          O Mnie
+        </HomepageHeading>
+      ) : null}
+      <section
+        className={cn(
+          "flex w-min flex-col items-center gap-2 md:gap-4 lg:mt-20 lg:gap-8",
+          { "lg:mt-40": isPreview },
+        )}
+      >
         <Heading
           heading={section.heading}
           className="whitespace-nowrap italic"
         />
         <div
-          className="md:text-lg lg:text-xl"
+          className="text-center font-light md:text-lg lg:text-xl"
           dangerouslySetInnerHTML={{ __html: section.content }}
         />
-        {showSeeMore ? <SeeMore className="self-end" href="/about" /> : null}
+        {isPreview ? <SeeMore className="self-end" href="/about" /> : null}
       </section>
       <Image
         src={getImageUrl(section.image)}

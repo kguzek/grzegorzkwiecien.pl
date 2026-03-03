@@ -42,7 +42,7 @@ export function PortfolioCategoryTabs({
           />
         ))}
         <Bar
-          className="absolute right-0 left-0 w-screen!"
+          className="absolute right-0 left-0 w-full!"
           style={{ zIndex: categories.length - 1 }}
         />
       </nav>

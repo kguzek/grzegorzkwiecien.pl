@@ -1,5 +1,4 @@
 "use client";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import {
   ResponsiveContainer,
@@ -8,7 +7,7 @@ import {
 
 import type { Painting } from "@/types";
 
-import { Button } from "../ui/button";
+import { PortfolioCarouselArrow } from "./portfolio-carousel-arrow";
 import { PortfolioCarouselCard } from "./portfolio-carousel-card";
 
 /** Modified from https://botdanny.github.io/react-stacked-center-carousel */
@@ -36,26 +35,8 @@ export function PortfolioCarousel({ paintings }: { paintings: Painting[] }) {
         }}
       />
       <>
-        <Button
-          variant="outline"
-          className="cursor-pointer"
-          style={{ position: "absolute", top: "40%", left: 10, zIndex: 10 }}
-          onClick={() => {
-            ref.current?.goBack();
-          }}
-        >
-          <ArrowLeft />
-        </Button>
-        <Button
-          variant="outline"
-          className="cursor-pointer"
-          style={{ position: "absolute", top: "40%", right: 10, zIndex: 10 }}
-          onClick={() => {
-            ref.current?.goNext();
-          }}
-        >
-          <ArrowRight />
-        </Button>
+        <PortfolioCarouselArrow direction="left" carouselRef={ref} />
+        <PortfolioCarouselArrow direction="right" carouselRef={ref} />
       </>
     </div>
   );

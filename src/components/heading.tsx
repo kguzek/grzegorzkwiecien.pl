@@ -5,20 +5,25 @@ import { Bar } from "./bar";
 export function Heading({
   heading,
   subheading,
+  thin,
   className,
 }: {
-  heading: string;
+  heading?: string;
   subheading?: string;
+  thin?: boolean;
   className?: string;
 }) {
+  const bar = <Bar thin={thin} />;
   return (
-    <div className={cn("flex items-center gap-2", className)}>
-      <Bar />
+    <header className={cn("flex items-center gap-2 lg:gap-4", className)}>
+      {bar}
       <div className="flex flex-col items-center">
-        <h2 className="text-2xl sm:text-4xl">{heading}</h2>
+        {heading == null ? null : (
+          <h2 className="text-2xl sm:text-4xl">{heading}</h2>
+        )}
         {subheading == null ? null : <h3 className="text-2xl">{subheading}</h3>}
       </div>
-      <Bar />
-    </div>
+      {bar}
+    </header>
   );
 }

@@ -15,8 +15,6 @@ const imagePattern = {
   pathname: "/assets/*",
 };
 
-console.log(imagePattern);
-
 const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {

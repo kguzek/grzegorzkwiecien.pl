@@ -1,26 +1,16 @@
 "use client";
-import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 import { PaintingWithUrl } from "@/types";
-
-import { PaintingCard } from "./painting-card";
-import { PaintingDialog } from "./painting-dialog";
 
 export function PortfolioCards({
   paintings,
 }: {
   paintings: PaintingWithUrl[];
 }) {
-  const [selectedPainting, setSelectedPainting] =
-    useState<PaintingWithUrl | null>(null);
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
   return (
     <>
-      <PaintingDialog
-        painting={selectedPainting}
-        isOpen={isDialogOpen}
-        setIsOpen={setIsDialogOpen}
-      />
       <ul className="grid grid-cols-1 place-items-center gap-4 md:gap-10 lg:grid-cols-2">
         {paintings.map((painting) => (
           <li
@@ -30,15 +20,15 @@ export function PortfolioCards({
               // gridColumnEnd: `span ${painting.columns || 1}`,
             }}
           >
-            <button
-              onClick={() => {
-                setIsDialogOpen(true);
-                setSelectedPainting(painting);
-              }}
-              className="cursor-pointer"
-            >
-              <PaintingCard painting={painting} />
-            </button>
+            <Link href={`/portfolio/painting/${painting.id}`}>
+              <Image
+                alt={painting.description || "obraz bez opisu"}
+                src={painting.imageUrl}
+                width={1600}
+                height={800}
+                className="size-full max-h-200 object-contain"
+              />
+            </Link>
           </li>
         ))}
       </ul>

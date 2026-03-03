@@ -1,11 +1,10 @@
 import Image from "next/image";
 
 import { getImageUrl } from "@/api/get-image-url";
+import { Heading } from "@/components/heading";
+import { SeeMore } from "@/components/navigation-links";
 import { cn } from "@/lib/utils";
 import { AboutSectionData } from "@/types/backend";
-
-import { Heading } from "../heading";
-import { SeeMore } from "../see-more";
 
 export function AboutSection({
   className,

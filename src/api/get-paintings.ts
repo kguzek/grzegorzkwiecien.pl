@@ -1,16 +1,15 @@
 import { z } from "zod";
 
 import { paintingSchema } from "@/schemas/painting-schema";
-import { FetchFilters } from "@/types/backend";
 
 import { fetchData } from "./fetch-data";
+import type { FetchOptions } from "./fetch-data";
 import { getImageUrl } from "./get-image-url";
 
 export const getPaintings = async ({
   imageWidth = 700,
   ...options
-}: {
-  filters: FetchFilters;
+}: FetchOptions & {
   imageWidth?: number;
 }) => {
   const paintings = await fetchData({

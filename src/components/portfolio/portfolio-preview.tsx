@@ -1,21 +1,20 @@
-import Link from "next/link";
+import { getPaintings } from "@/api/get-paintings";
 
+import { SeeMore } from "../navigation-links";
 import { PageTitle } from "../page-title";
 import { Section } from "../section";
-import { Button } from "../ui/button";
-import { WIP } from "../wip";
+import { PortfolioCarousel } from "./portfolio-carousel";
 
-export function PortfolioPreview() {
+export async function PortfolioPreview() {
+  const previewPaintings = await getPaintings({ limit: 10 });
   return (
     <Section
       id="portfolio-preview"
       className="mb-20 flex flex-col items-start gap-4"
     >
       <PageTitle>Portfolio</PageTitle>
-      <WIP />
-      <Button asChild variant="link" className="px-0">
-        <Link href="/portfolio">Pokaż więcej</Link>
-      </Button>
+      <PortfolioCarousel paintings={previewPaintings} />
+      <SeeMore className="ml-auto pr-0" href="/portfolio" />
     </Section>
   );
 }

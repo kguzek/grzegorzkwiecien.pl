@@ -25,6 +25,13 @@ const setFilterSearchParams = (
   return params;
 };
 
+export interface FetchOptions {
+  status?: StatusType;
+  options?: RequestInit;
+  filters?: FetchFilters;
+  limit?: number;
+}
+
 export const fetchData = async <T extends z.ZodSchema>({
   endpoint,
   schema,
@@ -32,13 +39,11 @@ export const fetchData = async <T extends z.ZodSchema>({
   status,
   options,
   filters = {},
-}: {
+  limit,
+}: FetchOptions & {
   endpoint: string;
   schema: T;
   fields?: string[];
-  status?: StatusType;
-  options?: RequestInit;
-  filters?: FetchFilters;
 }): Promise<z.infer<T>> => {
   const params = new URLSearchParams();
   if (status != null) {
@@ -46,6 +51,9 @@ export const fetchData = async <T extends z.ZodSchema>({
   }
   if (fields.length > 0) {
     params.set("fields", fields.join(","));
+  }
+  if (limit != null) {
+    params.set("limit", limit.toString());
   }
   setFilterSearchParams(filters, params);
   const search = params.size === 0 ? "" : `?${params.toString()}`;

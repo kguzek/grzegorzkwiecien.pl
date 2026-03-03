@@ -6,7 +6,13 @@ import { FetchFilters } from "@/types/backend";
 import { fetchData } from "./fetch-data";
 import { getImageUrl } from "./get-image-url";
 
-export const getPaintings = async (options?: { filters: FetchFilters }) => {
+export const getPaintings = async ({
+  imageWidth = 700,
+  ...options
+}: {
+  filters: FetchFilters;
+  imageWidth?: number;
+}) => {
   const paintings = await fetchData({
     endpoint: "Paintings",
     fields: ["*", "category.*", "material.*", "paints.Paints_id.*"],
@@ -15,7 +21,7 @@ export const getPaintings = async (options?: { filters: FetchFilters }) => {
   });
   const paintingsWithUrl = paintings.map((painting) => ({
     ...painting,
-    imageUrl: getImageUrl(painting.image),
+    imageUrl: getImageUrl(painting.image, imageWidth),
   }));
   return paintingsWithUrl;
 };

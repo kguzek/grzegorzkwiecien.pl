@@ -9,9 +9,9 @@ export async function AboutPreview() {
   return (
     <Section
       id="about"
-      className="mt-4 flex flex-col items-center gap-10 pb-10 md:gap-30 lg:mt-16"
+      className="relative mt-4 flex flex-col items-center gap-10 pb-10 md:gap-30 lg:mt-16"
     >
-      <AboutSection section={sections[0]} showSeeMore />
+      <AboutSection section={sections[1]} isPreview />
     </Section>
   );
 }

@@ -20,13 +20,19 @@ export function PortfolioCategoryTabs({
   );
   return (
     <section className="mt-10 flex flex-col gap-10">
-      <nav className="flex items-end">
+      <nav className="flex items-end max-sm:justify-center">
         {categories.map((category, categoryIndex) => (
           <CategoryLink
             key={`category-link-${category.id}`}
             isActive={category.id === selectedCategory.id}
             category={category}
-            className={cn({ "-ml-7": categoryIndex > 0 })}
+            className={cn({
+              "-ml-3": categoryIndex > 0,
+              "rounded-tr-none pr-7 md:pr-13 lg:pr-17":
+                categoryIndex < selectedCategoryIndex,
+              "rounded-tl-none pl-7 md:pl-13 lg:pl-17":
+                categoryIndex > selectedCategoryIndex,
+            })}
             style={{
               // marginLeft: categoryIndex * -18,
               zIndex:

@@ -1,13 +1,13 @@
 import { PageTitle } from "../page-title";
 import { Section } from "../section";
-import { WIP } from "../wip";
 import { ContactDetails } from "./contact-details";
+import { ContactForm } from "./contact-form";
 
 export function Contact() {
   return (
     <Section id="contact">
       <PageTitle>Kontakt</PageTitle>
-      <WIP />
+      <ContactForm />
       <ContactDetails />
     </Section>
   );

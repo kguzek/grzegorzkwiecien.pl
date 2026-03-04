@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cagliostro, Cormorant_Garamond } from "next/font/google";
 
 import { Navbar } from "@/components/navbar";
+import { Providers } from "@/components/providers";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
@@ -36,8 +37,10 @@ export default function RootLayout({
           "mb-16 font-sans antialiased",
         )}
       >
-        <Navbar />
-        {children}
+        <Providers>
+          <Navbar />
+          {children}
+        </Providers>
       </body>
     </html>
   );

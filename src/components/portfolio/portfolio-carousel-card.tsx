@@ -19,8 +19,6 @@ export function PortfolioCarouselCard({
   slideIndex: number;
   swipeTo: (steps: number) => void;
 }) {
-  console.log(slideIndex, dataIndex);
-
   const painting = data[dataIndex % data.length];
   return (
     <div className="h-150 w-full select-none">

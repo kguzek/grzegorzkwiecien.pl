@@ -37,7 +37,7 @@ export function PortfolioCards({
         paintings == null || paintings.length === 0 ? null : (
           <section
             key={`portfolio-subsection-${year}`}
-            className="flex flex-col gap-10 md:gap-24"
+            className="flex flex-col gap-10 md:gap-18"
           >
             <Heading
               subheading={year === UNKNOWN_YEAR ? "Pozostałe" : year}
@@ -48,20 +48,48 @@ export function PortfolioCards({
               {paintings.map((painting) => (
                 <li
                   key={painting.id}
+                  className="flex flex-col gap-2"
                   style={{
                     gridRowEnd: `span ${painting.rows || 1}`,
                     // gridColumnEnd: `span ${painting.columns || 1}`,
                   }}
                 >
-                  <Link href={`/portfolio/painting/${painting.id}`}>
-                    <Image
-                      alt={painting.description || "obraz bez opisu"}
-                      src={painting.imageUrl}
-                      width={1600}
-                      height={800}
-                      className="size-full max-h-200 object-contain"
-                    />
-                  </Link>
+                  <article className="relative size-full">
+                    <h4 className="mb-2 flex gap-2 text-lg md:text-xl lg:mb-4">
+                      Obraz #{painting.id}
+                    </h4>
+                    <Link
+                      href={`/portfolio/painting/${painting.id}`}
+                      className="group size-fit"
+                    >
+                      <Image
+                        alt={painting.description || "obraz bez opisu"}
+                        src={painting.imageUrl}
+                        width={700}
+                        height={600}
+                        className="max-h-200 object-cover transition-opacity group-hover:opacity-50"
+                      />
+                      <div className="absolute inset-0 m-auto size-fit opacity-0 transition-opacity group-hover:opacity-100 md:text-lg">
+                        {painting.description ?? (
+                          <span className="italic">brak opisu</span>
+                        )}
+                        ,{" "}
+                        {painting.year ?? (
+                          <span className="italic">nieznany rok</span>
+                        )}
+                        ,{" "}
+                        {painting.paints.length === 0 ? null : (
+                          <>
+                            {painting.paints
+                              .map((paint) => paint.Paints_id.name)
+                              .join(" + ")}
+                            ,{" "}
+                          </>
+                        )}
+                        {painting.material.name}
+                      </div>
+                    </Link>
+                  </article>
                 </li>
               ))}
             </ul>

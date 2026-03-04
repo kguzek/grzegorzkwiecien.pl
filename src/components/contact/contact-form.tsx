@@ -60,7 +60,7 @@ export function ContactForm() {
           swoją wizję – temat, rozmiar, kolory i wszystkie ważne detale.
           Odpowiem jak najszybciej, aby omówić szczegóły współpracy.
         </FieldDescription>
-        <FieldGroup className="flex-row gap-2 md:gap-4 lg:gap-6">
+        <FieldGroup className="gap-2 md:gap-4 lg:flex-row lg:gap-6">
           <FieldGroup className="gap-[inherit]!">
             <Controller
               name="name"

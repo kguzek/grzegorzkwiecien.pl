@@ -3,6 +3,7 @@ import { Cagliostro, Cormorant_Garamond } from "next/font/google";
 
 import { Navbar } from "@/components/navbar";
 import { Providers } from "@/components/providers";
+import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
@@ -40,6 +41,7 @@ export default function RootLayout({
         <Providers>
           <Navbar />
           {children}
+          <Toaster />
         </Providers>
       </body>
     </html>

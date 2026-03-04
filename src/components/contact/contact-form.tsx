@@ -26,6 +26,8 @@ export function ContactForm() {
   const submit = useMutation({
     mutationKey: ["contact-form-submit"],
     mutationFn: async (values: ContactFormValues) => {
+      console.log("Form submission:", values);
+      form.reset();
       return null;
     },
   });

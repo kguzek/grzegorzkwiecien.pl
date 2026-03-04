@@ -1,13 +1,12 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import { cn } from "@/lib/utils";
-
-import { Heading } from "../heading";
-import { Button } from "../ui/button";
+import { Heading } from "@/components/heading";
+import { Button } from "@/components/ui/button";
 import {
   Field,
   FieldDescription,
@@ -15,18 +14,22 @@ import {
   FieldGroup,
   FieldLegend,
   FieldSet,
-} from "../ui/field";
-import { PhoneInput } from "../ui/phone-input";
-import { Textarea } from "../ui/textarea";
+} from "@/components/ui/field";
+import { PhoneInput } from "@/components/ui/phone-input";
+import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+
 import { contactFormSchema } from "./contact-form-schema";
+import { getEmailOrderUrl } from "./get-email-order-url";
 import { StyledInput } from "./styled-input";
 import type { ContactFormValues } from "./types";
 
 export function ContactForm() {
+  const router = useRouter();
   const submit = useMutation({
     mutationKey: ["contact-form-submit"],
     mutationFn: async (values: ContactFormValues) => {
-      console.log("Form submission:", values);
+      router.push(getEmailOrderUrl(values));
       form.reset();
       return null;
     },

@@ -1,5 +1,6 @@
 // copied from: https://shadcn-phone-input.vercel.app
 // Copyright (c) 2024 Omer Alpi
+import { CommandSeparator } from "cmdk";
 import { CheckIcon, ChevronsUpDown } from "lucide-react";
 import * as React from "react";
 import * as RPNInput from "react-phone-number-input";
@@ -31,6 +32,11 @@ type PhoneInputProps = Omit<
     onChange?: (value: RPNInput.Value) => void;
   };
 
+const SUGGESTED_COUNTRIES: RPNInput.Country[] = ["PL", "GB", "DE"];
+
+const isSuggestedCountry = (value: string | undefined) =>
+  value != null && SUGGESTED_COUNTRIES.includes(value as RPNInput.Country);
+
 const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
   React.forwardRef<React.ElementRef<typeof RPNInput.default>, PhoneInputProps>(
     ({ className, onChange, value, ...props }, ref) => {
@@ -43,6 +49,7 @@ const PhoneInput: React.ForwardRefExoticComponent<PhoneInputProps> =
           inputComponent={InputComponent}
           smartCaret={false}
           value={value || undefined}
+          defaultCountry="PL"
           /**
            * Handles the onChange event.
            *
@@ -94,6 +101,22 @@ const CountrySelect = ({
   const [searchValue, setSearchValue] = React.useState("");
   const [isOpen, setIsOpen] = React.useState(false);
 
+  const [suggestedCountryList, restCountryList] = countryList.reduce<
+    [CountryEntry[], CountryEntry[]]
+  >(
+    (previous, current) => {
+      if (current == null) return previous;
+      const [suggestions, other] = previous;
+
+      if (isSuggestedCountry(current.value)) {
+        return [[...suggestions, current], other];
+      } else {
+        return [suggestions, [...other, current]];
+      }
+    },
+    [[], []],
+  );
+
   return (
     <Popover
       open={isOpen}
@@ -107,7 +130,7 @@ const CountrySelect = ({
         <Button
           type="button"
           variant="outline"
-          className="flex gap-1 rounded-s-lg rounded-e-none border-r-0 px-3 py-6 focus:z-10"
+          className="flex cursor-pointer gap-1 rounded-s-lg rounded-e-none border-r-0 px-3 py-6 focus:z-10"
           disabled={disabled}
         >
           <FlagComponent
@@ -144,8 +167,27 @@ const CountrySelect = ({
           <CommandList>
             <ScrollArea ref={scrollAreaRef} className="h-72">
               <CommandEmpty>No country found.</CommandEmpty>
-              <CommandGroup>
-                {countryList.map(({ value, label }) =>
+              <CommandGroup heading="Sugerowane">
+                {suggestedCountryList
+                  .toSorted((a) =>
+                    SUGGESTED_COUNTRIES.indexOf(a.value as RPNInput.Country),
+                  )
+                  .map(({ value, label }) =>
+                    value ? (
+                      <CountrySelectOption
+                        key={value}
+                        country={value}
+                        countryName={label}
+                        selectedCountry={selectedCountry}
+                        onChange={onChange}
+                        onSelectComplete={() => setIsOpen(false)}
+                      />
+                    ) : null,
+                  )}
+              </CommandGroup>
+              <CommandSeparator />
+              <CommandGroup heading="Pozostałe">
+                {restCountryList.map(({ value, label }) =>
                   value ? (
                     <CountrySelectOption
                       key={value}
@@ -185,7 +227,7 @@ const CountrySelectOption = ({
   };
 
   return (
-    <CommandItem className="gap-2" onSelect={handleSelect}>
+    <CommandItem className="gap-2" onSelect={handleSelect} value={countryName}>
       <FlagComponent country={country} countryName={countryName} />
       <span className="flex-1 text-sm">{countryName}</span>
       <span className="text-foreground/50 text-sm">{`+${RPNInput.getCountryCallingCode(country)}`}</span>

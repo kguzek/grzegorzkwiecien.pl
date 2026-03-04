@@ -8,7 +8,7 @@ import type { NavigationLinkProps } from "./types";
 export function NavigationLink({ className, ...props }: NavigationLinkProps) {
   return (
     <Button variant="link" asChild>
-      <Link className={cn("underline", className)} {...props} />
+      <Link className={cn("pr-0 pl-0 underline", className)} {...props} />
     </Button>
   );
 }

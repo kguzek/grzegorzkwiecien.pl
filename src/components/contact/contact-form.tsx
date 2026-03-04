@@ -63,7 +63,7 @@ export function ContactForm() {
           swoją wizję – temat, rozmiar, kolory i wszystkie ważne detale.
           Odpowiem jak najszybciej, aby omówić szczegóły współpracy.
         </FieldDescription>
-        <FieldGroup className="gap-2 md:gap-4 lg:flex-row lg:gap-6">
+        <FieldGroup className="grid grid-cols-1 gap-2 md:gap-4 lg:grid-cols-2 lg:gap-6">
           <FieldGroup className="gap-[inherit]!">
             <Controller
               name="name"
@@ -121,36 +121,35 @@ export function ContactForm() {
               )}
             />
           </FieldGroup>
-
           <Controller
             name="message"
             control={form.control}
             render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <Textarea
-                  className="border-foreground h-full rounded-xl border-2 lg:p-6"
-                  {...field}
-                  placeholder="Treść"
-                  aria-invalid={fieldState.invalid}
-                />
-                <div className="flex justify-between">
+              <>
+                <Field data-invalid={fieldState.invalid}>
+                  <Textarea
+                    className="border-foreground h-full rounded-xl border-2 lg:p-6"
+                    {...field}
+                    placeholder="Treść"
+                    aria-invalid={fieldState.invalid}
+                  />
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />
                   )}
-                  <div
-                    className={cn("ml-auto", {
-                      "text-destructive": field.value.length > 300,
-                    })}
-                  >
-                    {field.value.length}/300
-                  </div>
+                </Field>
+                <div
+                  className={cn("ml-auto lg:col-span-2", {
+                    "text-destructive": field.value.length > 300,
+                  })}
+                >
+                  {field.value.length}/300
                 </div>
-              </Field>
+              </>
             )}
           />
         </FieldGroup>
         <Button
-          className="bg-foreground cursor-pointer self-end md:rounded-xl md:px-10 md:py-6 lg:text-lg"
+          className="bg-foreground cursor-pointer md:self-end md:rounded-xl md:px-10 md:py-6 lg:text-lg"
           type="submit"
         >
           Wyślij

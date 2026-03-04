@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 
+import { getImageUrl } from "@/api/get-image-url";
 import { getPaintingById } from "@/api/get-painting-by-id";
 import { PaintingPage } from "@/components/portfolio";
+import { SINGLE_PAINTING_SIZE } from "@/components/portfolio/constants";
 
 export default async function SinglePaintingPage({
   params,
@@ -11,5 +13,16 @@ export default async function SinglePaintingPage({
   if (painting == null) {
     notFound();
   }
-  return <PaintingPage painting={painting} />;
+  const previewImageUrl = getImageUrl(
+    painting.image,
+    SINGLE_PAINTING_SIZE.preview,
+  );
+  const fullSizeImageUrl = getImageUrl(painting.image);
+  return (
+    <PaintingPage
+      painting={painting}
+      previewImageUrl={previewImageUrl}
+      fullSizeImageUrl={fullSizeImageUrl}
+    />
+  );
 }

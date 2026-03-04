@@ -7,7 +7,9 @@ import { Section } from "../section";
 import { PortfolioCarousel } from "./portfolio-carousel";
 
 export async function PortfolioPreview() {
-  const previewPaintings = await getPaintings({ limit: 10 });
+  const previewPaintings = await getPaintings({
+    filters: { showInCarousel: true },
+  });
   return (
     <Section
       id="portfolio-preview"
@@ -18,7 +20,7 @@ export async function PortfolioPreview() {
         <Heading heading="Malarstwo" subheading="1990 - 2020" />
       </div>
       <PortfolioCarousel paintings={previewPaintings} />
-      <SeeMore className="ml-auto pr-0" href="/portfolio" />
+      <SeeMore className="ml-auto" href="/portfolio" />
     </Section>
   );
 }

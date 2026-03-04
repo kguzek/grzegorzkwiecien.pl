@@ -19,8 +19,9 @@ export function PortfolioCarousel({ paintings }: { paintings: Painting[] }) {
         carouselRef={ref}
         render={(parentWidth, carouselRef) => {
           let currentVisibleSlide = 5;
-          if (parentWidth <= 1440) currentVisibleSlide = 3;
-          if (parentWidth <= 1080) currentVisibleSlide = 1;
+          // if (parentWidth <= 1440) currentVisibleSlide = 3;
+          // if (parentWidth <= 1080) currentVisibleSlide = 1;
+          if (parentWidth <= 1080) currentVisibleSlide = 3;
           return (
             <StackedCarousel
               ref={carouselRef}

@@ -15,7 +15,12 @@ export function Heading({
 }) {
   const bar = <Bar thin={thin} />;
   return (
-    <header className={cn("flex items-center gap-2 lg:gap-4", className)}>
+    <header
+      className={cn(
+        "flex w-full items-center gap-2 max-sm:justify-center lg:gap-4",
+        className,
+      )}
+    >
       {bar}
       <div className="flex flex-col items-center">
         {heading == null ? null : (

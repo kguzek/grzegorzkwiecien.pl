@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { PaintingWithUrl } from "@/types";
 
 import { NavigationLink } from "../navigation-links";
+import { PortfolioCard } from "./portfolio-card";
 
 /** Modified from https://botdanny.github.io/react-stacked-center-carousel */
 export function PortfolioCarouselCard({
@@ -31,24 +32,15 @@ export function PortfolioCarouselCard({
             swipeTo(slideIndex);
           }}
         >
-          <Image
-            className="size-full rounded-none object-cover"
+          <PortfolioCard
+            painting={painting}
+            className="size-full rounded-none"
             width={300}
             height={500}
-            alt={painting.description || "brak opisu obrazu"}
             draggable={false}
-            src={painting.imageUrl}
+            isLink={isCenterSlide}
           />
         </button>
-        <div className="flex items-center gap-2">
-          <NavigationLink href={`/portfolio/painting/${painting.id}`}>
-            Obraz #{painting.id}
-          </NavigationLink>
-          <Dot />
-          <NavigationLink href={`/portfolio/category/${painting.category.id}`}>
-            {painting.category.name}
-          </NavigationLink>
-        </div>
       </div>
     </div>
   );

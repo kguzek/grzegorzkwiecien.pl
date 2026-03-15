@@ -55,9 +55,6 @@ export function PortfolioCards({
                   }}
                 >
                   <article className="relative size-full">
-                    <h4 className="mb-2 flex gap-2 text-lg md:text-xl lg:mb-4">
-                      Obraz #{painting.id}
-                    </h4>
                     <Link
                       href={`/portfolio/painting/${painting.id}`}
                       className="group size-fit"

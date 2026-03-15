@@ -6,7 +6,7 @@ export function PageTitle({ className, ...props }: ComponentProps<"h1">) {
   return (
     <h1
       className={cn(
-        "font-accent text-6xl font-semibold italic lg:text-[96px]",
+        "font-accent text-6xl font-semibold italic max-sm:text-center lg:text-[96px]",
         className,
       )}
       {...props}

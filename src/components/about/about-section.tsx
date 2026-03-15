@@ -40,7 +40,7 @@ export function AboutSection({
           className="whitespace-nowrap italic"
         />
         <div
-          className="text-center font-light md:text-lg lg:text-xl"
+          className="font-light md:text-lg lg:text-xl"
           dangerouslySetInnerHTML={{ __html: section.content }}
         />
         {isPreview ? <SeeMore className="self-end" href="/about" /> : null}

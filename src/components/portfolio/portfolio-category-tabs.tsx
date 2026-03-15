@@ -28,9 +28,9 @@ export function PortfolioCategoryTabs({
             category={category}
             className={cn({
               "-ml-3": categoryIndex > 0,
-              "rounded-tr-none pr-7 md:pr-13 lg:pr-17":
+              "rounded-tr-none pr-5 md:pr-13 lg:pr-17":
                 categoryIndex < selectedCategoryIndex,
-              "rounded-tl-none pl-7 md:pl-13 lg:pl-17":
+              "rounded-tl-none pl-5 md:pl-13 lg:pl-17":
                 categoryIndex > selectedCategoryIndex,
             })}
             style={{

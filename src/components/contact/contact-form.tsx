@@ -54,8 +54,8 @@ export function ContactForm() {
         }),
       )}
     >
-      <FieldSet>
-        <FieldLegend className="my-10">
+      <FieldSet className="w-full">
+        <FieldLegend className="my-10 w-full">
           <Heading heading="Zamów obraz" />
         </FieldLegend>
         <FieldDescription className="max-w-lg text-center text-lg">

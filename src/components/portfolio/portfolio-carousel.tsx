@@ -1,4 +1,5 @@
 "use client";
+import type { ComponentProps } from "react";
 import { useRef } from "react";
 import {
   ResponsiveContainer,
@@ -13,20 +14,28 @@ import { PortfolioCarouselCard } from "./portfolio-carousel-card";
 const MINIMUM_SLIDE_WIDTH = 200;
 
 /** Modified from https://botdanny.github.io/react-stacked-center-carousel */
-export function PortfolioCarousel({ paintings }: { paintings: Painting[] }) {
-  const ref = useRef<StackedCarousel>(undefined);
+export function PortfolioCarousel({
+  paintings,
+  onActiveSlideChange,
+}: {
+  paintings: Painting[];
+  onActiveSlideChange: ComponentProps<
+    typeof StackedCarousel
+  >["onActiveSlideChange"];
+}) {
+  const carouselRef = useRef<StackedCarousel>(undefined);
   return (
-    <div style={{ width: "100%", position: "relative" }}>
+    <div className="w-full sm:relative">
       <ResponsiveContainer
-        carouselRef={ref}
-        render={(parentWidth, carouselRef) => {
+        carouselRef={carouselRef}
+        render={(parentWidth, carouselRefInner) => {
           let currentVisibleSlide = 5;
           // if (parentWidth <= 1440) currentVisibleSlide = 3;
           // if (parentWidth <= 1080) currentVisibleSlide = 1;
           if (parentWidth <= 1080) currentVisibleSlide = 3;
           return (
             <StackedCarousel
-              ref={carouselRef}
+              ref={carouselRefInner}
               slideComponent={PortfolioCarouselCard}
               slideWidth={
                 parentWidth < MINIMUM_SLIDE_WIDTH
@@ -39,14 +48,13 @@ export function PortfolioCarousel({ paintings }: { paintings: Painting[] }) {
               data={paintings}
               currentVisibleSlide={currentVisibleSlide}
               maxVisibleSlide={5}
+              onActiveSlideChange={onActiveSlideChange}
             />
           );
         }}
       />
-      <>
-        <PortfolioCarouselArrow direction="left" carouselRef={ref} />
-        <PortfolioCarouselArrow direction="right" carouselRef={ref} />
-      </>
+      <PortfolioCarouselArrow direction="left" carouselRef={carouselRef} />
+      <PortfolioCarouselArrow direction="right" carouselRef={carouselRef} />
     </div>
   );
 }

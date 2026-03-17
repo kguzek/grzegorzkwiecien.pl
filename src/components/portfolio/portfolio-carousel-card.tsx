@@ -34,7 +34,8 @@ export function PortfolioCarouselCard({
             width={300}
             height={500}
             draggable={false}
-            isLink={isCenterSlide}
+            isLink={false}
+            isHoverable={false}
           />
         </button>
       </div>

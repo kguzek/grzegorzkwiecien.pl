@@ -1,5 +1,6 @@
 "use client";
 
+import { getPaintingTitle } from "@/lib/get-painting-title";
 import { PaintingWithUrl } from "@/types";
 
 import { Heading } from "../heading";
@@ -53,6 +54,9 @@ export function PortfolioCards({
                     // gridColumnEnd: `span ${painting.columns || 1}`,
                   }}
                 >
+                  <h4 className="my-4 text-lg sm:text-2xl">
+                    {getPaintingTitle(painting)}
+                  </h4>
                   <PortfolioCard
                     painting={painting}
                     className="max-h-200"

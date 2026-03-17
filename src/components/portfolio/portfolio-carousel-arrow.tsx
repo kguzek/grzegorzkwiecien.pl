@@ -17,10 +17,8 @@ export function PortfolioCarouselArrow({
     <Button
       variant="ghost"
       className={cn(
-        "absolute top-2/5 z-10 size-20 cursor-pointer hover:bg-transparent",
-        direction === "left"
-          ? "-left-10 sm:left-2.5"
-          : "-right-10 sm:right-2.5",
+        "absolute z-10 size-20 cursor-pointer hover:bg-transparent max-sm:-mt-64 max-sm:px-0! sm:top-2/5",
+        direction === "left" ? "left-0 sm:left-2.5" : "right-0 sm:right-2.5",
       )}
       onClick={() => {
         const carousel = carouselRef.current;
@@ -34,7 +32,7 @@ export function PortfolioCarouselArrow({
         }
       }}
     >
-      <Icon className="size-full" />
+      <Icon className="size-16" />
     </Button>
   );
 }

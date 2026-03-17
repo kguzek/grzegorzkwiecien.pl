@@ -3,6 +3,7 @@ import type { RefObject } from "react";
 import type { StackedCarousel } from "react-stacked-center-carousel";
 
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export function PortfolioCarouselArrow({
   direction,
@@ -15,8 +16,10 @@ export function PortfolioCarouselArrow({
   return (
     <Button
       variant="ghost"
-      className="size-20 cursor-pointer hover:bg-transparent"
-      style={{ position: "absolute", top: "40%", [direction]: 10, zIndex: 10 }}
+      className={cn(
+        "absolute z-10 size-20 cursor-pointer hover:bg-transparent max-sm:-mt-64 max-sm:px-0! sm:top-2/5",
+        direction === "left" ? "left-0 sm:left-2.5" : "right-0 sm:right-2.5",
+      )}
       onClick={() => {
         const carousel = carouselRef.current;
         if (carousel == null) {
@@ -29,7 +32,7 @@ export function PortfolioCarouselArrow({
         }
       }}
     >
-      <Icon className="size-full" />
+      <Icon className="size-16" />
     </Button>
   );
 }

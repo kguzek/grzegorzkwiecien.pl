@@ -2,9 +2,8 @@ import { getPaintings } from "@/api/get-paintings";
 
 import { Heading } from "../heading";
 import { HomepageHeading } from "../homepage";
-import { SeeMore } from "../navigation-links";
 import { Section } from "../section";
-import { PortfolioCarousel } from "./portfolio-carousel";
+import { PortfolioPreviewContent } from "./portfolio-preview-content";
 
 export async function PortfolioPreview() {
   const previewPaintings = await getPaintings({
@@ -19,8 +18,7 @@ export async function PortfolioPreview() {
         <HomepageHeading>Portfolio</HomepageHeading>
         <Heading heading="Malarstwo" subheading="1990 - 2020" />
       </div>
-      <PortfolioCarousel paintings={previewPaintings} />
-      <SeeMore className="ml-auto" href="/portfolio" />
+      <PortfolioPreviewContent paintings={previewPaintings} />
     </Section>
   );
 }

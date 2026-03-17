@@ -1,9 +1,5 @@
-import { Dot } from "lucide-react";
-import Image from "next/image";
-
 import type { PaintingWithUrl } from "@/types";
 
-import { NavigationLink } from "../navigation-links";
 import { PortfolioCard } from "./portfolio-card";
 
 /** Modified from https://botdanny.github.io/react-stacked-center-carousel */
@@ -22,7 +18,7 @@ export function PortfolioCarouselCard({
 }) {
   const painting = data[dataIndex % data.length];
   return (
-    <div className="h-150 w-full select-none">
+    <div className="h-100 w-full select-none sm:h-150">
       <div className="size-full">
         <button
           className="h-11/12 w-full not-disabled:cursor-pointer"

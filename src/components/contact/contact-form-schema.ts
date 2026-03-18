@@ -8,7 +8,7 @@ export const contactFormSchema = z.object({
   name: requiredStringSchema,
   email: z.email({ message: "Nieprawidłowy adres email" }),
   phone: requiredStringSchema,
-  message: requiredStringSchema
+  content: requiredStringSchema
     .min(20, {
       message: "Należy wpisać co najmniej 20 znaków",
     })

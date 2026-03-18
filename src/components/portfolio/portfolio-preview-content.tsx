@@ -25,7 +25,7 @@ export function PortfolioPreviewContent({
           setActiveSlideIndex(slideIndex);
         }}
       />
-      <SeeMore className="ml-auto" href={seeMoreHref} label={seeMoreLabel} />
+      <SeeMore className="mx-auto" href={seeMoreHref} label={seeMoreLabel} />
     </>
   );
 }

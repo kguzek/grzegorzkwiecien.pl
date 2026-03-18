@@ -1,5 +1,4 @@
-// TODO: change
 export const CONTACT_DETAILS = {
-  email: "contact@grzegorzkwiecien.pl",
-  phone: "+48 123 456 789",
+  email: "grzegorzkwiecienmalarstwo@gmail.com",
+  phone: "+48 535 564 556",
 };

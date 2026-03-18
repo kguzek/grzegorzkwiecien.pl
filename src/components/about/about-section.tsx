@@ -51,6 +51,7 @@ export function AboutSection({
         width={400}
         height={500}
         className="object-cover"
+        preload={!isPreview}
       />
     </div>
   );

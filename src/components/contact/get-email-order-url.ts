@@ -10,6 +10,6 @@ export const getEmailOrderUrl = (values: ContactFormValues) => {
     `Nr telefonu: ${values.phone}`,
   ].join("\n");
   return encodeURI(
-    `mailto:${CONTACT_DETAILS.email}?subject=${subject}&body=${values.message}\n\n${footer}`,
+    `mailto:${CONTACT_DETAILS.email}?subject=${subject}&body=${values.content}\n\n${footer}`,
   );
 };

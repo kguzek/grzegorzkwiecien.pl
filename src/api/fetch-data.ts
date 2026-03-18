@@ -32,7 +32,17 @@ export interface FetchOptions {
   limit?: number;
 }
 
-export const fetchData = async <T extends z.ZodSchema>({
+interface FetchArgs extends FetchOptions {
+  endpoint: string;
+  fields?: string[];
+}
+
+export function fetchData<T extends z.ZodSchema>(
+  args: FetchArgs & { schema: T },
+): Promise<z.infer<T>>;
+export function fetchData(args: FetchArgs): Promise<null>;
+
+export async function fetchData({
   endpoint,
   schema,
   fields = [],
@@ -40,11 +50,9 @@ export const fetchData = async <T extends z.ZodSchema>({
   options,
   filters = {},
   limit,
-}: FetchOptions & {
-  endpoint: string;
-  schema: T;
-  fields?: string[];
-}): Promise<z.infer<T>> => {
+}: FetchArgs & {
+  schema?: z.ZodSchema;
+}) {
   const params = new URLSearchParams();
   if (status != null) {
     params.set("filter[status]", status);
@@ -63,10 +71,13 @@ export const fetchData = async <T extends z.ZodSchema>({
     headers: { "Content-Type": "application/json", ...options?.headers },
     next: { revalidate: 300 },
   });
-  if (response.status !== 200) {
+  if (response.status < 200 || response.status > 299) {
     throw new Error(`HTTP Error: ${response.status} ${response.statusText}`);
+  }
+  if (schema == null) {
+    return null;
   }
   const { data } = await response.json();
   const result = schema.parse(data);
   return result;
-};
+}

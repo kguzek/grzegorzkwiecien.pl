@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -26,7 +25,6 @@ import { StyledInput } from "./styled-input";
 import type { ContactFormValues } from "./types";
 
 export function ContactForm() {
-  const router = useRouter();
   const submit = useMutation({
     mutationKey: ["contact-form-submit"],
     mutationFn: async (values: ContactFormValues) => {

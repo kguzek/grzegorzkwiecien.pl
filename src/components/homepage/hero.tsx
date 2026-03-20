@@ -12,7 +12,7 @@ export function Hero() {
           <span className="font-accent mr-4 text-7xl leading-none font-bold italic md:text-[128px]">
             Malarstwo
           </span>
-          <span className="text-3xl md:ml-24 md:text-6xl lg:ml-48">
+          <span className="text-3xl font-[550] md:ml-24 md:text-6xl lg:ml-48">
             Grzegorz Kwiecień
           </span>
         </h1>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cagliostro, Cormorant_Garamond } from "next/font/google";
+import localFont from "next/font/local";
 
 import { Navbar } from "@/components/navbar";
 import { Providers } from "@/components/providers";
@@ -7,6 +8,19 @@ import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
+
+const ysabeauOffice = localFont({
+  src: [
+    {
+      path: "./fonts/YsabeauOffice-VariableFont_wght.ttf",
+      style: "normal",
+    },
+    {
+      path: "./fonts/YsabeauOffice-Italic-VariableFont_wght.ttf",
+      style: "italic",
+    },
+  ],
+});
 
 const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-cormorant-garamond",
@@ -35,6 +49,7 @@ export default function RootLayout({
         className={cn(
           cormorantGaramond.variable,
           cagliostro.variable,
+          ysabeauOffice.className,
           "mb-16 font-sans antialiased",
         )}
       >

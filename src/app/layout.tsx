@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cagliostro, Cormorant_Garamond } from "next/font/google";
 import localFont from "next/font/local";
 
+import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { Providers } from "@/components/providers";
 import { Toaster } from "@/components/ui/sonner";
@@ -56,6 +57,7 @@ export default function RootLayout({
         <Providers>
           <Navbar />
           {children}
+          <Footer />
           <Toaster />
         </Providers>
       </body>

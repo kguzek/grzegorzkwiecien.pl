@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
+import { useSearchParams } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -18,6 +19,7 @@ import {
 } from "@/components/ui/field";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { Textarea } from "@/components/ui/textarea";
+import { getPaintingTitle } from "@/lib/get-painting-title";
 import { cn } from "@/lib/utils";
 
 import { contactFormSchema } from "./contact-form-schema";
@@ -33,6 +35,21 @@ export function ContactForm() {
       return null;
     },
   });
+  const searchParams = useSearchParams();
+
+  const prefillPaintingId = searchParams.get("paintingId");
+  const prefillPaintingTitle = searchParams.get("paintingTitle") ?? "";
+  const prefillPainting =
+    prefillPaintingId == null
+      ? null
+      : {
+          id: prefillPaintingId,
+          description: prefillPaintingTitle ?? undefined,
+        };
+  const defaultContent =
+    prefillPainting == null
+      ? ""
+      : `Zapytanie dotyczące obrazu: ${prefillPaintingId} (${getPaintingTitle(prefillPainting, false)}): `;
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -40,7 +57,7 @@ export function ContactForm() {
       name: "",
       email: "",
       phone: "",
-      content: "",
+      content: defaultContent,
     },
   });
   return (

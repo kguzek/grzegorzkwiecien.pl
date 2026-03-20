@@ -50,7 +50,7 @@ export default function RootLayout({
           cormorantGaramond.variable,
           cagliostro.variable,
           ysabeauOffice.className,
-          "mb-16 font-sans antialiased",
+          "mb-16 font-sans font-[550] antialiased",
         )}
       >
         <Providers>

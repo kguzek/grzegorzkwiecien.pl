@@ -24,7 +24,7 @@ export function Heading({
       {bar}
       <div className="flex flex-col items-center">
         {heading == null ? null : (
-          <h2 className="text-2xl sm:text-4xl">{heading}</h2>
+          <h2 className="text-2xl font-semibold sm:text-4xl">{heading}</h2>
         )}
         {subheading == null ? null : <h3 className="text-2xl">{subheading}</h3>}
       </div>

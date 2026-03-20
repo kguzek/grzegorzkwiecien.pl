@@ -54,7 +54,7 @@ export function PortfolioCards({
                     // gridColumnEnd: `span ${painting.columns || 1}`,
                   }}
                 >
-                  <h4 className="my-4 text-lg sm:text-2xl">
+                  <h4 className="my-4 text-center text-lg font-medium sm:text-2xl">
                     {getPaintingTitle(painting)}
                   </h4>
                   <PortfolioCard

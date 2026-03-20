@@ -34,7 +34,7 @@ export function PaintingPage({
     paintingId: painting.id.toString(),
     paintingTitle: painting.description ?? "",
   });
-  const orderUrl = `/contact?${orderParams.toString()}`;
+  const orderUrl = `/contact?${orderParams.toString()}` as const;
 
   return (
     <article className="flex flex-col gap-10">

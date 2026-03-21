@@ -11,12 +11,12 @@ export function Footer() {
   return (
     <footer className="mt-10 w-full">
       <Bar full />
-      <PaddingWrapper className="flex flex-col gap-2 pt-4 font-normal">
+      <PaddingWrapper className="flex flex-col gap-2 pt-4 font-normal max-sm:text-center sm:pl-20">
         <h3 className="text-xl font-semibold lg:text-3xl">Grzegorz Kwiecień</h3>
-        <div className="grid w-full grid-cols-1 justify-between gap-4 sm:grid-cols-2 md:grid-cols-[3fr_2fr_auto]">
-          <address className="not-italic">
+        <div className="grid w-full grid-cols-1 justify-between gap-4 max-sm:justify-items-center sm:grid-cols-2 md:grid-cols-[3fr_2fr_auto]">
+          <address className="flex flex-col not-italic max-sm:items-center">
             <ContactAddress withIcons={false} />
-            <div className="-ml-2 flex">
+            <div className="-ml-2 flex max-sm:justify-center">
               <FooterSocial type="instagram" />
               <FooterSocial type="facebook" />
             </div>
@@ -26,10 +26,10 @@ export function Footer() {
             <FooterLink href="/terms-of-service" label="Regulamin" />
             <FooterLink href="/privacy-policy" label="Polityka prywatności" />
           </div>
-          <div className="sm:order-4 md:order-[unset]">
+          <div className="flex sm:order-4 sm:items-center md:order-[unset] md:items-start">
             <ScrollToTop />
           </div>
-          <div className="flex max-md:flex-col sm:order-3 md:order-[unset] md:col-span-3 md:gap-10">
+          <div className="grid grid-cols-subgrid sm:order-3 md:order-[unset] md:col-span-3">
             <p>Copyright &copy; 2026 Grzegorz Kwiecień</p>
             <div>
               Projekt:{" "}

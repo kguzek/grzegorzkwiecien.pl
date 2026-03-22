@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cagliostro, Cormorant_Garamond } from "next/font/google";
 import localFont from "next/font/local";
+import Script from "next/script";
 
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
@@ -61,6 +62,11 @@ export default function RootLayout({
           <Toaster />
         </Providers>
       </body>
+      <Script
+        defer
+        src="https://analytics.guzek.uk/script.js"
+        data-website-id="2cc11f05-ab85-4a88-8e3f-9b4cc2b0403a"
+      ></Script>
     </html>
   );
 }

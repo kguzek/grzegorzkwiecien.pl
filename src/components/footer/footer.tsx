@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 import { Bar } from "../bar";
 import { ContactAddress } from "../contact/contact-address";
 import { PaddingWrapper } from "../padding-wrapper";
@@ -31,18 +29,6 @@ export function Footer() {
           </div>
           <div className="grid grid-cols-subgrid sm:order-3 md:order-[unset] md:col-span-3">
             <p>Copyright &copy; 2026 Grzegorz Kwiecień</p>
-            <div>
-              Projekt:{" "}
-              <Link href="https://www.instagram.com/basiiiikkkk/">
-                Basia Cząstkiewicz
-              </Link>
-            </div>
-            <div>
-              Wykonanie:{" "}
-              <Link href="https://www.guzek.uk?ref=grzegorzkwiecien">
-                Konrad Guzek
-              </Link>
-            </div>
           </div>
         </div>
       </PaddingWrapper>

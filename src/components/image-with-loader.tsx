@@ -8,6 +8,7 @@ import { Spinner } from "./spinner";
 
 export function ImageWithLoader({
   onLoad,
+  alt,
   type = "spinner",
   ...props
 }: ImageProps & { type?: "skeleton" | "spinner" }) {
@@ -16,6 +17,7 @@ export function ImageWithLoader({
     <>
       <Image
         {...props}
+        alt={alt}
         onLoad={(event_) => {
           setIsLoadingImage(false);
           onLoad?.(event_);

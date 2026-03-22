@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { VisuallyHidden } from "radix-ui";
 import { useRef, useState } from "react";
 

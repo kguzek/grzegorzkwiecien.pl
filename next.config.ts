@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
     remotePatterns: [imagePattern],
+    contentDispositionType: "inline",
   },
 };
 

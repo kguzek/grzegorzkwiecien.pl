@@ -2,6 +2,8 @@ import Image from "next/image";
 import type { ImageProps } from "next/image";
 import Link from "next/link";
 
+import { getPaintingPaints } from "@/lib/get-painting-paints";
+import { getPaintingTitle } from "@/lib/get-painting-title";
 import { cn } from "@/lib/utils";
 import type { PaintingWithUrl } from "@/types";
 
@@ -9,11 +11,13 @@ export function PortfolioCard({
   painting,
   isLink = true,
   isHoverable = true,
+  hasHeader = false,
   className,
   ...props
 }: Omit<ImageProps, "src" | "alt"> & {
   isLink?: boolean;
   isHoverable?: boolean;
+  hasHeader?: boolean;
   painting: PaintingWithUrl;
 }) {
   const card = (
@@ -35,18 +39,15 @@ export function PortfolioCard({
       >
         {painting.description ?? <span className="italic">brak opisu</span>},{" "}
         {painting.year ?? <span className="italic">nieznany rok</span>},{" "}
-        {painting.paints.length === 0 ? null : (
-          <>
-            {painting.paints.map((paint) => paint.Paints_id.name).join(" + ")}
-            ,{" "}
-          </>
-        )}
-        {painting.material.name}
+        {getPaintingPaints(painting, " + ")}, {painting.material.name}
       </div>
     </>
   );
   return (
-    <article className="bg-background relative size-full">
+    <article className="bg-background relative w-fit">
+      <h4 className="my-4 text-center text-lg font-medium max-md:font-semibold sm:text-2xl">
+        {getPaintingTitle(painting)}
+      </h4>
       {isLink ? (
         <Link
           href={`/portfolio/painting/${painting.id}`}

@@ -2,11 +2,12 @@
 
 import { Route } from "next";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Link } from "@/components/link";
 import { getPaintingPaints } from "@/lib/get-painting-paints";
 import { getPaintingTitle } from "@/lib/get-painting-title";
+import { scrollToTop } from "@/lib/scroll-to-top";
 import { cn } from "@/lib/utils";
 import type { Painting } from "@/types";
 
@@ -36,6 +37,16 @@ export function PaintingPage({
     paintingTitle: painting.description ?? "",
   });
   const orderUrl = `/contact?${orderParams.toString()}` as const;
+
+  useEffect(() => {
+    // i have no idea why this is needed, but otherwise it maintins scroll position
+    const timeout = setTimeout(() => {
+      scrollToTop();
+    }, 1);
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [painting.id]);
 
   return (
     <article className="flex flex-col gap-10">

@@ -53,7 +53,7 @@ export default function DataProtectionPage() {
 
           <li>
             <p>
-              <strong>Formularz kontaktowy</strong>: dostępny pod adresem:{" "}
+              <strong>Formularz kontaktowy</strong>:{" "}
               <Link href={CONTACT_FORM_URL}>{CONTACT_FORM_URL}</Link>
             </p>
           </li>

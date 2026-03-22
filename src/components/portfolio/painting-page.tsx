@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
+import { getPaintingPaints } from "@/lib/get-painting-paints";
 import { getPaintingTitle } from "@/lib/get-painting-title";
 import { cn } from "@/lib/utils";
 import type { Painting } from "@/types";
@@ -69,13 +70,8 @@ export function PaintingPage({
             <div className="whitespace-nowrap">
               <PaintingDetail label="Rok powstania" value={painting.year} />
               <PaintingDetail
-                label={painting.paints.length === 1 ? "Farba" : "Farby"}
-                unknownValue="nieznane"
-                value={
-                  painting.paints.length === 0
-                    ? null
-                    : painting.paints.map((p) => p.Paints_id.name).join(", ")
-                }
+                label={painting.paints.length > 1 ? "Farby" : "Farba"}
+                value={getPaintingPaints(painting)}
               />
               <PaintingDetail
                 label="Materiał wykonania"

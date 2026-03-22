@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { ImageProps } from "next/image";
 
 import { Link } from "@/components/link";
@@ -6,6 +5,8 @@ import { getPaintingPaints } from "@/lib/get-painting-paints";
 import { getPaintingTitle } from "@/lib/get-painting-title";
 import { cn } from "@/lib/utils";
 import type { PaintingWithUrl } from "@/types";
+
+import { ImageWithLoader } from "../image-with-loader";
 
 export function PortfolioCard({
   painting,
@@ -22,7 +23,8 @@ export function PortfolioCard({
 }) {
   const card = (
     <>
-      <Image
+      <ImageWithLoader
+        type="skeleton"
         alt={painting.description || "obraz bez opisu"}
         src={painting.imageUrl}
         className={cn(
@@ -53,7 +55,7 @@ export function PortfolioCard({
       {isLink ? (
         <Link
           href={`/portfolio/painting/${painting.id}`}
-          className="group size-fit"
+          className="group grid size-fit place-items-center"
         >
           {card}
         </Link>

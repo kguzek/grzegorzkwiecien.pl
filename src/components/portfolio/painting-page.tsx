@@ -40,8 +40,6 @@ export function PaintingPage({
     };
   }, [painting.id]);
 
-  const imageAlt = painting.description || "obraz bez opisu";
-
   return (
     <article className="flex flex-col gap-10">
       <header>
@@ -51,7 +49,7 @@ export function PaintingPage({
       </header>
       <div className="flex gap-4 max-md:flex-col lg:gap-10">
         <PaintingImageZoom
-          imageAlt={imageAlt}
+          painting={painting}
           previewImageUrl={previewImageUrl}
           fullSizeImageUrl={fullSizeImageUrl}
         />

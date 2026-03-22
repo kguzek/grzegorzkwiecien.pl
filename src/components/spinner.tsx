@@ -1,5 +1,8 @@
+import type { LucideProps } from "lucide-react";
 import { Loader2 } from "lucide-react";
 
-export function Spinner() {
-  return <Loader2 className="animate-spin" />;
+import { cn } from "@/lib/utils";
+
+export function Spinner({ className, ...props }: LucideProps) {
+  return <Loader2 className={cn("animate-spin", className)} {...props} />;
 }

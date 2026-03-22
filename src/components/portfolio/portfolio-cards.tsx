@@ -1,6 +1,7 @@
 "use client";
 
 import { getPaintingTitle } from "@/lib/get-painting-title";
+import { cn } from "@/lib/utils";
 import { PaintingWithUrl } from "@/types";
 
 import { Heading } from "../heading";
@@ -48,13 +49,15 @@ export function PortfolioCards({
               {paintings.map((painting) => (
                 <li
                   key={painting.id}
-                  className="flex flex-col gap-2"
+                  className={cn("flex flex-col gap-2", {
+                    "mx-auto": painting.id === 660,
+                    "col-span-2": (painting.columns || 1) > 1,
+                  })}
                   style={{
                     gridRowEnd: `span ${painting.rows || 1}`,
-                    // gridColumnEnd: `span ${painting.columns || 1}`,
                   }}
                 >
-                  <h4 className="my-4 text-center text-lg font-medium sm:text-2xl">
+                  <h4 className="my-4 text-center text-lg font-medium max-md:font-semibold sm:text-2xl">
                     {getPaintingTitle(painting)}
                   </h4>
                   <PortfolioCard

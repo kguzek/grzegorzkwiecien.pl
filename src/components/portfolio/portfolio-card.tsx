@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ImageProps } from "next/image";
-import Link from "next/link";
 
+import { Link } from "@/components/link";
 import { getPaintingPaints } from "@/lib/get-painting-paints";
 import { getPaintingTitle } from "@/lib/get-painting-title";
 import { cn } from "@/lib/utils";

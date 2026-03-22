@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { ComponentProps } from "react";
 
+import { Link } from "@/components/link";
 import { cn } from "@/lib/utils";
 
 export function FooterLink({

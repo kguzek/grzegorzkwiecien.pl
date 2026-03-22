@@ -1,5 +1,13 @@
+import Link from "next/link";
+
 import { PageTitle } from "@/components/page-title";
 import { Section } from "@/components/section";
+import {
+  DATA_PROTECTION_URL,
+  PRIVACY_POLICY_URL,
+  TERMS_OF_SERVICE_URL,
+  WEBSITE_URL,
+} from "@/constants";
 
 export default function TosPage() {
   return (
@@ -13,12 +21,13 @@ export default function TosPage() {
             korzystania z Serwisu.
           </li>
           <li>
-            <strong>Serwis</strong> – platforma internetowa "Grzegorz Kwiecień
-            Malarstwo", dostępna pod adresem
-            https://malarstwo.grzegorzkwiecien.pl.
+            <strong>Serwis</strong> – platforma internetowa &bdquo;Grzegorz
+            Kwiecień Malarstwo&rdquo;, dostępna pod adresem{" "}
+            <Link href={WEBSITE_URL}>{WEBSITE_URL}</Link>.
           </li>
           <li>
-            <strong>Usługodawca</strong> – osoba fizyczna "Grzegorz Kwiecień".
+            <strong>Usługodawca</strong> – osoba fizyczna &bdquo;Grzegorz
+            Kwiecień&rdquo;.
           </li>
           <li>
             <strong>Usługobiorca</strong> – każda osoba fizyczna, która uzyskuje
@@ -149,10 +158,8 @@ export default function TosPage() {
         <p>
           Wszelkie dane osobowe przekazywane w ramach kontaktu z Usługodawcą są
           przetwarzane zgodnie z{" "}
-          <a href="https://malarstwo.grzegorzkwiecien.pl/privacy-policy">
-            Polityką Prywatności
-          </a>
-          , stanowiącą integralną część Regulaminu.
+          <Link href={PRIVACY_POLICY_URL}>Polityką Prywatności</Link>,
+          stanowiącą integralną część Regulaminu.
         </p>
         <p>
           <strong>
@@ -198,11 +205,9 @@ export default function TosPage() {
         <p>
           Szczegółowe informacje dotyczące zakresu i sposobu przetwarzania
           danych dostępne są w „
-          <a href="https://malarstwo.grzegorzkwiecien.pl/data-protection">
-            Obowiązku informacyjnym RODO
-          </a>
-          ” oraz „<a href="OPTIONS_8">Polityce Prywatności</a>”, stanowiących
-          część Regulaminu.
+          <Link href={DATA_PROTECTION_URL}>Obowiązku informacyjnym RODO</Link>”
+          oraz „<Link href={PRIVACY_POLICY_URL}>Polityce Prywatności</Link>”,
+          stanowiących część Regulaminu.
         </p>
         <ul>
           <li>
@@ -273,6 +278,10 @@ export default function TosPage() {
           </li>
           <li>
             Zmiany wchodzą w życie natychmiast po ich publikacji w Serwisie.
+          </li>
+          <li>
+            Aktualna wersja Regulaminu jest dostępna w Serwisie pod adresem{" "}
+            <Link href={TERMS_OF_SERVICE_URL}>{TERMS_OF_SERVICE_URL}</Link>.
           </li>
           <li>
             Korzystanie z Serwisu po wprowadzeniu zmian w Regulaminie jest

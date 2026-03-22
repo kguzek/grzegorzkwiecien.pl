@@ -1,9 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ComponentProps } from "react";
 
 import facebookLogo from "@/assets/facebook-logo.svg";
 import instagramLogo from "@/assets/instagram-logo.svg";
+import { Link } from "@/components/link";
 import { CONTACT_DETAILS } from "@/constants/contact-details";
 import { cn } from "@/lib/utils";
 

@@ -23,6 +23,7 @@ export function Footer() {
             <FooterLink href="/contact" label="Kontakt" />
             <FooterLink href="/terms-of-service" label="Regulamin" />
             <FooterLink href="/privacy-policy" label="Polityka prywatności" />
+            <FooterLink href="/data-protection" label="RODO" />
           </div>
           <div className="flex sm:order-4 sm:items-center md:order-[unset] md:items-start">
             <ScrollToTop />

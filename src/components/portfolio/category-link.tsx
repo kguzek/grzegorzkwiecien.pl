@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ComponentProps } from "react";
 
+import { Link } from "@/components/link";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/types/backend";
 

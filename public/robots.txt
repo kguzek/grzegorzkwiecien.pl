@@ -1,0 +1,10 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://malarstwo.grzegorzkwiecien.pl
+
+# Sitemaps
+Sitemap: https://malarstwo.grzegorzkwiecien.pl/sitemap.xml
+Sitemap: https://malarstwo.grzegorzkwiecien.pl/server-sitemap.xml

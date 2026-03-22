@@ -1,19 +1,37 @@
+"use client";
+
 import Image from "next/image";
+import { VisuallyHidden } from "radix-ui";
 import { useRef, useState } from "react";
 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import type { Painting } from "@/types";
+
+import { ImageWithLoader } from "../image-with-loader";
 import { SINGLE_PAINTING_SIZE } from "./constants";
+import { PaintingDetail } from "./painting-detail";
 
 export function PaintingImageZoom({
-  imageAlt,
+  painting,
   fullSizeImageUrl,
   previewImageUrl,
 }: {
-  imageAlt: string;
+  painting: Painting;
   fullSizeImageUrl: string;
   previewImageUrl: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLButtonElement>(null);
   const [pos, setPos] = useState({ x: 0.5, y: 0.5 });
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  const imageAlt = painting.description || "Obraz bez opisu";
 
   const handleMove = (e: React.MouseEvent) => {
     const rect = ref.current!.getBoundingClientRect();
@@ -37,30 +55,55 @@ export function PaintingImageZoom({
   const translateY = -pos.y * overflowPercent;
 
   return (
-    <div
-      ref={ref}
-      onMouseMove={handleMove}
-      className="group relative inline-block cursor-zoom-in overflow-hidden"
-    >
-      <Image
-        alt={imageAlt}
-        src={previewImageUrl}
-        width={previewSize}
-        height={0}
-        className="block h-auto w-auto max-w-full"
-        priority
-      />
-
-      <Image
-        alt={`${imageAlt} - pełny rozmiar`}
-        src={fullSizeImageUrl}
-        width={fullSize}
-        height={0}
-        className="pointer-events-none invisible absolute top-0 left-0 max-w-none group-hover:visible"
+    <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+      <DialogTrigger
+        ref={ref}
+        onMouseMove={handleMove}
+        className="group relative inline-block cursor-zoom-in overflow-hidden"
+      >
+        <ImageWithLoader
+          alt={imageAlt}
+          src={previewImageUrl}
+          width={previewSize}
+          height={0}
+          className="block h-auto w-auto max-w-full"
+          preload
+        />
+        <ImageWithLoader
+          alt={`${imageAlt} - pełny rozmiar`}
+          src={fullSizeImageUrl}
+          width={fullSize}
+          height={0}
+          className="pointer-events-none invisible absolute top-0 left-0 max-w-none group-hover:visible"
+          style={{
+            transform: `translate(${translateX}%, ${translateY}%)`,
+          }}
+        />
+      </DialogTrigger>
+      <DialogContent
+        className="grid min-h-30 w-auto! min-w-60 place-items-center rounded-none border-none p-0!"
         style={{
-          transform: `translate(${translateX}%, ${translateY}%)`,
+          maxHeight: "90vh",
+          maxWidth: fullSize,
         }}
-      />
-    </div>
+      >
+        <VisuallyHidden.Root>
+          <DialogHeader>
+            <DialogTitle>{imageAlt}</DialogTitle>
+            <DialogDescription asChild>
+              <PaintingDetail label="Rok" value={painting.year} />
+            </DialogDescription>
+          </DialogHeader>
+        </VisuallyHidden.Root>
+        <ImageWithLoader
+          alt={`${imageAlt} - pełny rozmiar`}
+          src={fullSizeImageUrl}
+          width={fullSize}
+          height={0}
+          loading="eager"
+          className="size-full max-h-[90vh] object-scale-down"
+        />
+      </DialogContent>
+    </Dialog>
   );
 }

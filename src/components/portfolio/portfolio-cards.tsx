@@ -50,7 +50,7 @@ export function PortfolioCards({
                   key={painting.id}
                   className={cn("flex flex-col gap-2", {
                     "mx-auto": painting.id === 660,
-                    "col-span-2": (painting.columns || 1) > 1,
+                    "lg:col-span-2": (painting.columns || 1) > 1,
                   })}
                   style={{
                     gridRowEnd: `span ${painting.rows || 1}`,

@@ -59,13 +59,14 @@ export function PaintingImageZoom({
         ref={ref}
         onMouseMove={handleMove}
         className="group relative inline-block cursor-zoom-in overflow-hidden"
+        style={{ width: SINGLE_PAINTING_SIZE.preview }}
       >
         <ImageWithLoader
           alt={imageAlt}
           src={previewImageUrl}
           width={previewSize}
           height={0}
-          className="block h-auto w-auto max-w-full"
+          className="block h-auto w-full"
           preload
         />
         <ImageWithLoader

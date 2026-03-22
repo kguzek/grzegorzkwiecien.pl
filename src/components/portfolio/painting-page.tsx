@@ -42,7 +42,7 @@ export function PaintingPage({
     // i have no idea why this is needed, but otherwise it maintins scroll position
     const timeout = setTimeout(() => {
       scrollToTop();
-    }, 1);
+    }, 20);
     return () => {
       clearTimeout(timeout);
     };

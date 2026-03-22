@@ -1,21 +1,19 @@
 "use client";
 
 import { Route } from "next";
-import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 import { Link } from "@/components/link";
 import { getPaintingPaints } from "@/lib/get-painting-paints";
 import { getPaintingTitle } from "@/lib/get-painting-title";
 import { scrollToTop } from "@/lib/scroll-to-top";
-import { cn } from "@/lib/utils";
 import type { Painting } from "@/types";
 
 import { GoBack } from "../navigation-links";
 import { PageTitle } from "../page-title";
 import { Button } from "../ui/button";
-import { SINGLE_PAINTING_SIZE } from "./constants";
 import { PaintingDetail } from "./painting-detail";
+import { PaintingImageZoom } from "./painting-image-zoom";
 
 export function PaintingPage({
   painting,
@@ -26,12 +24,6 @@ export function PaintingPage({
   previewImageUrl: Route;
   fullSizeImageUrl: Route;
 }) {
-  const [isZoomedIn, setIsZoomedIn] = useState(false);
-  const imageWidth = isZoomedIn
-    ? SINGLE_PAINTING_SIZE.full
-    : SINGLE_PAINTING_SIZE.preview;
-  const imageUrl = isZoomedIn ? fullSizeImageUrl : previewImageUrl;
-
   const orderParams = new URLSearchParams({
     paintingId: painting.id.toString(),
     paintingTitle: painting.description ?? "",
@@ -48,6 +40,8 @@ export function PaintingPage({
     };
   }, [painting.id]);
 
+  const imageAlt = painting.description || "obraz bez opisu";
+
   return (
     <article className="flex flex-col gap-10">
       <header>
@@ -56,23 +50,11 @@ export function PaintingPage({
         </GoBack>
       </header>
       <div className="flex gap-4 max-md:flex-col lg:gap-10">
-        <button
-          aria-label={isZoomedIn ? "zmniejsz" : "powiększ"}
-          onClick={() => {
-            setIsZoomedIn((old) => !old);
-          }}
-        >
-          <Image
-            alt={painting.description || "obraz bez opisu"}
-            src={imageUrl}
-            width={imageWidth}
-            height={isZoomedIn ? 0 : 800}
-            className={cn(
-              "h-full max-h-200 object-contain",
-              isZoomedIn ? "cursor-zoom-out" : "cursor-zoom-in",
-            )}
-          />
-        </button>
+        <PaintingImageZoom
+          imageAlt={imageAlt}
+          previewImageUrl={previewImageUrl}
+          fullSizeImageUrl={fullSizeImageUrl}
+        />
         <div className="flex flex-col justify-between gap-4 lg:gap-10">
           <PageTitle className="lg:text-6xl">
             {getPaintingTitle(painting)}

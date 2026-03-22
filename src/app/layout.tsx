@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { Providers } from "@/components/providers";
 import { Toaster } from "@/components/ui/sonner";
+import { WEBSITE_URL } from "@/constants";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
@@ -35,9 +36,25 @@ const cagliostro = Cagliostro({
   weight: "400",
 });
 
+const WEBSITE_DESCRIPTION =
+  "Portfolio Grzegorza Kwietna obejmuje malarstwo z lat 1990–2020: obrazy olejne oraz prace w różnych technikach na płótnie i innych podłożach, ukazujące różnorodność stylów artysty.";
+
 export const metadata: Metadata = {
-  title: "Grzegorz Kwiecień - Portfolio",
-  description: "Odkryj lokalną sztukę. Malarstwo z serca.",
+  title: "Grzegorz Kwiecień - Malarstwo z serca | Portfolio",
+  description:
+    "Portfolio Grzegorza Kwietna: obrazy olejne i inne techniki malarskie na płótnie i różnych podłożach z lat 1990–2020, unikalne prace artystyczne.",
+  metadataBase: new URL(WEBSITE_URL),
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Grzegorz Kwiecień - Malarstwo z serca | Portfolio",
+    description: WEBSITE_DESCRIPTION,
+    url: "/",
+    siteName: "Grzegorz Kwiecień Malarstwo",
+    locale: "pl_PL",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -46,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="pl" className="scroll-smooth">
       <body
         className={cn(
           cormorantGaramond.variable,

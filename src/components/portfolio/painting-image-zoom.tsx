@@ -58,8 +58,7 @@ export function PaintingImageZoom({
       <DialogTrigger
         ref={ref}
         onMouseMove={handleMove}
-        className="group relative inline-block cursor-zoom-in overflow-hidden"
-        style={{ width: SINGLE_PAINTING_SIZE.preview }}
+        className="group relative inline-block cursor-zoom-in overflow-hidden md:w-175"
       >
         <ImageWithLoader
           alt={imageAlt}

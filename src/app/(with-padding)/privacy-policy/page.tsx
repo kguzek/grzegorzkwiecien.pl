@@ -11,7 +11,9 @@ import {
 export default function PrivacyPolicyPage() {
   return (
     <Section id="privacy-policy">
-      <PageTitle className="md:mb-4">Polityka prywatności</PageTitle>
+      <PageTitle className="mt-10 md:mt-20 md:mb-4">
+        Polityka prywatności
+      </PageTitle>
 
       <article className="prose">
         <p>
@@ -34,12 +36,12 @@ export default function PrivacyPolicyPage() {
           określa zasady, prawa i obowiązki Użytkowników korzystających z
           Serwisu.
         </p>
-        <h2 className="text-center">§1 Definicje</h2>
+        <h2 className="max-md:text-center">§1 Definicje</h2>
         <ul>
           <li>
             <p>
-              <strong>Serwis</strong> - serwis internetowy "Grzegorz Kwiecień
-              Malarstwo" działający pod adresem{" "}
+              <strong>Serwis</strong> - serwis internetowy &bdquo;Grzegorz
+              Kwiecień Malarstwo&rdquo; działający pod adresem{" "}
               <Link href={WEBSITE_URL}>{WEBSITE_URL}</Link>
             </p>
           </li>
@@ -165,13 +167,14 @@ export default function PrivacyPolicyPage() {
             <p>
               <strong>Anonimizacja</strong> - Anonimizacja danych to
               nieodwracalny proces operacji na danych, który niszczy / nadpisuje
-              "dane osobowe" uniemożliwiając identyfikację, lub powiązanie
-              danego rekordu z konkretnym użytkownikiem lub osobą fizyczną.
+              &bduo;dane osobowe&rdquo; uniemożliwiając identyfikację, lub
+              powiązanie danego rekordu z konkretnym użytkownikiem lub osobą
+              fizyczną.
             </p>
           </li>
         </ul>
         {/* §2 Inspektor Ochrony Danych (placeholder) */}
-        <h2 className="text-center">§2 Inspektor Ochrony Danych</h2>
+        <h2 className="max-md:text-center">§2 Inspektor Ochrony Danych</h2>
 
         <p>
           Na podstawie Art. 37 RODO, Administrator nie powołał Inspektora
@@ -183,12 +186,14 @@ export default function PrivacyPolicyPage() {
         </p>
 
         {/* §3 Rodzaje Plików Cookies (placeholder) */}
-        <h2 className="text-center">§3 Rodzaje Plików Cookies</h2>
+        <h2 className="max-md:text-center">§3 Rodzaje Plików Cookies</h2>
 
         <p>Obecnie Serwis nie wykorzystuje plików Cookies do żadnych celów.</p>
 
         {/* §4 Bezpieczeństwo składowania danych */}
-        <h2 className="text-center">§4 Bezpieczeństwo składowania danych</h2>
+        <h2 className="max-md:text-center">
+          §4 Bezpieczeństwo składowania danych
+        </h2>
 
         <ul>
           <li>
@@ -206,7 +211,7 @@ export default function PrivacyPolicyPage() {
         </ul>
 
         {/* Paragraf 5 */}
-        <h2 className="text-center">
+        <h2 className="max-md:text-center">
           §5 Cele do których wykorzystywane są pliki Cookie
         </h2>
 
@@ -216,7 +221,9 @@ export default function PrivacyPolicyPage() {
         </p>
 
         {/* Paragraf 6 */}
-        <h2 className="text-center">§6 Cele przetwarzania danych osobowych</h2>
+        <h2 className="max-md:text-center">
+          §6 Cele przetwarzania danych osobowych
+        </h2>
 
         <p>
           Dane osobowe dobrowolnie podane przez Użytkowników są przetwarzane w
@@ -237,7 +244,9 @@ export default function PrivacyPolicyPage() {
         </ul>
 
         {/* §7 Pliki Cookies Serwisów zewnętrznych */}
-        <h2 className="text-center">§7 Pliki Cookies Serwisów zewnętrznych</h2>
+        <h2 className="max-md:text-center">
+          §7 Pliki Cookies Serwisów zewnętrznych
+        </h2>
 
         <p id="zewinfo">
           Administrator w Serwisie wykorzystuje skrypty javascript i komponenty
@@ -264,7 +273,7 @@ export default function PrivacyPolicyPage() {
         </p>
 
         {/* §8 Rodzaje gromadzonych danych */}
-        <h2 className="text-center">§8 Rodzaje gromadzonych danych</h2>
+        <h2 className="max-md:text-center">§8 Rodzaje gromadzonych danych</h2>
 
         <p>
           Serwis gromadzi dane o Użytkownikach. Cześć danych jest gromadzona
@@ -292,24 +301,17 @@ export default function PrivacyPolicyPage() {
         </ul>
 
         <p>
-          <strong>Dane gromadzone podczas rejestracji:</strong>
+          <strong>
+            Dane gromadzone podczas przesyłania formularza kontaktowego:
+          </strong>
         </p>
         <ul>
-          <li>Imię / nazwisko / pseudonim</li>
+          <li>Imię</li>
+          <li>Nazwisko</li>
           <li>Adres e-mail</li>
+          <li>Numer telefonu</li>
+          <li>Treść zgłoszenia</li>
         </ul>
-
-        <p>
-          <strong>Dane gromadzone podczas zapisu do usługi Newsletter</strong>
-          <br />
-          Brak wybranych pól.
-        </p>
-
-        <p>
-          <strong>Dane gromadzone podczas dodawania komentarza</strong>
-          <br />
-          Brak wybranych pól.
-        </p>
 
         <p>
           Część danych (bez danych identyfikujących) może być przechowywana w
@@ -318,7 +320,7 @@ export default function PrivacyPolicyPage() {
         </p>
 
         {/* §9 Dostęp do danych osobowych przez podmioty trzecie */}
-        <h2 className="text-center">
+        <h2 className="max-md:text-center">
           §9 Dostęp do danych osobowych przez podmioty trzecie
         </h2>
 
@@ -354,7 +356,7 @@ export default function PrivacyPolicyPage() {
         </ul>
 
         {/* §10 Sposób przetwarzania danych osobowych */}
-        <h2 className="text-center">
+        <h2 className="max-md:text-center">
           §10 Sposób przetwarzania danych osobowych
         </h2>
 
@@ -366,7 +368,6 @@ export default function PrivacyPolicyPage() {
           <li>
             Dane osobowe nie będą przekazywane poza Unię Europejską, chyba że
             zostały opublikowane na skutek indywidualnego działania Użytkownika
-            (...)
           </li>
 
           <li>
@@ -401,7 +402,7 @@ export default function PrivacyPolicyPage() {
         </ul>
 
         {/* §11 Podstawy prawne przetwarzania danych osobowych */}
-        <h2 className="text-center">
+        <h2 className="max-md:text-center">
           §11 Podstawy prawne przetwarzania danych osobowych
         </h2>
 
@@ -456,7 +457,7 @@ export default function PrivacyPolicyPage() {
         </ul>
 
         {/* §12 Okres przetwarzania danych osobowych */}
-        <h2 className="text-center">
+        <h2 className="max-md:text-center">
           §12 Okres przetwarzania danych osobowych
         </h2>
         <p>
@@ -491,7 +492,7 @@ export default function PrivacyPolicyPage() {
         </p>
 
         {/* §13 Prawa Użytkowników związane z przetwarzaniem danych osobowych */}
-        <h2 className="text-center">
+        <h2 className="max-md:text-center">
           §13 Prawa Użytkowników związane z przetwarzaniem danych osobowych
         </h2>
 
@@ -583,7 +584,7 @@ export default function PrivacyPolicyPage() {
         </ul>
 
         {/* §14 Kontakt do Administratora */}
-        <h2 className="text-center">§14 Kontakt do Administratora</h2>
+        <h2 className="max-md:text-center">§14 Kontakt do Administratora</h2>
 
         <p>
           Z Administratorem można skontaktować się w jeden z poniższych sposobów
@@ -604,13 +605,14 @@ export default function PrivacyPolicyPage() {
 
           <li>
             <p>
-              <strong>Formularz kontaktowy</strong>: {CONTACT_FORM_URL}
+              <strong>Formularz kontaktowy</strong>:{" "}
+              <Link href={CONTACT_FORM_URL}>{CONTACT_FORM_URL}</Link>
             </p>
           </li>
         </ul>
 
         {/* §15 Wymagania Serwisu */}
-        <h2 className="text-center">§15 Wymagania Serwisu</h2>
+        <h2 className="max-md:text-center">§15 Wymagania Serwisu</h2>
         <ul>
           <li>
             <p>
@@ -630,7 +632,7 @@ export default function PrivacyPolicyPage() {
         </ul>
 
         {/* §16 Linki zewnętrzne */}
-        <h2 className="text-center">§16 Linki zewnętrzne</h2>
+        <h2 className="max-md:text-center">§16 Linki zewnętrzne</h2>
 
         <p>
           W Serwisie - artykułach, postach, wpisach czy komentarzach
@@ -643,7 +645,9 @@ export default function PrivacyPolicyPage() {
         </p>
 
         {/* §17 Zmiany w Polityce Prywatności */}
-        <h2 className="text-center">§17 Zmiany w Polityce Prywatności</h2>
+        <h2 className="max-md:text-center">
+          §17 Zmiany w Polityce Prywatności
+        </h2>
         <ul>
           <li>
             <p>

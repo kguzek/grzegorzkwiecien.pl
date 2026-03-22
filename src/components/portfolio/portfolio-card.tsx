@@ -45,9 +45,11 @@ export function PortfolioCard({
   );
   return (
     <article className="bg-background relative w-fit">
-      <h4 className="my-4 text-center text-lg font-medium max-md:font-semibold sm:text-2xl">
-        {getPaintingTitle(painting)}
-      </h4>
+      {hasHeader ? (
+        <h4 className="my-4 text-center text-lg font-medium max-md:font-semibold sm:text-2xl">
+          {getPaintingTitle(painting)}
+        </h4>
+      ) : null}
       {isLink ? (
         <Link
           href={`/portfolio/painting/${painting.id}`}

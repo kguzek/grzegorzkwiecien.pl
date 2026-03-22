@@ -1,5 +1,12 @@
-import { RedirectType, redirect } from "next/navigation";
+import PortfolioCategoryPage from "./category/[category]/page";
+
+const DEFAULT_PORTFOLIO_CATEGORY = "2"; // pejzaż
 
 export default function PortfolioPage() {
-  redirect("/portfolio/category/2", RedirectType.replace);
+  return (
+    <PortfolioCategoryPage
+      params={Promise.resolve({ category: DEFAULT_PORTFOLIO_CATEGORY })}
+      searchParams={Promise.resolve({})}
+    />
+  );
 }

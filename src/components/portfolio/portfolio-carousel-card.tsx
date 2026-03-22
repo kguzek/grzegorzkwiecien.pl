@@ -18,27 +18,25 @@ export function PortfolioCarouselCard({
 }) {
   const painting = data[dataIndex % data.length];
   return (
-    <div className="h-100 w-full select-none sm:h-150">
-      <div className="size-full">
-        <button
-          className="h-11/12 w-full not-disabled:cursor-pointer"
-          aria-label={`przewiń do pozycji ${slideIndex}`}
-          disabled={isCenterSlide}
-          onClick={() => {
-            swipeTo(slideIndex);
-          }}
-        >
-          <PortfolioCard
-            painting={painting}
-            className="size-full rounded-none"
-            width={300}
-            height={500}
-            draggable={false}
-            isLink={false}
-            isHoverable={false}
-          />
-        </button>
-      </div>
+    <div className="flex h-100 w-full justify-center select-none sm:h-150">
+      <button
+        className="h-11/12 w-fit not-disabled:cursor-pointer"
+        aria-label={`przewiń do pozycji ${slideIndex}`}
+        disabled={isCenterSlide}
+        onClick={() => {
+          swipeTo(slideIndex);
+        }}
+      >
+        <PortfolioCard
+          painting={painting}
+          className="size-full h-80 rounded-none sm:h-140"
+          width={300}
+          height={500}
+          draggable={false}
+          isLink={false}
+          isHoverable={false}
+        />
+      </button>
     </div>
   );
 }

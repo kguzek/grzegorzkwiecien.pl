@@ -2,6 +2,7 @@ import { Link } from "@/components/link";
 import { PageTitle } from "@/components/page-title";
 import { Section } from "@/components/section";
 import {
+  CONTACT_DETAILS,
   DATA_PROTECTION_PATH,
   PRIVACY_POLICY_PATH,
   TERMS_OF_SERVICE_PATH,
@@ -332,8 +333,10 @@ export default function TosPage() {
             z Usługodawcą za pośrednictwem:
             <ul>
               <li>formularza kontaktowego w Serwisie,</li>
-              <li>wiadomości e-mail: grzegorzkwiecienmalarstwo@gmail.com,</li>
-              <li>połączenia telefonicznego pod numer: +48 535 564 556.</li>
+              <li>wiadomości e-mail: {CONTACT_DETAILS.email},</li>
+              <li>
+                połączenia telefonicznego pod numer: {CONTACT_DETAILS.phone}.
+              </li>
             </ul>
             Kontakt dedykowany jest wyłącznie kwestiom związanym z
             funkcjonowaniem Serwisu.

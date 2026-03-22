@@ -3,8 +3,9 @@ import { PageTitle } from "@/components/page-title";
 import { Section } from "@/components/section";
 import {
   CONTACT_DETAILS,
-  CONTACT_FORM_URL,
-  PRIVACY_POLICY_URL,
+  CONTACT_FORM_PATH,
+  PRIVACY_POLICY_PATH,
+  WEBSITE_URL,
 } from "@/constants";
 
 export default function DataProtectionPage() {
@@ -15,7 +16,7 @@ export default function DataProtectionPage() {
         <p>
           Poniższa informacja stanowi zwięzły, zrozumiały i przejrzysty skrót
           informacji zamieszczonych w{" "}
-          <Link href={PRIVACY_POLICY_URL}>Polityce Prywatności</Link> odnośnie
+          <Link href={PRIVACY_POLICY_PATH}>Polityce Prywatności</Link> odnośnie
           Administratora danych, celu i sposobu przetwarzania danych osobowych
           oraz Twoich praw w związku z tym przetwarzaniem, w formie wymaganej do
           spełnienia obowiązku informacyjnego RODO. Szczegóły dotyczące sposobu
@@ -54,7 +55,10 @@ export default function DataProtectionPage() {
           <li>
             <p>
               <strong>Formularz kontaktowy</strong>:{" "}
-              <Link href={CONTACT_FORM_URL}>{CONTACT_FORM_URL}</Link>
+              <Link href={CONTACT_FORM_PATH}>
+                {WEBSITE_URL}
+                {CONTACT_FORM_PATH}
+              </Link>
             </p>
           </li>
         </ul>
@@ -86,7 +90,7 @@ export default function DataProtectionPage() {
         </p>
         <p>
           Szczegółowy zakres przetwarzanych danych dostępny jest w{" "}
-          <Link href={PRIVACY_POLICY_URL}>Polityce Prywatności</Link>.
+          <Link href={PRIVACY_POLICY_PATH}>Polityce Prywatności</Link>.
         </p>
 
         <h2>Jakie są cele przetwarzania przez nas danych?</h2>
@@ -242,13 +246,9 @@ export default function DataProtectionPage() {
         <p>
           Dane osobowe{" "}
           <strong>
-            są wykorzystywane do zautomatyzowanego podejmowania decyzji
+            nie są wykorzystywane do zautomatyzowanego podejmowania decyzji
           </strong>{" "}
           (profilowania).
-          <br />
-          Profilowanie danych osobowych nie wywołuje skutków prawnych lub w
-          podobny sposób istotnie nie wpływa na osobę, której dane podlegają
-          automatycznemu podejmowaniu decyzji.
         </p>
 
         <h2>

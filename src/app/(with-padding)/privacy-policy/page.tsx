@@ -3,8 +3,8 @@ import { PageTitle } from "@/components/page-title";
 import { Section } from "@/components/section";
 import {
   CONTACT_DETAILS,
-  CONTACT_FORM_URL,
-  TERMS_OF_SERVICE_URL,
+  CONTACT_FORM_PATH,
+  TERMS_OF_SERVICE_PATH,
   WEBSITE_URL,
 } from "@/constants";
 
@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
         </p>
         <p>
           Poniższa Polityka Prywatności jest integralną częścią{" "}
-          <Link href={TERMS_OF_SERVICE_URL}>Regulaminu Serwisu</Link>, który
+          <Link href={TERMS_OF_SERVICE_PATH}>Regulaminu Serwisu</Link>, który
           określa zasady, prawa i obowiązki Użytkowników korzystających z
           Serwisu.
         </p>
@@ -167,7 +167,7 @@ export default function PrivacyPolicyPage() {
             <p>
               <strong>Anonimizacja</strong> - Anonimizacja danych to
               nieodwracalny proces operacji na danych, który niszczy / nadpisuje
-              &bduo;dane osobowe&rdquo; uniemożliwiając identyfikację, lub
+              &bdquo;dane osobowe&rdquo; uniemożliwiając identyfikację, lub
               powiązanie danego rekordu z konkretnym użytkownikiem lub osobą
               fizyczną.
             </p>
@@ -188,7 +188,16 @@ export default function PrivacyPolicyPage() {
         {/* §3 Rodzaje Plików Cookies (placeholder) */}
         <h2 className="max-md:text-center">§3 Rodzaje Plików Cookies</h2>
 
-        <p>Obecnie Serwis nie wykorzystuje plików Cookies do żadnych celów.</p>
+        <p>
+          W ramach korzystania z Serwisu mogą być wykorzystywane pliki Cookies
+          oraz podobne technologie (np. pamięć przeglądarki) w szczególności w
+          celach zapewnienia prawidłowego działania Serwisu, zapamiętywania
+          wybranych ustawień Użytkownika oraz prowadzenia anonimowych statystyk
+          odwiedzin (np. z wykorzystaniem narzędzi analitycznych takich jak
+          Umami). Pliki Cookies mogą być zapisywane zarówno przez
+          Administratora, jak i przez podmioty trzecie dostarczające narzędzia
+          osadzone w Serwisie.
+        </p>
 
         {/* §4 Bezpieczeństwo składowania danych */}
         <h2 className="max-md:text-center">
@@ -269,14 +278,14 @@ export default function PrivacyPolicyPage() {
           Usługi świadczone przez podmioty trzecie są poza kontrolą
           Administratora. Podmioty te mogą w każdej chwili zmienić swoje warunki
           świadczenia usług, polityki prywatności, cel przetwarzania danych oraz
-          sposów wykorzystywania plików cookie.
+          sposobów wykorzystywania plików cookie.
         </p>
 
         {/* §8 Rodzaje gromadzonych danych */}
         <h2 className="max-md:text-center">§8 Rodzaje gromadzonych danych</h2>
 
         <p>
-          Serwis gromadzi dane o Użytkownikach. Cześć danych jest gromadzona
+          Serwis gromadzi dane o Użytkownikach. Część danych jest gromadzona
           automatycznie i anonimowo, a część danych to dane osobowe podane
           dobrowolnie przez Użytkowników w trakcie zapisywania się do
           poszczególnych usług oferowanych przez Serwis.
@@ -606,7 +615,10 @@ export default function PrivacyPolicyPage() {
           <li>
             <p>
               <strong>Formularz kontaktowy</strong>:{" "}
-              <Link href={CONTACT_FORM_URL}>{CONTACT_FORM_URL}</Link>
+              <Link href={CONTACT_FORM_PATH}>
+                {WEBSITE_URL}
+                {CONTACT_FORM_PATH}
+              </Link>
             </p>
           </li>
         </ul>

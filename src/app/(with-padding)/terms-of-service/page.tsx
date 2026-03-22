@@ -2,9 +2,9 @@ import { Link } from "@/components/link";
 import { PageTitle } from "@/components/page-title";
 import { Section } from "@/components/section";
 import {
-  DATA_PROTECTION_URL,
-  PRIVACY_POLICY_URL,
-  TERMS_OF_SERVICE_URL,
+  DATA_PROTECTION_PATH,
+  PRIVACY_POLICY_PATH,
+  TERMS_OF_SERVICE_PATH,
   WEBSITE_URL,
 } from "@/constants";
 
@@ -157,7 +157,7 @@ export default function TosPage() {
         <p>
           Wszelkie dane osobowe przekazywane w ramach kontaktu z Usługodawcą są
           przetwarzane zgodnie z{" "}
-          <Link href={PRIVACY_POLICY_URL}>Polityką Prywatności</Link>,
+          <Link href={PRIVACY_POLICY_PATH}>Polityką Prywatności</Link>,
           stanowiącą integralną część Regulaminu.
         </p>
         <p>
@@ -204,8 +204,8 @@ export default function TosPage() {
         <p>
           Szczegółowe informacje dotyczące zakresu i sposobu przetwarzania
           danych dostępne są w „
-          <Link href={DATA_PROTECTION_URL}>Obowiązku informacyjnym RODO</Link>”
-          oraz „<Link href={PRIVACY_POLICY_URL}>Polityce Prywatności</Link>”,
+          <Link href={DATA_PROTECTION_PATH}>Obowiązku informacyjnym RODO</Link>”
+          oraz „<Link href={PRIVACY_POLICY_PATH}>Polityce Prywatności</Link>”,
           stanowiących część Regulaminu.
         </p>
         <ul>
@@ -280,7 +280,11 @@ export default function TosPage() {
           </li>
           <li>
             Aktualna wersja Regulaminu jest dostępna w Serwisie pod adresem{" "}
-            <Link href={TERMS_OF_SERVICE_URL}>{TERMS_OF_SERVICE_URL}</Link>.
+            <Link href={TERMS_OF_SERVICE_PATH}>
+              {WEBSITE_URL}
+              {TERMS_OF_SERVICE_PATH}
+            </Link>
+            .
           </li>
           <li>
             Korzystanie z Serwisu po wprowadzeniu zmian w Regulaminie jest

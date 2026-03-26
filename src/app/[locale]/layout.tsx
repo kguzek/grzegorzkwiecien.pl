@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { hasLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { Cagliostro, Cormorant_Garamond } from "next/font/google";
 import localFont from "next/font/local";
+import { notFound } from "next/navigation";
 import Script from "next/script";
 
 import { Footer } from "@/components/footer";
@@ -8,18 +11,19 @@ import { Navbar } from "@/components/navbar";
 import { Providers } from "@/components/providers";
 import { Toaster } from "@/components/ui/sonner";
 import { WEBSITE_URL } from "@/constants";
+import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-import "./globals.css";
+import "../globals.css";
 
 const ysabeauOffice = localFont({
   src: [
     {
-      path: "./fonts/YsabeauOffice-VariableFont_wght.ttf",
+      path: "../fonts/YsabeauOffice-VariableFont_wght.ttf",
       style: "normal",
     },
     {
-      path: "./fonts/YsabeauOffice-Italic-VariableFont_wght.ttf",
+      path: "../fonts/YsabeauOffice-Italic-VariableFont_wght.ttf",
       style: "italic",
     },
   ],
@@ -57,11 +61,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+  params,
+}: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
+  setRequestLocale(locale);
+
   return (
     <html lang="pl" className="scroll-smooth">
       <body

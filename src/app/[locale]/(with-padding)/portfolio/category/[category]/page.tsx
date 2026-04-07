@@ -5,7 +5,7 @@ import { Portfolio } from "@/components/portfolio";
 
 export default async function PortfolioCategoryPage({
   params,
-}: PageProps<"/portfolio/category/[category]">) {
+}: PageProps<"/[locale]/portfolio/category/[category]">) {
   const { category: categoryId } = await params;
   if (!categoryId || isNaN(+categoryId) || !isFinite(+categoryId)) {
     notFound();

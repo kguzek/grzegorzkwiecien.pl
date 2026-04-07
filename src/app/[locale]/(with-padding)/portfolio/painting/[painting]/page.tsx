@@ -7,7 +7,7 @@ import { SINGLE_PAINTING_SIZE } from "@/components/portfolio/constants";
 
 export default async function SinglePaintingPage({
   params,
-}: PageProps<"/portfolio/painting/[painting]">) {
+}: PageProps<"/[locale]/portfolio/painting/[painting]">) {
   const { painting: paintingId } = await params;
   const painting = await getPaintingById(paintingId);
   if (painting == null) {

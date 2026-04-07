@@ -78,7 +78,7 @@ export default async function RootLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang="pl" className="scroll-smooth">
+    <html lang={locale} className="scroll-smooth">
       <body
         className={cn(
           cormorantGaramond.variable,
@@ -88,7 +88,7 @@ export default async function RootLayout({
         )}
       >
         <Providers>
-          <Navbar />
+          <Navbar locale={locale} />
           {children}
           <Footer />
           <Toaster />

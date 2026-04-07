@@ -1,2 +1,2 @@
-export const SUPPORTED_LOCALES = ["en", "pl"];
+export const SUPPORTED_LOCALES = ["en", "pl"] as const;
 export const DEFAULT_LOCALE = "pl";

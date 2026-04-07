@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import AbsoluteLink from "next/link";
 

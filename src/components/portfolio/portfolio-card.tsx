@@ -1,4 +1,6 @@
-import { getTranslations } from "next-intl/server";
+"use client";
+
+import { useTranslations } from "next-intl";
 import type { ImageProps } from "next/image";
 
 import { Link } from "@/components/link";
@@ -9,7 +11,7 @@ import type { PaintingWithUrl } from "@/types";
 
 import { ImageWithLoader } from "../image-with-loader";
 
-export async function PortfolioCard({
+export function PortfolioCard({
   painting,
   isLink = true,
   isHoverable = true,
@@ -22,8 +24,8 @@ export async function PortfolioCard({
   hasHeader?: boolean;
   painting: PaintingWithUrl;
 }) {
-  const t = await getTranslations("portfolio");
-  const tCommon = await getTranslations("common");
+  const t = useTranslations("portfolio");
+  const tCommon = useTranslations("common");
 
   const card = (
     <>

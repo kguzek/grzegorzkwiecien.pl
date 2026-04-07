@@ -14,9 +14,9 @@
     }
   },
   "navbar": {
-    "toggleMenu": "Toggle menu",
+    "toggleMenu": "Przełącz menu",
     "menu": "Menu",
-    "home": "Home",
+    "home": "Strona główna",
     "about": "O mnie",
     "portfolio": "Portfolio",
     "contact": "Kontakt",

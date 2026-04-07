@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -16,14 +17,10 @@ import type { Locale } from "@/types";
 
 import { NavbarItems } from "./navbar-items";
 
-const ROUTE_NAME_MAPPINGS: Partial<Record<string, string>> = {
-  about: "o mnie",
-  contact: "kontakt",
-};
-
 export function Navbar({ locale }: { locale: Locale }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const t = useTranslations("navbar");
 
   const segment = pathname.split("/")[1] || "home";
 
@@ -35,19 +32,23 @@ export function Navbar({ locale }: { locale: Locale }) {
 
       <div className="flex items-center justify-between px-2 md:hidden">
         <h2 className="text-foreground text-lg font-semibold capitalize">
-          {ROUTE_NAME_MAPPINGS[segment] || segment}
+          {segment === "about"
+            ? t("routeMappings.about")
+            : segment === "contact"
+              ? t("routeMappings.contact")
+              : segment}
         </h2>
 
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon">
               <Menu className="h-6 w-6" />
-              <span className="sr-only">Toggle menu</span>
+              <span className="sr-only">{t("toggleMenu")}</span>
             </Button>
           </SheetTrigger>
           <SheetContent side="right" className="w-64">
             <SheetHeader>
-              <SheetTitle>Menu</SheetTitle>
+              <SheetTitle>{t("menu")}</SheetTitle>
             </SheetHeader>
             <NavbarItems {...navbarItemsProps} />
           </SheetContent>

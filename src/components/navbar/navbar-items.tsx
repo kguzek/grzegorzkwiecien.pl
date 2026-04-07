@@ -1,3 +1,6 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import type { ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
@@ -17,6 +20,7 @@ export function NavbarItems({
   locale: Locale;
   pathname: string;
 }) {
+  const t = useTranslations("navbar");
   const closeNavbar = () => {
     setNavbarOpen(false);
   };
@@ -29,10 +33,14 @@ export function NavbarItems({
       )}
       {...props}
     >
-      <NavbarItem href="/" label="Home" onClick={closeNavbar} />
-      <NavbarItem href="/about" label="O mnie" onClick={closeNavbar} />
-      <NavbarItem href="/portfolio" label="Portfolio" onClick={closeNavbar} />
-      <NavbarItem href="/contact" label="Kontakt" onClick={closeNavbar} />
+      <NavbarItem href="/" label={t("home")} onClick={closeNavbar} />
+      <NavbarItem href="/about" label={t("about")} onClick={closeNavbar} />
+      <NavbarItem
+        href="/portfolio"
+        label={t("portfolio")}
+        onClick={closeNavbar}
+      />
+      <NavbarItem href="/contact" label={t("contact")} onClick={closeNavbar} />
       <LanguageSwitcher locale={locale} pathname={pathname} />
     </ul>
   );

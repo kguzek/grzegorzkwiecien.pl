@@ -1,3 +1,5 @@
+import { getTranslations } from "next-intl/server";
+
 import { getPaintings } from "@/api/get-paintings";
 import { Category } from "@/types/backend";
 
@@ -13,16 +15,17 @@ export async function Portfolio({
   categories: Category[];
   selectedCategory: Category;
 }) {
+  const t = await getTranslations("portfolio");
   const paintings = await getPaintings({
     filters: { category: { id: selectedCategory.id } },
   });
 
   return (
     <Section id="portfolio">
-      <PageTitle>Portfolio</PageTitle>
+      <PageTitle>{t("title")}</PageTitle>
       <Heading
-        heading="Malarstwo"
-        subheading="1990 - 2020"
+        heading={t("painting")}
+        subheading={t("dateRange")}
         className="mt-2 sm:gap-4 md:gap-10 lg:ml-24 lg:gap-18"
       />
       <PortfolioCategoryTabs

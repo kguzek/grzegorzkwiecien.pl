@@ -1,1 +1,83 @@
-{ "elo": "żelo" }
+{
+  "common": {
+    "loading": "Ładowanie...",
+    "error": "Wystąpił błąd",
+    "unknownYear": "nieznany rok",
+    "unknownValue": "nieznany",
+    "noDescription": "brak opisu",
+    "available": "dostępny",
+    "unavailable": "niedostępny",
+    "notFound": {
+      "title": "Nie znaleziono",
+      "description": "Docelowa strona nie istnieje. Proszę upewnić się, że adres wpisany jest poprawny.",
+      "backToHomepage": "Powrót do strony głównej"
+    }
+  },
+  "navbar": {
+    "toggleMenu": "Toggle menu",
+    "menu": "Menu",
+    "home": "Home",
+    "about": "O mnie",
+    "portfolio": "Portfolio",
+    "contact": "Kontakt",
+    "routeMappings": {
+      "about": "o mnie",
+      "contact": "kontakt"
+    }
+  },
+  "footer": {
+    "artistName": "Grzegorz Kwiecień",
+    "contact": "Kontakt",
+    "termsOfService": "Regulamin",
+    "privacyPolicy": "Polityka prywatności",
+    "dataProtection": "RODO",
+    "copyright": "Copyright © 2026 Grzegorz Kwiecień",
+    "scrollToTop": "Powrót na górę",
+    "instagramLogo": "logo Instagram",
+    "facebookLogo": "logo Facebook"
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "painting": "Malarstwo",
+    "dateRange": "1990 - 2020",
+    "seeMore": "Zobacz więcej",
+    "seeMoreWithTitle": "Zobacz więcej ({title})",
+    "scrollToPosition": "przewiń do pozycji {slideIndex}",
+    "noDescription": "obraz bez opisu",
+    "remaining": "Pozostałe",
+    "yearOfCreation": "Rok powstania",
+    "paint": "Farba",
+    "paints": "Farby",
+    "material": "Materiał wykonania",
+    "dimensions": "Wymiary",
+    "availability": "Dostępność",
+    "backToPaintings": "Powrót do obrazów",
+    "inquireAboutPainting": "Zapytaj o obraz",
+    "year": "Rok",
+    "fullSize": "{alt} - pełny rozmiar"
+  },
+  "contact": {
+    "title": "Kontakt",
+    "contactDetails": "Dane kontaktowe",
+    "orderPainting": "Zamów obraz",
+    "orderPaintingDescription": "Każdy obraz tworzę z myślą o konkretnej osobie. W formularzu opisz swoją wizję – temat, rozmiar, kolory i wszystkie ważne detale. Odpowiem jak najszybciej, aby omówić szczegóły współpracy.",
+    "namePlaceholder": "Imię i nazwisko",
+    "emailPlaceholder": "Adres email",
+    "phonePlaceholder": "Numer telefonu",
+    "contentPlaceholder": "Treść",
+    "submit": "Wyślij",
+    "sending": "Trwa przesyłanie...",
+    "success": "Formularz przesłany pomyślnie!",
+    "error": "Nastąpił błąd podczas przesyłania formularza",
+    "inquiryPrefix": "Zapytanie dotyczące obrazu: {paintingId} ({paintingTitle}): "
+  },
+  "about": {
+    "title": "O Mnie",
+    "aboutMe": "O mnie"
+  },
+  "homepage": {
+    "painting": "Malarstwo",
+    "artistName": "Grzegorz Kwiecień",
+    "paintingOfClothes": "painting of clothes"
+  }
+}

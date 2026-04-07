@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export function PaintingDetail({
   label,
   value,
-  unknownValue = "nieznany",
+  unknownValue,
 }: {
   label: string;
   value: ReactNode;

@@ -1,3 +1,7 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
 import type { PaintingWithUrl } from "@/types";
 
 import { PortfolioCard } from "./portfolio-card";
@@ -16,12 +20,13 @@ export function PortfolioCarouselCard({
   slideIndex: number;
   swipeTo: (steps: number) => void;
 }) {
+  const t = useTranslations("portfolio");
   const painting = data[dataIndex % data.length];
   return (
     <div className="flex h-100 w-full justify-center select-none sm:h-150">
       <button
         className="h-11/12 w-fit not-disabled:cursor-pointer"
-        aria-label={`przewiń do pozycji ${slideIndex}`}
+        aria-label={t("scrollToPosition", { slideIndex })}
         disabled={isCenterSlide}
         onClick={() => {
           swipeTo(slideIndex);

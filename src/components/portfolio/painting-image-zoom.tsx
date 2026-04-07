@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { VisuallyHidden } from "radix-ui";
 import { useRef, useState } from "react";
 
@@ -26,11 +27,12 @@ export function PaintingImageZoom({
   fullSizeImageUrl: string;
   previewImageUrl: string;
 }) {
+  const t = useTranslations("portfolio");
   const ref = useRef<HTMLButtonElement>(null);
   const [pos, setPos] = useState({ x: 0.5, y: 0.5 });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-  const imageAlt = painting.description || "Obraz bez opisu";
+  const imageAlt = painting.description || t("noDescription");
 
   const handleMove = (e: React.MouseEvent) => {
     const rect = ref.current!.getBoundingClientRect();
@@ -47,7 +49,6 @@ export function PaintingImageZoom({
   const previewSize = SINGLE_PAINTING_SIZE.preview;
   const fullSize = SINGLE_PAINTING_SIZE.full;
 
-  // translate as a percentage of extra image beyond container
   const overflowPercent = (100 * (fullSize - previewSize)) / fullSize;
 
   const translateX = -pos.x * overflowPercent;
@@ -69,7 +70,7 @@ export function PaintingImageZoom({
           preload
         />
         <ImageWithLoader
-          alt={`${imageAlt} - pełny rozmiar`}
+          alt={t("fullSize", { alt: imageAlt })}
           src={fullSizeImageUrl}
           width={fullSize}
           height={0}
@@ -90,12 +91,12 @@ export function PaintingImageZoom({
           <DialogHeader>
             <DialogTitle>{imageAlt}</DialogTitle>
             <DialogDescription asChild>
-              <PaintingDetail label="Rok" value={painting.year} />
+              <PaintingDetail label={t("year")} value={painting.year} />
             </DialogDescription>
           </DialogHeader>
         </VisuallyHidden.Root>
         <ImageWithLoader
-          alt={`${imageAlt} - pełny rozmiar`}
+          alt={t("fullSize", { alt: imageAlt })}
           src={fullSizeImageUrl}
           width={fullSize}
           height={0}

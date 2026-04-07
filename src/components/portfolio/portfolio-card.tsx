@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import type { ImageProps } from "next/image";
 
 import { Link } from "@/components/link";
@@ -8,7 +9,7 @@ import type { PaintingWithUrl } from "@/types";
 
 import { ImageWithLoader } from "../image-with-loader";
 
-export function PortfolioCard({
+export async function PortfolioCard({
   painting,
   isLink = true,
   isHoverable = true,
@@ -21,11 +22,14 @@ export function PortfolioCard({
   hasHeader?: boolean;
   painting: PaintingWithUrl;
 }) {
+  const t = await getTranslations("portfolio");
+  const tCommon = await getTranslations("common");
+
   const card = (
     <>
       <ImageWithLoader
         type="skeleton"
-        alt={painting.description || "obraz bez opisu"}
+        alt={painting.description || t("noDescription")}
         src={painting.imageUrl}
         className={cn(
           "object-cover transition-opacity group-hover:opacity-50",
@@ -39,9 +43,14 @@ export function PortfolioCard({
           { "group-hover:opacity-100": isHoverable },
         )}
       >
-        {painting.description ?? <span className="italic">brak opisu</span>},{" "}
-        {painting.year ?? <span className="italic">nieznany rok</span>},{" "}
-        {getPaintingPaints(painting, " + ")}, {painting.material.name}
+        {painting.description ?? (
+          <span className="italic">{tCommon("noDescription")}</span>
+        )}
+        ,{" "}
+        {painting.year ?? (
+          <span className="italic">{tCommon("unknownYear")}</span>
+        )}
+        , {getPaintingPaints(painting, " + ")}, {painting.material.name}
       </div>
     </>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { Route } from "next";
+import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
 import { Link } from "@/components/link";
@@ -24,6 +25,9 @@ export function PaintingPage({
   previewImageUrl: Route;
   fullSizeImageUrl: Route;
 }) {
+  const t = useTranslations("portfolio");
+  const tCommon = useTranslations("common");
+
   const orderParams = new URLSearchParams({
     paintingId: painting.id.toString(),
     paintingTitle: painting.description ?? "",
@@ -31,7 +35,6 @@ export function PaintingPage({
   const orderUrl = `/contact?${orderParams.toString()}` as const;
 
   useEffect(() => {
-    // i have no idea why this is needed, but otherwise it maintins scroll position
     const timeout = setTimeout(() => {
       scrollToTop();
     }, 20);
@@ -44,7 +47,7 @@ export function PaintingPage({
     <article className="flex flex-col gap-10">
       <header>
         <GoBack href={`/portfolio/category/${painting.category.id}`}>
-          Powrót do obrazów
+          {t("backToPaintings")}
         </GoBack>
       </header>
       <div className="flex gap-4 max-md:flex-col lg:gap-10">
@@ -59,18 +62,21 @@ export function PaintingPage({
           </PageTitle>
           <div className="flex flex-col gap-8 sm:items-start">
             <div className="whitespace-nowrap">
-              <PaintingDetail label="Rok powstania" value={painting.year} />
               <PaintingDetail
-                label={painting.paints.length > 1 ? "Farby" : "Farba"}
+                label={t("yearOfCreation")}
+                value={painting.year}
+              />
+              <PaintingDetail
+                label={painting.paints.length > 1 ? t("paints") : t("paint")}
                 value={getPaintingPaints(painting)}
               />
               <PaintingDetail
-                label="Materiał wykonania"
+                label={t("material")}
                 value={painting.material.name.trim()}
               />
               <PaintingDetail
-                label="Wymiary"
-                unknownValue="nieznane"
+                label={t("dimensions")}
+                unknownValue={tCommon("unknownValue")}
                 value={
                   painting.width == null || painting.height == null
                     ? null
@@ -78,19 +84,23 @@ export function PaintingPage({
                 }
               />
               <PaintingDetail
-                label="Dostępność"
-                unknownValue="nieznana"
+                label={t("availability")}
+                unknownValue={tCommon("unknownValue")}
                 value={
                   painting.available ? (
-                    <span className="text-green-600">dostępny </span>
+                    <span className="text-green-600">
+                      {tCommon("available")}{" "}
+                    </span>
                   ) : (
-                    <span className="text-red-600">niedostępny</span>
+                    <span className="text-red-600">
+                      {tCommon("unavailable")}
+                    </span>
                   )
                 }
               />
             </div>
             <Button asChild className="bg-foreground sm:rounded-lg">
-              <Link href={orderUrl}>Zapytaj o obraz</Link>
+              <Link href={orderUrl}>{t("inquireAboutPainting")}</Link>
             </Button>
           </div>
         </div>

@@ -1,1 +1,83 @@
-{}
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "unknownYear": "unknown year",
+    "unknownValue": "unknown",
+    "noDescription": "no description",
+    "available": "available",
+    "unavailable": "unavailable",
+    "notFound": {
+      "title": "Not found",
+      "description": "The target page does not exist. Please make sure the entered address is correct.",
+      "backToHomepage": "Back to homepage"
+    }
+  },
+  "navbar": {
+    "toggleMenu": "Toggle menu",
+    "menu": "Menu",
+    "home": "Home",
+    "about": "About me",
+    "portfolio": "Portfolio",
+    "contact": "Contact",
+    "routeMappings": {
+      "about": "about",
+      "contact": "contact"
+    }
+  },
+  "footer": {
+    "artistName": "Grzegorz Kwiecień",
+    "contact": "Contact",
+    "termsOfService": "Terms of service",
+    "privacyPolicy": "Privacy policy",
+    "dataProtection": "GDPR",
+    "copyright": "Copyright © 2026 Grzegorz Kwiecień",
+    "scrollToTop": "Back to top",
+    "instagramLogo": "Instagram logo",
+    "facebookLogo": "Facebook logo"
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "painting": "Painting",
+    "dateRange": "1990 - 2020",
+    "seeMore": "See more",
+    "seeMoreWithTitle": "See more ({title})",
+    "scrollToPosition": "scroll to position {slideIndex}",
+    "noDescription": "painting without description",
+    "remaining": "Other",
+    "yearOfCreation": "Year of creation",
+    "paint": "Paint",
+    "paints": "Paints",
+    "material": "Material",
+    "dimensions": "Dimensions",
+    "availability": "Availability",
+    "backToPaintings": "Back to paintings",
+    "inquireAboutPainting": "Inquire about painting",
+    "year": "Year",
+    "fullSize": "{alt} - full size"
+  },
+  "contact": {
+    "title": "Contact",
+    "contactDetails": "Contact details",
+    "orderPainting": "Order a painting",
+    "orderPaintingDescription": "I create each painting with a specific person in mind. In the form, describe your vision – theme, size, colors, and all important details. I will respond as soon as possible to discuss the details of our collaboration.",
+    "namePlaceholder": "Full name",
+    "emailPlaceholder": "Email address",
+    "phonePlaceholder": "Phone number",
+    "contentPlaceholder": "Content",
+    "submit": "Send",
+    "sending": "Sending...",
+    "success": "Form submitted successfully!",
+    "error": "An error occurred while submitting the form",
+    "inquiryPrefix": "Inquiry regarding painting: {paintingId} ({paintingTitle}): "
+  },
+  "about": {
+    "title": "About Me",
+    "aboutMe": "About me"
+  },
+  "homepage": {
+    "painting": "Painting",
+    "artistName": "Grzegorz Kwiecień",
+    "paintingOfClothes": "painting of clothes"
+  }
+}

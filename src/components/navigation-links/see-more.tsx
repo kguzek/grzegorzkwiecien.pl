@@ -1,9 +1,15 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+
 import { NavigationLink } from "./navigation-link";
 import { NavigationLinkProps } from "./types";
 
 export function SeeMore({
-  label = "Zobacz więcej",
+  label,
   ...props
 }: Omit<NavigationLinkProps, "children"> & { label?: string }) {
-  return <NavigationLink {...props}>{label}</NavigationLink>;
+  const t = useTranslations("portfolio");
+
+  return <NavigationLink {...props}>{label ?? t("seeMore")}</NavigationLink>;
 }

@@ -1,4 +1,4 @@
-"use client";
+import { getTranslations } from "next-intl/server";
 
 import { cn } from "@/lib/utils";
 import { PaintingWithUrl } from "@/types";
@@ -8,11 +8,13 @@ import { PortfolioCard } from "./portfolio-card";
 
 const UNKNOWN_YEAR = "unknown-year" satisfies PropertyKey;
 
-export function PortfolioCards({
+export async function PortfolioCards({
   paintings,
 }: {
   paintings: PaintingWithUrl[];
 }) {
+  const t = await getTranslations("portfolio");
+
   const paintingsByYear = paintings.reduce<
     Partial<Record<number | typeof UNKNOWN_YEAR, PaintingWithUrl[]>>
   >((current, painting) => {
@@ -20,7 +22,7 @@ export function PortfolioCards({
     if (current[year] == null) {
       current[year] = [];
     }
-    current[year].push(painting);
+    current[year]!.push(painting);
     return current;
   }, {});
   const sortedPaintings = Object.entries(paintingsByYear).toSorted(
@@ -40,7 +42,7 @@ export function PortfolioCards({
             className="flex flex-col gap-10 md:gap-18"
           >
             <Heading
-              subheading={year === UNKNOWN_YEAR ? "Pozostałe" : year}
+              subheading={year === UNKNOWN_YEAR ? t("remaining") : year}
               thin
               className="max-md:justify-center"
             />

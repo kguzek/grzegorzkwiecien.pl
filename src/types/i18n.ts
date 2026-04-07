@@ -1,3 +1,3 @@
-import type { SUPPORTED_LOCALES } from "@/constants/i18n";
+import type { AppConfig } from "next-intl";
 
-export type Locale = (typeof SUPPORTED_LOCALES)[number];
+export type Locale = AppConfig["Locale"];

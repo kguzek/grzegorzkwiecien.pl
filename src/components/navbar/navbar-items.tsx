@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import type { ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
-import { Locale } from "@/types";
+import type { Locale } from "@/types";
 
 import { LanguageSwitcher } from "./language-switcher";
 import { NavbarItem } from "./navbar-item";

@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -27,6 +28,7 @@ import { StyledInput } from "./styled-input";
 import type { ContactFormValues } from "./types";
 
 export function ContactFormInner() {
+  const t = useTranslations("contact");
   const submit = useMutation({
     mutationKey: ["contact-form-submit"],
     mutationFn: async (values: ContactFormValues) => {
@@ -49,7 +51,10 @@ export function ContactFormInner() {
   const defaultContent =
     prefillPainting == null
       ? ""
-      : `Zapytanie dotyczące obrazu: ${prefillPaintingId} (${getPaintingTitle(prefillPainting, false)}): `;
+      : t("inquiryPrefix", {
+          paintingId: prefillPaintingId!,
+          paintingTitle: getPaintingTitle(prefillPainting, false),
+        });
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -64,20 +69,18 @@ export function ContactFormInner() {
     <form
       onSubmit={form.handleSubmit((values) =>
         toast.promise(submit.mutateAsync(values), {
-          loading: "Trwa przesyłanie...",
-          success: "Formularz przesłany pomyślnie!",
-          error: "Nastąpił błąd podczas przesyłania formularza",
+          loading: t("sending"),
+          success: t("success"),
+          error: t("error"),
         }),
       )}
     >
       <FieldSet className="w-full">
         <FieldLegend className="my-10 w-full">
-          <Heading heading="Zamów obraz" />
+          <Heading heading={t("orderPainting")} />
         </FieldLegend>
         <FieldDescription className="max-w-lg text-center text-lg">
-          Każdy obraz tworzę z myślą o konkretnej osobie. W formularzu opisz
-          swoją wizję – temat, rozmiar, kolory i wszystkie ważne detale.
-          Odpowiem jak najszybciej, aby omówić szczegóły współpracy.
+          {t("orderPaintingDescription")}
         </FieldDescription>
         <FieldGroup className="grid grid-cols-1 gap-2 md:gap-4 lg:grid-cols-2 lg:gap-6">
           <FieldGroup className="gap-[inherit]!">
@@ -88,7 +91,7 @@ export function ContactFormInner() {
                 <Field data-invalid={fieldState.invalid}>
                   <StyledInput
                     {...field}
-                    placeholder="Imię i nazwisko"
+                    placeholder={t("namePlaceholder")}
                     aria-invalid={fieldState.invalid}
                   />
                   {fieldState.invalid && (
@@ -105,7 +108,7 @@ export function ContactFormInner() {
                   <StyledInput
                     {...field}
                     type="email"
-                    placeholder="Adres email"
+                    placeholder={t("emailPlaceholder")}
                     aria-invalid={fieldState.invalid}
                   />
                   {fieldState.invalid && (
@@ -127,7 +130,7 @@ export function ContactFormInner() {
                         : "focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-[3px]",
                     )}
                     {...field}
-                    placeholder="Numer telefonu"
+                    placeholder={t("phonePlaceholder")}
                     aria-invalid={fieldState.invalid}
                   />
                   {fieldState.invalid && (
@@ -146,7 +149,7 @@ export function ContactFormInner() {
                   <Textarea
                     className="border-foreground h-full rounded-xl border-2 lg:p-6"
                     {...field}
-                    placeholder="Treść"
+                    placeholder={t("contentPlaceholder")}
                     aria-invalid={fieldState.invalid}
                   />
                   {fieldState.invalid && (
@@ -168,7 +171,7 @@ export function ContactFormInner() {
           className="bg-foreground cursor-pointer md:self-end md:rounded-xl md:px-10 md:py-6 lg:text-lg"
           type="submit"
         >
-          Wyślij
+          {t("submit")}
         </Button>
       </FieldSet>
     </form>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 import { getPaintingTitle } from "@/lib/get-painting-title";
@@ -14,9 +15,12 @@ export function PortfolioPreviewContent({
   paintings: Painting[];
 }) {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const t = useTranslations("portfolio");
   const activeSlide = paintings[activeSlideIndex];
   const seeMoreHref = `/portfolio/painting/${activeSlide.id}`;
-  const seeMoreLabel = `Zobacz więcej (${getPaintingTitle(activeSlide)})`;
+  const seeMoreLabel = t("seeMoreWithTitle", {
+    title: getPaintingTitle(activeSlide),
+  });
   return (
     <>
       <PortfolioCarousel

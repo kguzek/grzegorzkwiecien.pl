@@ -1,3 +1,4 @@
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
 import { getImageUrl } from "@/api/get-image-url";
@@ -8,7 +9,7 @@ import { AboutSectionData } from "@/types/backend";
 
 import { HomepageHeading } from "../homepage";
 
-export function AboutSection({
+export async function AboutSection({
   className,
   section,
   isPreview = false,
@@ -17,6 +18,8 @@ export function AboutSection({
   section: AboutSectionData;
   isPreview?: boolean;
 }) {
+  const t = await getTranslations("about");
+
   return (
     <div
       className={cn(
@@ -26,7 +29,7 @@ export function AboutSection({
     >
       {isPreview ? (
         <HomepageHeading className="max-lg:mt-5 lg:absolute lg:left-0 lg:mt-10">
-          O Mnie
+          {t("title")}
         </HomepageHeading>
       ) : null}
       <section

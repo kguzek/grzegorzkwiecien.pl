@@ -20,15 +20,12 @@ export function NavbarItem({
   );
 
   return (
-    <li>
+    <li className="flex justify-center lg:min-w-27">
       <Button
         variant="ghost"
-        className={cn(
-          "h-auto w-full justify-start px-4 py-3 text-lg font-semibold",
-          {
-            "bg-accent": isActive,
-          },
-        )}
+        className={cn("h-auto w-full px-4 py-3 text-lg font-semibold", {
+          "bg-accent": isActive,
+        })}
         asChild
       >
         <Link {...props}>{label}</Link>

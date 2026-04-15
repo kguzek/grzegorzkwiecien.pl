@@ -41,7 +41,9 @@ export function NavbarItems({
         onClick={closeNavbar}
       />
       <NavbarItem href="/contact" label={t("contact")} onClick={closeNavbar} />
-      <LanguageSwitcher locale={locale} pathname={pathname} />
+      <li className="min-w-8 border max-md:self-center">
+        <LanguageSwitcher locale={locale} pathname={pathname} />
+      </li>
     </ul>
   );
 }

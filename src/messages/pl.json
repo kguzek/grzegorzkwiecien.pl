@@ -16,7 +16,7 @@
   "navbar": {
     "toggleMenu": "Przełącz menu",
     "menu": "Menu",
-    "home": "Strona główna",
+    "home": "Home",
     "about": "O mnie",
     "portfolio": "Portfolio",
     "contact": "Kontakt",
@@ -78,6 +78,6 @@
   "homepage": {
     "painting": "Malarstwo",
     "artistName": "Grzegorz Kwiecień",
-    "paintingOfClothes": "painting of clothes"
+    "paintingOfClothes": "obraz ubrań"
   }
 }

@@ -28,6 +28,7 @@ export function PaintingImageZoom({
   previewImageUrl: string;
 }) {
   const t = useTranslations("portfolio");
+  const tCommon = useTranslations("common");
   const ref = useRef<HTMLButtonElement>(null);
   const [pos, setPos] = useState({ x: 0.5, y: 0.5 });
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -91,7 +92,11 @@ export function PaintingImageZoom({
           <DialogHeader>
             <DialogTitle>{imageAlt}</DialogTitle>
             <DialogDescription asChild>
-              <PaintingDetail label={t("year")} value={painting.year} />
+              <PaintingDetail
+                label={t("year")}
+                value={painting.year}
+                unknownValue={tCommon("unknownYear")}
+              />
             </DialogDescription>
           </DialogHeader>
         </VisuallyHidden.Root>

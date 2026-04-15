@@ -65,6 +65,7 @@ export function PaintingPage({
               <PaintingDetail
                 label={t("yearOfCreation")}
                 value={painting.year}
+                unknownValue={tCommon("unknownYear")}
               />
               <PaintingDetail
                 label={painting.paints.length > 1 ? t("paints") : t("paint")}

@@ -3,11 +3,11 @@ import { getServerSideSitemap } from "next-sitemap";
 
 import { getCategories } from "@/api/get-categories";
 import { getPaintingIds } from "@/api/get-painting-ids";
-import { WEBSITE_URL } from "@/constants";
+import { DEFAULT_LOCALE, WEBSITE_URL } from "@/constants";
 
 export async function GET() {
   const [categories, paintings] = await Promise.all([
-    getCategories({ locale: "en" }),
+    getCategories({ locale: DEFAULT_LOCALE }),
     getPaintingIds(),
   ]);
 

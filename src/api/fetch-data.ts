@@ -31,17 +31,31 @@ function translateData(
   {
     translations,
     ...item
-  }: {
+  }: Record<string, unknown> & {
     translations?: Record<string, unknown>[];
   },
 ) {
-  if (translations?.length !== 1) {
-    throw new Error(
-      `Expected exactly one translation for locale ${locale}, but got ${translations?.length}`,
-    );
+  for (const [key, value] of Object.entries(item)) {
+    if (
+      value != null &&
+      typeof value === "object" &&
+      "translations" in value &&
+      typeof value.translations === "object"
+    ) {
+      item[key] = translateData(
+        locale,
+        value as { translations: Record<string, unknown>[] },
+      );
+    }
+  }
+  if (translations == null || translations?.length == 0) {
+    return item;
   }
   // don't translate the id
-  const { id, Languages_code, ...translation } = translations[0];
+  const { id, Languages_code, ...translation } =
+    translations.length === 1
+      ? translations[0]
+      : translations.find((t) => t.Languages_code === locale)!;
   return { ...item, ...translation };
 }
 
@@ -50,12 +64,12 @@ export interface FetchOptions {
   options?: RequestInit;
   filters?: FetchFilters;
   limit?: number;
+  locale?: Locale | null;
 }
 
 interface FetchArgs extends FetchOptions {
   endpoint: string;
   fields?: string[];
-  locale?: Locale | null;
 }
 
 export function fetchData<T extends z.ZodSchema>(
@@ -115,6 +129,10 @@ export async function fetchData({
       ? data.map((item) => translateData(locale, item))
       : translateData(locale, data);
   }
-  const result = schema.parse(data);
-  return result;
+  try {
+    const result = schema.parse(data);
+    return result;
+  } catch (error) {
+    throw Error("zod shape invalid");
+  }
 }

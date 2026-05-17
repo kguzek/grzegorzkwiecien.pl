@@ -1,3 +1,4 @@
+import { getLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { getImageUrl } from "@/api/get-image-url";
@@ -9,7 +10,8 @@ export default async function SinglePaintingPage({
   params,
 }: PageProps<"/[locale]/portfolio/painting/[painting]">) {
   const { painting: paintingId } = await params;
-  const painting = await getPaintingById(paintingId);
+  const locale = await getLocale();
+  const painting = await getPaintingById({ id: paintingId, locale });
   if (painting == null) {
     notFound();
   }

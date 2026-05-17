@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { PAINTING_QUERY_FIELDS } from "@/constants";
 import { paintingSchema } from "@/schemas/painting-schema";
 
 import { fetchData } from "./fetch-data";
@@ -14,7 +15,7 @@ export const getPaintings = async ({
 }) => {
   const paintings = await fetchData({
     endpoint: "Paintings",
-    fields: ["*", "category.*", "material.*", "paints.Paints_id.*"],
+    fields: PAINTING_QUERY_FIELDS,
     schema: z.array(paintingSchema),
     ...options,
   });

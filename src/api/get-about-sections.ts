@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 import { aboutSchema } from "@/schemas/about-schema";
-import type { Locale } from "@/types";
 
+import type { FetchOptions } from "./fetch-data";
 import { fetchData } from "./fetch-data";
 
-export const getAboutSections = (options: { locale?: Locale } = {}) =>
+export const getAboutSections = (options: FetchOptions) =>
   fetchData({
     endpoint: "About",
     schema: z.array(aboutSchema),

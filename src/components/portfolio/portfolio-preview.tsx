@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { getPaintings } from "@/api/get-paintings";
 
@@ -9,7 +9,9 @@ import { PortfolioPreviewContent } from "./portfolio-preview-content";
 
 export async function PortfolioPreview() {
   const t = await getTranslations("portfolio");
+  const locale = await getLocale();
   const previewPaintings = await getPaintings({
+    locale,
     filters: { showInCarousel: true },
   });
   return (

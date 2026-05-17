@@ -68,7 +68,8 @@ function translateData(
   const { id, Languages_code, ...translation } =
     translations.length === 1
       ? translations[0]
-      : translations.find((t) => t.Languages_code === locale)!;
+      : (translations.find((t) => t.Languages_code === locale) ??
+        translations[0]);
   return { ...item, ...translation };
 }
 

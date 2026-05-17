@@ -15,7 +15,7 @@ export const getPaintings = async ({
 }) => {
   const paintings = await fetchData({
     endpoint: "Paintings",
-    fields: PAINTING_QUERY_FIELDS,
+    fields: [...PAINTING_QUERY_FIELDS],
     schema: z.array(paintingSchema),
     ...options,
   });

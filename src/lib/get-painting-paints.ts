@@ -4,9 +4,7 @@ export const getPaintingPaints = (
   painting: Painting,
   defaultPaint: string,
   delimiter = ", ",
-): string => {
-  console.log(painting.paints);
-  return painting.paints.length === 0
+): string =>
+  painting.paints.length === 0
     ? defaultPaint
     : painting.paints.map((p) => p.Paints_id.name).join(delimiter);
-};

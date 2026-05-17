@@ -7,7 +7,7 @@ import { WEBSITE_URL } from "@/constants";
 
 export async function GET() {
   const [categories, paintings] = await Promise.all([
-    getCategories(),
+    getCategories({ locale: "en" }),
     getPaintingIds(),
   ]);
 

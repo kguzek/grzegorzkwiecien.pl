@@ -1,7 +1,8 @@
 import type { z } from "zod";
 
 import { API_URL } from "@/constants";
-import { FetchFilters, StatusType } from "@/types/backend";
+import type { Locale } from "@/types";
+import type { FetchFilters, StatusType } from "@/types/backend";
 
 const setFilterSearchParams = (
   filters: FetchFilters,
@@ -35,6 +36,7 @@ export interface FetchOptions {
 interface FetchArgs extends FetchOptions {
   endpoint: string;
   fields?: string[];
+  locale?: Locale | null;
 }
 
 export function fetchData<T extends z.ZodSchema>(
@@ -50,6 +52,7 @@ export async function fetchData({
   options,
   filters = {},
   limit,
+  locale = null,
 }: FetchArgs & {
   schema?: z.ZodSchema;
 }) {
@@ -64,6 +67,12 @@ export async function fetchData({
     params.set("limit", limit.toString());
   }
   setFilterSearchParams(filters, params);
+  if (locale != null) {
+    params.set(
+      `deep[translations][_filter][Languages_code][code][_eq]`,
+      locale,
+    );
+  }
   const search = params.size === 0 ? "" : `?${params.toString()}`;
   const url = `${API_URL}/items/${endpoint}${search}`;
   const response = await fetch(url, {
@@ -77,7 +86,24 @@ export async function fetchData({
   if (schema == null) {
     return null;
   }
-  const { data } = await response.json();
+  let { data } = await response.json();
+  if (locale != null) {
+    data = data.map(
+      ({
+        translations,
+        ...item
+      }: {
+        translations?: Partial<z.infer<typeof schema>>[];
+      }) => {
+        if (translations?.length !== 1) {
+          throw new Error(
+            `Expected exactly one translation for locale ${locale}, but got ${translations?.length}`,
+          );
+        }
+        return { ...item, ...translations[0] };
+      },
+    );
+  }
   const result = schema.parse(data);
   return result;
 }

@@ -1,7 +1,8 @@
 import type { z } from "zod";
 
 import { API_URL } from "@/constants";
-import { FetchFilters, StatusType } from "@/types/backend";
+import type { Locale } from "@/types";
+import type { FetchFilters, StatusType } from "@/types/backend";
 
 const setFilterSearchParams = (
   filters: FetchFilters,
@@ -25,6 +26,25 @@ const setFilterSearchParams = (
   return params;
 };
 
+function translateData(
+  locale: Locale,
+  {
+    translations,
+    ...item
+  }: {
+    translations?: Record<string, unknown>[];
+  },
+) {
+  if (translations?.length !== 1) {
+    throw new Error(
+      `Expected exactly one translation for locale ${locale}, but got ${translations?.length}`,
+    );
+  }
+  // don't translate the id
+  const { id, Languages_code, ...translation } = translations[0];
+  return { ...item, ...translation };
+}
+
 export interface FetchOptions {
   status?: StatusType;
   options?: RequestInit;
@@ -35,6 +55,7 @@ export interface FetchOptions {
 interface FetchArgs extends FetchOptions {
   endpoint: string;
   fields?: string[];
+  locale?: Locale | null;
 }
 
 export function fetchData<T extends z.ZodSchema>(
@@ -50,12 +71,23 @@ export async function fetchData({
   options,
   filters = {},
   limit,
+  locale = null,
 }: FetchArgs & {
   schema?: z.ZodSchema;
 }) {
   const params = new URLSearchParams();
   if (status != null) {
     params.set("filter[status]", status);
+  }
+  if (locale != null) {
+    params.set(
+      `deep[translations][_filter][Languages_code][code][_eq]`,
+      locale,
+    );
+    if (fields.length === 0) {
+      fields.push("*");
+    }
+    fields.push("translations.*");
   }
   if (fields.length > 0) {
     params.set("fields", fields.join(","));
@@ -77,7 +109,12 @@ export async function fetchData({
   if (schema == null) {
     return null;
   }
-  const { data } = await response.json();
+  let { data } = await response.json();
+  if (locale != null) {
+    data = Array.isArray(data)
+      ? data.map((item) => translateData(locale, item))
+      : translateData(locale, data);
+  }
   const result = schema.parse(data);
   return result;
 }

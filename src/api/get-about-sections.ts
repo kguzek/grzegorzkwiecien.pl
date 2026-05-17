@@ -9,6 +9,5 @@ export const getAboutSections = (options: { locale?: Locale } = {}) =>
   fetchData({
     endpoint: "About",
     schema: z.array(aboutSchema),
-    fields: ["*", "translations.*"],
     ...options,
   });

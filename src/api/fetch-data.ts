@@ -26,6 +26,25 @@ const setFilterSearchParams = (
   return params;
 };
 
+function translateData(
+  locale: Locale,
+  {
+    translations,
+    ...item
+  }: {
+    translations?: Record<string, unknown>[];
+  },
+) {
+  if (translations?.length !== 1) {
+    throw new Error(
+      `Expected exactly one translation for locale ${locale}, but got ${translations?.length}`,
+    );
+  }
+  // don't translate the id
+  const { id, Languages_code, ...translation } = translations[0];
+  return { ...item, ...translation };
+}
+
 export interface FetchOptions {
   status?: StatusType;
   options?: RequestInit;
@@ -60,6 +79,16 @@ export async function fetchData({
   if (status != null) {
     params.set("filter[status]", status);
   }
+  if (locale != null) {
+    params.set(
+      `deep[translations][_filter][Languages_code][code][_eq]`,
+      locale,
+    );
+    if (fields.length === 0) {
+      fields.push("*");
+    }
+    fields.push("translations.*");
+  }
   if (fields.length > 0) {
     params.set("fields", fields.join(","));
   }
@@ -67,12 +96,6 @@ export async function fetchData({
     params.set("limit", limit.toString());
   }
   setFilterSearchParams(filters, params);
-  if (locale != null) {
-    params.set(
-      `deep[translations][_filter][Languages_code][code][_eq]`,
-      locale,
-    );
-  }
   const search = params.size === 0 ? "" : `?${params.toString()}`;
   const url = `${API_URL}/items/${endpoint}${search}`;
   const response = await fetch(url, {
@@ -88,21 +111,9 @@ export async function fetchData({
   }
   let { data } = await response.json();
   if (locale != null) {
-    data = data.map(
-      ({
-        translations,
-        ...item
-      }: {
-        translations?: Partial<z.infer<typeof schema>>[];
-      }) => {
-        if (translations?.length !== 1) {
-          throw new Error(
-            `Expected exactly one translation for locale ${locale}, but got ${translations?.length}`,
-          );
-        }
-        return { ...item, ...translations[0] };
-      },
-    );
+    data = Array.isArray(data)
+      ? data.map((item) => translateData(locale, item))
+      : translateData(locale, data);
   }
   const result = schema.parse(data);
   return result;

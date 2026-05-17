@@ -1,3 +1,4 @@
+import { getLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { getCategories } from "@/api/get-categories";
@@ -10,7 +11,9 @@ export default async function PortfolioCategoryPage({
   if (!categoryId || isNaN(+categoryId) || !isFinite(+categoryId)) {
     notFound();
   }
-  const categories = await getCategories();
+  const locale = await getLocale();
+  const categories = await getCategories({ locale });
+  console.log(categories);
   const selectedCategory = categories.find(
     (item) => String(item.id) === categoryId,
   );

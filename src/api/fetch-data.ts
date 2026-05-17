@@ -26,6 +26,17 @@ const setFilterSearchParams = (
   return params;
 };
 
+const isTranslationObject = (
+  obj: unknown,
+): obj is { translations: Record<string, unknown>[] } => {
+  return (
+    obj != null &&
+    typeof obj === "object" &&
+    "translations" in obj &&
+    typeof obj.translations === "object"
+  );
+};
+
 function translateData(
   locale: Locale,
   {
@@ -36,15 +47,17 @@ function translateData(
   },
 ) {
   for (const [key, value] of Object.entries(item)) {
-    if (
-      value != null &&
-      typeof value === "object" &&
-      "translations" in value &&
-      typeof value.translations === "object"
-    ) {
+    if (value == null) {
+      continue;
+    }
+    if (isTranslationObject(value)) {
       item[key] = translateData(
         locale,
         value as { translations: Record<string, unknown>[] },
+      );
+    } else if (Array.isArray(value)) {
+      item[key] = value.map((v) =>
+        isTranslationObject(v) ? translateData(locale, v) : v,
       );
     }
   }
@@ -129,10 +142,6 @@ export async function fetchData({
       ? data.map((item) => translateData(locale, item))
       : translateData(locale, data);
   }
-  try {
-    const result = schema.parse(data);
-    return result;
-  } catch (error) {
-    throw Error("zod shape invalid");
-  }
+  const result = schema.parse(data);
+  return result;
 }

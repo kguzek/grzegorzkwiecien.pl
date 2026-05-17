@@ -52,7 +52,8 @@ export function PortfolioCard({
         {painting.year ?? (
           <span className="italic">{tCommon("unknownYear")}</span>
         )}
-        , {getPaintingPaints(painting, " + ")}, {painting.material.name}
+        , {getPaintingPaints(painting, t("oil"), " + ")},{" "}
+        {painting.material.name}
       </div>
     </>
   );

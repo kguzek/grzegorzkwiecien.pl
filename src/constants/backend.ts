@@ -20,4 +20,5 @@ export const PAINTING_QUERY_FIELDS = [
   "material.*",
   "material.translations.*",
   "paints.Paints_id.*",
+  "paints.Paints_id.translations.*",
 ];

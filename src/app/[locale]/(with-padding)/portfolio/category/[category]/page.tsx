@@ -13,7 +13,6 @@ export default async function PortfolioCategoryPage({
   }
   const locale = await getLocale();
   const categories = await getCategories({ locale });
-  console.log(categories);
   const selectedCategory = categories.find(
     (item) => String(item.id) === categoryId,
   );

@@ -69,7 +69,7 @@ export function PaintingPage({
               />
               <PaintingDetail
                 label={painting.paints.length > 1 ? t("paints") : t("paint")}
-                value={getPaintingPaints(painting)}
+                value={getPaintingPaints(painting, t("oil"))}
               />
               <PaintingDetail
                 label={t("material")}

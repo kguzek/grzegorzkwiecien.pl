@@ -1,14 +1,14 @@
 import { z } from "zod";
 
 import { categorySchema } from "@/schemas/category-schema";
-import type { Locale } from "@/types";
 
+import type { FetchOptions } from "./fetch-data";
 import { fetchData } from "./fetch-data";
 
-export const getCategories = (options: { locale?: Locale } = {}) =>
+export const getCategories = (options: FetchOptions) =>
   fetchData({
     endpoint: "Categories",
-    fields: ["id", "name"],
+    fields: ["id"],
     schema: z.array(categorySchema),
     ...options,
   });

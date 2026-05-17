@@ -26,22 +26,50 @@ const setFilterSearchParams = (
   return params;
 };
 
+const isTranslationObject = (
+  obj: unknown,
+): obj is { translations: Record<string, unknown>[] } => {
+  return (
+    obj != null &&
+    typeof obj === "object" &&
+    "translations" in obj &&
+    typeof obj.translations === "object"
+  );
+};
+
 function translateData(
   locale: Locale,
   {
     translations,
     ...item
-  }: {
+  }: Record<string, unknown> & {
     translations?: Record<string, unknown>[];
   },
 ) {
-  if (translations?.length !== 1) {
-    throw new Error(
-      `Expected exactly one translation for locale ${locale}, but got ${translations?.length}`,
-    );
+  for (const [key, value] of Object.entries(item)) {
+    if (value == null) {
+      continue;
+    }
+    if (isTranslationObject(value)) {
+      item[key] = translateData(
+        locale,
+        value as { translations: Record<string, unknown>[] },
+      );
+    } else if (Array.isArray(value)) {
+      item[key] = value.map((v) =>
+        isTranslationObject(v) ? translateData(locale, v) : v,
+      );
+    }
+  }
+  if (translations == null || translations?.length == 0) {
+    return item;
   }
   // don't translate the id
-  const { id, Languages_code, ...translation } = translations[0];
+  const { id, Languages_code, ...translation } =
+    translations.length === 1
+      ? translations[0]
+      : (translations.find((t) => t.Languages_code === locale) ??
+        translations[0]);
   return { ...item, ...translation };
 }
 
@@ -50,12 +78,12 @@ export interface FetchOptions {
   options?: RequestInit;
   filters?: FetchFilters;
   limit?: number;
+  locale?: Locale | null;
 }
 
 interface FetchArgs extends FetchOptions {
   endpoint: string;
   fields?: string[];
-  locale?: Locale | null;
 }
 
 export function fetchData<T extends z.ZodSchema>(

@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 import { getPaintings } from "@/api/get-paintings";
 import { Category } from "@/types/backend";
@@ -16,7 +16,9 @@ export async function Portfolio({
   selectedCategory: Category;
 }) {
   const t = await getTranslations("portfolio");
+  const locale = await getLocale();
   const paintings = await getPaintings({
+    locale,
     filters: { category: { id: selectedCategory.id } },
   });
 

@@ -1,9 +1,10 @@
 services:
   database:
-    image: postgis/postgis:13-master
+    image: docker.io/postgis/postgis:13-master
     restart: always
+    container_name: gkp_postgres
     volumes:
-      - ${VOLUME_PATH_PREFIX}/database:/var/lib/postgresql/data
+      - ${VOLUME_PATH_PREFIX}/database:/var/lib/postgresql/data:Z
     environment:
       POSTGRES_USER: "directus"
       POSTGRES_PASSWORD: "directus"
@@ -17,8 +18,9 @@ services:
       start_period: 30s
 
   cache:
-    image: redis:6
+    image: docker.io/redis:6
     restart: always
+    container_name: gkp_redis
     healthcheck:
       test: ["CMD-SHELL", "[ $$(redis-cli ping) = 'PONG' ]"]
       interval: 10s
@@ -28,13 +30,14 @@ services:
       start_period: 30s
 
   directus:
-    image: directus/directus:latest
+    image: docker.io/directus/directus:latest
     restart: always
+    container_name: gkp_directus
     ports:
       - ${DIRECTUS_PORT}:8055
     volumes:
-      - ${VOLUME_PATH_PREFIX}/uploads:/directus/uploads
-      - ${VOLUME_PATH_PREFIX}/extensions:/directus/extensions
+      - ${VOLUME_PATH_PREFIX}/uploads:/directus/uploads:Z
+      - ${VOLUME_PATH_PREFIX}/extensions:/directus/extensions:Z
     depends_on:
       database:
         condition: service_healthy

@@ -1,0 +1,90 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    env:
+      DIRECTUS_PUBLIC_URL: ${{ vars.DIRECTUS_PUBLIC_URL || 'https://cms.grzegorzkwiecien.pl' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Read Pages configuration
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Require the production custom domain
+        env:
+          PAGES_HOST: ${{ steps.pages.outputs.host }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          if [ "$PAGES_HOST" != "malarstwo.grzegorzkwiecien.pl" ] || [ -n "$PAGES_BASE_PATH" ]; then
+            echo '::error::Configure malarstwo.grzegorzkwiecien.pl in Settings > Pages before deploying. This build uses root-relative URLs, not a repository subpath.'
+            exit 1
+          fi
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check types and lint
+        run: |
+          pnpm types:check
+          pnpm lint
+          pnpm knip
+
+      - name: Build static pages from public CMS data
+        run: pnpm build
+
+      - name: Install test browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Verify the static artifact
+        run: pnpm test:static
+
+      - name: Upload only the static website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

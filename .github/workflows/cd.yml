@@ -24,7 +24,7 @@ jobs:
       DIRECTUS_PUBLIC_URL: ${{ vars.DIRECTUS_PUBLIC_URL || 'https://cms.grzegorzkwiecien.pl' }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Read Pages configuration
         id: pages

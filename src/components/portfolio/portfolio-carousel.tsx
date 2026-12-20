@@ -1,5 +1,3 @@
-"use client";
-
 import type { ComponentProps } from "react";
 import { useRef } from "react";
 import {
@@ -7,8 +5,10 @@ import {
   StackedCarousel,
 } from "react-stacked-center-carousel";
 
-import type { Painting } from "@/types";
+import { useBrowserLocation } from "@/lib/use-browser-location";
+import type { PaintingWithUrl } from "@/types";
 
+import { PortfolioCard } from "./portfolio-card";
 import { PortfolioCarouselArrow } from "./portfolio-carousel-arrow";
 import { PortfolioCarouselCard } from "./portfolio-carousel-card";
 
@@ -19,12 +19,27 @@ export function PortfolioCarousel({
   paintings,
   onActiveSlideChange,
 }: {
-  paintings: Painting[];
+  paintings: PaintingWithUrl[];
   onActiveSlideChange: ComponentProps<
     typeof StackedCarousel
   >["onActiveSlideChange"];
 }) {
   const carouselRef = useRef<StackedCarousel>(undefined);
+  const location = useBrowserLocation();
+  if (!location) {
+    return (
+      <div className="flex h-100 w-full justify-center sm:h-150">
+        <PortfolioCard
+          painting={paintings[0]}
+          className="h-80 w-auto sm:h-140"
+          width={300}
+          height={500}
+          isHoverable={false}
+          isLink={false}
+        />
+      </div>
+    );
+  }
   return (
     <div className="w-full sm:relative">
       <ResponsiveContainer

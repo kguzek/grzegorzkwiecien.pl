@@ -1,6 +1,6 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { useTranslations } from "use-intl";
 
-import { getPaintings } from "@/api/get-paintings";
+import type { PaintingWithUrl } from "@/types";
 import { Category } from "@/types/backend";
 
 import { Heading } from "../heading";
@@ -8,20 +8,16 @@ import { PageTitle } from "../page-title";
 import { Section } from "../section";
 import { PortfolioCategoryTabs } from "./portfolio-category-tabs";
 
-export async function Portfolio({
+export function Portfolio({
   categories,
   selectedCategory,
+  paintings,
 }: {
   categories: Category[];
   selectedCategory: Category;
+  paintings: PaintingWithUrl[];
 }) {
-  const t = await getTranslations("portfolio");
-  const locale = await getLocale();
-  const paintings = await getPaintings({
-    locale,
-    filters: { category: { id: selectedCategory.id } },
-  });
-
+  const t = useTranslations("portfolio");
   return (
     <Section id="portfolio">
       <PageTitle>{t("title")}</PageTitle>

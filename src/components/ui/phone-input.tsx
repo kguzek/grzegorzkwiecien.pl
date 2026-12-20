@@ -1,4 +1,3 @@
-"use client";
 // copied from: https://shadcn-phone-input.vercel.app
 // Copyright (c) 2024 Omer Alpi
 import { CommandSeparator } from "cmdk";

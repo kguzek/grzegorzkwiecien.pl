@@ -65,84 +65,65 @@ function translateData(
     return item;
   }
   // don't translate the id
-  const { id, Languages_code, ...translation } =
+  const translation =
     translations.length === 1
       ? translations[0]
       : (translations.find((t) => t.Languages_code === locale) ??
         translations[0]);
-  return { ...item, ...translation };
+  const translatedFields = { ...translation };
+  delete translatedFields.id;
+  delete translatedFields.Languages_code;
+  return { ...item, ...translatedFields };
 }
 
 export interface FetchOptions {
   status?: StatusType;
-  options?: RequestInit;
   filters?: FetchFilters;
-  limit?: number;
-  locale?: Locale | null;
+  locale: Locale;
+  signal?: AbortSignal;
 }
 
 interface FetchArgs extends FetchOptions {
-  endpoint: string;
+  endpoint: "About" | "Categories" | "Paintings";
   fields?: string[];
 }
 
-export function fetchData<T extends z.ZodSchema>(
-  args: FetchArgs & { schema: T },
-): Promise<z.infer<T>>;
-export function fetchData(args: FetchArgs): Promise<null>;
-
-export async function fetchData({
+export async function fetchData<T extends z.ZodSchema>({
   endpoint,
   schema,
-  fields = [],
+  fields = ["*"],
   status,
-  options,
   filters = {},
-  limit,
-  locale = null,
-}: FetchArgs & {
-  schema?: z.ZodSchema;
-}) {
-  const params = new URLSearchParams();
+  locale,
+  signal,
+}: FetchArgs & { schema: T }): Promise<z.infer<T>> {
+  if (!API_URL) {
+    throw new Error("Missing DIRECTUS_PUBLIC_URL");
+  }
+
+  const params = new URLSearchParams({
+    limit: "-1",
+    fields: [...fields, "translations.*"].join(","),
+    "deep[translations][_filter][Languages_code][code][_eq]": locale,
+  });
   if (status != null) {
     params.set("filter[status]", status);
   }
-  if (locale != null) {
-    params.set(
-      `deep[translations][_filter][Languages_code][code][_eq]`,
-      locale,
-    );
-    if (fields.length === 0) {
-      fields.push("*");
-    }
-    fields.push("translations.*");
-  }
-  if (fields.length > 0) {
-    params.set("fields", fields.join(","));
-  }
-  if (limit != null) {
-    params.set("limit", limit.toString());
-  }
   setFilterSearchParams(filters, params);
-  const search = params.size === 0 ? "" : `?${params.toString()}`;
-  const url = `${API_URL}/items/${endpoint}${search}`;
-  const response = await fetch(url, {
-    ...options,
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    next: { revalidate: 300 },
+
+  const response = await fetch(`${API_URL}/items/${endpoint}?${params}`, {
+    cache: "no-cache",
+    signal: signal ?? AbortSignal.timeout(15000),
   });
-  if (response.status < 200 || response.status > 299) {
-    throw new Error(`HTTP Error: ${response.status} ${response.statusText}`);
+  if (!response.ok) {
+    throw new Error(
+      `Directus ${endpoint}: HTTP ${response.status} ${response.statusText}`,
+    );
   }
-  if (schema == null) {
-    return null;
-  }
-  let { data } = await response.json();
-  if (locale != null) {
-    data = Array.isArray(data)
+  const { data } = await response.json();
+  return schema.parse(
+    Array.isArray(data)
       ? data.map((item) => translateData(locale, item))
-      : translateData(locale, data);
-  }
-  const result = schema.parse(data);
-  return result;
+      : data,
+  );
 }

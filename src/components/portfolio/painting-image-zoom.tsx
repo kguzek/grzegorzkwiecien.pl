@@ -1,8 +1,6 @@
-"use client";
-
-import { useTranslations } from "next-intl";
 import { VisuallyHidden } from "radix-ui";
 import { useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 
 import {
   Dialog,
@@ -68,7 +66,8 @@ export function PaintingImageZoom({
           width={previewSize}
           height={0}
           className="block h-auto w-full"
-          preload
+          loading="eager"
+          fetchPriority="high"
         />
         <ImageWithLoader
           alt={t("fullSize", { alt: imageAlt })}

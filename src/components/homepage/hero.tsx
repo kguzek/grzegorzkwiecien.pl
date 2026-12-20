@@ -1,12 +1,11 @@
-import { getTranslations } from "next-intl/server";
-import Image from "next/image";
+import { useTranslations } from "use-intl";
 
 import backgroundImage from "@/assets/background.jpg";
 
 import { Section } from "../section";
 
-export async function Hero() {
-  const t = await getTranslations("homepage");
+export function Hero() {
+  const t = useTranslations("homepage");
 
   return (
     <Section id="hero" className="relative flex h-dvh">
@@ -20,11 +19,11 @@ export async function Hero() {
           </span>
         </h1>
       </header>
-      <Image
+      <img
         src={backgroundImage}
         alt={t("paintingOfClothes")}
         className="absolute inset-0 -z-10 size-full object-cover opacity-50"
-        preload
+        fetchPriority="high"
       />
     </Section>
   );

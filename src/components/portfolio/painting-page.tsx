@@ -1,8 +1,5 @@
-"use client";
-
-import { Route } from "next";
-import { useTranslations } from "next-intl";
 import { useEffect } from "react";
+import { useTranslations } from "use-intl";
 
 import { Link } from "@/components/link";
 import { getPaintingPaints } from "@/lib/get-painting-paints";
@@ -22,8 +19,8 @@ export function PaintingPage({
   fullSizeImageUrl,
 }: {
   painting: Painting;
-  previewImageUrl: Route;
-  fullSizeImageUrl: Route;
+  previewImageUrl: string;
+  fullSizeImageUrl: string;
 }) {
   const t = useTranslations("portfolio");
   const tCommon = useTranslations("common");

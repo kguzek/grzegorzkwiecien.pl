@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { ComponentProps } from "react";
 
 import facebookLogo from "@/assets/facebook-logo.svg";
@@ -22,7 +21,7 @@ export function FooterSocial({
       href={CONTACT_DETAILS[type]}
       {...props}
     >
-      <Image
+      <img
         src={type === "instagram" ? instagramLogo : facebookLogo}
         alt={`${type} logo`}
         width={ICON_SIZE}

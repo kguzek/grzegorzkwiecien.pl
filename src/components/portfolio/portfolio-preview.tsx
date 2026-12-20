@@ -1,19 +1,18 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { useTranslations } from "use-intl";
 
-import { getPaintings } from "@/api/get-paintings";
+import type { PaintingWithUrl } from "@/types";
 
 import { Heading } from "../heading";
 import { HomepageHeading } from "../homepage";
 import { Section } from "../section";
 import { PortfolioPreviewContent } from "./portfolio-preview-content";
 
-export async function PortfolioPreview() {
-  const t = await getTranslations("portfolio");
-  const locale = await getLocale();
-  const previewPaintings = await getPaintings({
-    locale,
-    filters: { showInCarousel: true },
-  });
+export function PortfolioPreview({
+  paintings,
+}: {
+  paintings: PaintingWithUrl[];
+}) {
+  const t = useTranslations("portfolio");
   return (
     <Section
       id="portfolio-preview"
@@ -23,7 +22,12 @@ export async function PortfolioPreview() {
         <HomepageHeading>{t("title")}</HomepageHeading>
         <Heading heading={t("painting")} subheading={t("dateRange")} />
       </div>
-      <PortfolioPreviewContent paintings={previewPaintings} />
+      {paintings.length > 0 && (
+        <PortfolioPreviewContent
+          key={paintings.map(({ id }) => id).join(",")}
+          paintings={paintings}
+        />
+      )}
     </Section>
   );
 }

@@ -1,5 +1,5 @@
 import { ArrowLeft, CircleX } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "use-intl";
 
 import { Link } from "@/components/link";
 import { Button } from "@/components/ui/button";
@@ -12,8 +12,8 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 
-export default async function NotFound() {
-  const t = await getTranslations("common.notFound");
+export default function NotFound() {
+  const t = useTranslations("common.notFound");
 
   return (
     <Empty className="mt-40">

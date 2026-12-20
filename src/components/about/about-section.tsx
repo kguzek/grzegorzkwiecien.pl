@@ -1,5 +1,4 @@
-import { getTranslations } from "next-intl/server";
-import Image from "next/image";
+import { useTranslations } from "use-intl";
 
 import { getImageUrl } from "@/api/get-image-url";
 import { Heading } from "@/components/heading";
@@ -9,7 +8,7 @@ import { AboutSectionData } from "@/types/backend";
 
 import { HomepageHeading } from "../homepage";
 
-export async function AboutSection({
+export function AboutSection({
   className,
   section,
   isPreview = false,
@@ -18,7 +17,7 @@ export async function AboutSection({
   section: AboutSectionData;
   isPreview?: boolean;
 }) {
-  const t = await getTranslations("about");
+  const t = useTranslations("about");
 
   return (
     <div
@@ -48,13 +47,14 @@ export async function AboutSection({
         />
         {isPreview ? <SeeMore className="self-end" href="/about" /> : null}
       </section>
-      <Image
-        src={getImageUrl(section.image)}
+      <img
+        src={getImageUrl(section.image, 800)}
         alt={section.imageAlt}
         width={400}
         height={500}
         className="object-cover"
-        preload={!isPreview}
+        loading={isPreview ? "lazy" : "eager"}
+        fetchPriority={isPreview ? "auto" : "high"}
       />
     </div>
   );

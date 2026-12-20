@@ -1,14 +1,9 @@
-import { getLocale } from "next-intl/server";
-
-import { getAboutSections } from "@/api/get-about-sections";
+import type { AboutSectionData } from "@/types/backend";
 
 import { Section } from "../section";
 import { AboutSection } from "./about-section";
 
-export async function About() {
-  const locale = await getLocale();
-  const sections = await getAboutSections({ locale });
-
+export function About({ sections }: { sections: AboutSectionData[] }) {
   return (
     <Section
       id="about"

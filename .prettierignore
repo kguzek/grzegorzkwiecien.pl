@@ -1,1 +1,6 @@
 pnpm-lock.yaml
+dist
+.next
+.prerender-*
+next-env.d.ts
+public/*.xml

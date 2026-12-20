@@ -1,18 +1,10 @@
-import { Suspense } from "react";
+import { useBrowserLocation } from "@/lib/use-browser-location";
 
-import { Spinner } from "../spinner";
 import { ContactFormInner } from "./contact-form-inner";
 
 export function ContactForm() {
-  return (
-    <Suspense
-      fallback={
-        <div className="grid h-200 w-full place-items-center">
-          <Spinner />
-        </div>
-      }
-    >
-      <ContactFormInner />
-    </Suspense>
-  );
+  // The static document is shared by all query strings. Only the hydrated
+  // form is interactive, and it starts with the linked painting prefilled.
+  const location = useBrowserLocation();
+  return <ContactFormInner key={location} location={location} />;
 }

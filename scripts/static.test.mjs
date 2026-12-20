@@ -51,6 +51,17 @@ test(
     });
     assert.equal(redirect.status, 307);
     assert.equal(redirect.headers.get("location"), "/en/contact?paintingId=42");
+    for (const [language, expected] of [
+      ["en;q=0,fr", "/pl"],
+      ["fr,de,en-US;q=.8", "/en"],
+      ["en-US;q=0,en;q=.8", "/en"],
+    ]) {
+      const response = await fetch(site, {
+        redirect: "manual",
+        headers: { "Accept-Language": language },
+      });
+      assert.equal(response.headers.get("location"), expected, language);
+    }
     for (const locale of ["en", "pl"]) {
       const notFound = await fetch(
         `${site}/${locale}/portfolio/painting/999999999`,
@@ -93,8 +104,11 @@ test(
       const updatedTitle = "Updated directly in the CMS";
       page.on("pageerror", (error) => errors.push(error.message));
       await page.route(trackerURL, (route) => route.abort());
-      const revalidation = new Promise((resolve) => {
-        void page.route(/\/items\/Paintings\?/, resolve);
+      const firstPage = Promise.withResolvers();
+      await page.route(/\/items\/Paintings\?/, async (route) => {
+        const { searchParams } = new URL(route.request().url());
+        if (searchParams.get("offset") === "0") firstPage.resolve(route);
+        else await route.fulfill({ json: { data: [] } });
       });
       await page.route(assetPath, (route) =>
         route.request().url().startsWith(site)
@@ -104,7 +118,7 @@ test(
       await page.goto(`${site}${paintingPath}`);
       const title = page.locator("h1");
       assert.notEqual(await title.innerText(), updatedTitle);
-      const cmsResponse = await revalidation;
+      const cmsResponse = await firstPage.promise;
 
       const painting = await page
         .locator("#site-snapshot")
@@ -230,6 +244,176 @@ test(
       assert.deepEqual(errors, []);
     } finally {
       await context.close();
+    }
+  },
+);
+
+test(
+  "CMS pagination reads every row even when Directus caps a page at one item",
+  timeout,
+  async () => {
+    const page = await browser.newPage();
+    try {
+      await page.route(trackerURL, (route) => route.abort());
+      await page.route(assetPath, (route) =>
+        route.request().url().startsWith(site)
+          ? route.continue()
+          : route.abort(),
+      );
+      await page.route(/\/items\/(Categories|Paintings)\?/, async (route) => {
+        const url = new URL(route.request().url());
+        assert.equal(url.searchParams.get("sort"), "sort,id");
+        const offset = Number(url.searchParams.get("offset"));
+        const categories = [
+          { id: 2, name: "Test landscapes" },
+          { id: 3, name: "Second category" },
+        ];
+        const paintings = ["First live painting", "Second live painting"].map(
+          (description, index) => ({
+            id: 100001 + index,
+            description,
+            year: null,
+            width: null,
+            height: null,
+            image: "901c0a23-8a0e-42b3-b8aa-b2d9ba083c97",
+            columns: 1,
+            rows: 1,
+            available: true,
+            paints: [],
+            category: categories[0],
+            material: { id: 1, name: "Canvas" },
+            status: "published",
+          }),
+        );
+        const items = url.pathname.endsWith("/Categories")
+          ? categories
+          : paintings;
+        await route.fulfill({
+          json: { data: items.slice(offset, offset + 1) },
+        });
+      });
+      await page.goto(`${site}/en/portfolio/category/2`);
+      await page.getByText("Second category", { exact: true }).waitFor();
+      await page
+        .getByRole("heading", { name: "First live painting" })
+        .waitFor();
+      await page
+        .getByRole("heading", { name: "Second live painting" })
+        .waitFor();
+    } finally {
+      await page.close();
+    }
+  },
+);
+
+test(
+  "browser CMS revalidation times out and leaves the baked painting visible",
+  timeout,
+  async () => {
+    const page = await browser.newPage();
+    try {
+      await page.clock.install();
+      await page.route(trackerURL, (route) => route.abort());
+      await page.route(assetPath, (route) =>
+        route.request().url().startsWith(site)
+          ? route.continue()
+          : route.abort(),
+      );
+      const held = Promise.withResolvers();
+      await page.route(/\/items\/Paintings\?/, held.resolve);
+      const failed = page.waitForEvent("requestfailed", {
+        predicate: (request) => request.url().includes("/items/Paintings?"),
+      });
+      await page.goto(`${site}${paintingPath}`);
+      const request = await held.promise;
+      const title = await page.locator("h1").innerText();
+      await page.clock.fastForward(16_000);
+      assert.match((await failed).failure().errorText, /ABORTED/);
+      assert.equal(await page.locator("h1").innerText(), title);
+      await request.abort().catch(() => {});
+    } finally {
+      await page.close();
+    }
+  },
+);
+
+test(
+  "Umami's real automatic pageview drops the contact URL's search parameters",
+  timeout,
+  async () => {
+    const page = await browser.newPage();
+    try {
+      const autoPageview = Promise.withResolvers();
+      await page.route("https://analytics.guzek.uk/api/send", async (route) => {
+        const request = route.request();
+        if (request.method() === "POST")
+          autoPageview.resolve(request.postDataJSON().payload);
+        await route.fulfill({
+          headers: {
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "OPTIONS, POST",
+            "Access-Control-Allow-Headers": "*",
+          },
+          json: {},
+        });
+      });
+      await page.goto(
+        `${site}/en/contact?paintingId=42&paintingTitle=Do-not-track-this`,
+      );
+      const payload = await autoPageview.promise;
+      const url = new URL(payload.url, site);
+      assert.equal(url.pathname, "/en/contact");
+      assert.equal(url.search, "");
+    } finally {
+      await page.close();
+    }
+  },
+);
+
+test(
+  "invalid, throwing, and rejecting Umami trackers do not affect the form",
+  timeout,
+  async () => {
+    for (const tracker of ["malformed", "throw", "reject", "delayedReject"]) {
+      const page = await browser.newPage();
+      try {
+        const errors = [];
+        const release = Promise.withResolvers();
+        page.on("pageerror", (error) => errors.push(error.message));
+        await page.route(trackerURL, async (route) => {
+          if (tracker === "delayedReject") await release.promise;
+          const implementation = {
+            malformed: "true",
+            throw: '() => { throw new Error("Tracker failed"); }',
+            reject: '() => Promise.reject(new Error("Tracker rejected"))',
+            delayedReject:
+              '() => { window.sent++; return Promise.reject(new Error("Tracker rejected")); }',
+          }[tracker];
+          await route.fulfill({
+            contentType: "application/javascript",
+            body: `window.sent = 0; window.umami = { track: ${implementation} };`,
+          });
+        });
+        await page.goto(`${site}/en/contact`, {
+          waitUntil: tracker === "delayedReject" ? "domcontentloaded" : "load",
+        });
+        await page.locator('input[name="name"]').fill("Temporary Test");
+        await page.locator('input[name="email"]').fill("example@example.com");
+        await page.locator('input[name="phone"]').fill("+48500100200");
+        await page
+          .locator('textarea[name="content"]')
+          .fill("A valid contact form test message.");
+        await page.locator('button[type="submit"]').click();
+        await page.getByText(/temporarily unavailable/).waitFor();
+        if (tracker === "delayedReject") {
+          release.resolve();
+          await page.waitForFunction(() => window.sent === 1);
+        }
+        await page.evaluate(() => new Promise(requestAnimationFrame));
+        assert.deepEqual(errors, [], tracker);
+      } finally {
+        await page.close();
+      }
     }
   },
 );

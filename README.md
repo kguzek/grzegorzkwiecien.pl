@@ -16,7 +16,7 @@ Open http://localhost:3000. `VITE_DIRECTUS_PUBLIC_URL` can override the
 Directus URL for the frontend. The URL must be reachable by the build and
 through the public browser; no CMS token is needed. Directus must permit
 anonymous reads of published content and allow the website origin through
-CORS. The example Directus setup is in `compose.yaml`.
+CORS. Directus About entries contain trusted rich HTML from CMS editors. The example Directus setup is in `compose.yaml`.
 
 ## Build and deploy
 
@@ -52,4 +52,4 @@ hydration, CMS updates, and the contact form.
 The inquiry link still prefills the contact form and form validation still
 runs. Submitting valid data shows a localized temporarily-unavailable
 message and records the Umami event `backend-action-unavailable` with
-`action: contact-form-submit`. No form values are sent or added to analytics.
+`action: contact-form-submit`. No form values are sent or added to analytics. Umami excludes query parameters from pageview URLs.

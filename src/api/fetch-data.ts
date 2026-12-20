@@ -103,6 +103,7 @@ export async function fetchData<T extends z.ZodSchema>({
 
   const params = new URLSearchParams({
     limit: "-1",
+    sort: "sort,id",
     fields: [...fields, "translations.*"].join(","),
     "deep[translations][_filter][Languages_code][code][_eq]": locale,
   });
@@ -111,20 +112,48 @@ export async function fetchData<T extends z.ZodSchema>({
   }
   setFilterSearchParams(filters, params);
 
-  const response = await fetch(`${API_URL}/items/${endpoint}?${params}`, {
-    cache: "no-cache",
-    credentials: "omit",
-    signal: signal ?? AbortSignal.timeout(15000),
-  });
-  if (!response.ok) {
-    throw new Error(
-      `Directus ${endpoint}: HTTP ${response.status} ${response.statusText}`,
-    );
-  }
-  const { data } = await response.json();
-  return schema.parse(
-    Array.isArray(data)
-      ? data.map((item) => translateData(locale, item))
-      : data,
+  const controller = new AbortController();
+  const timeout = setTimeout(
+    () => controller.abort(new Error("Directus request timed out")),
+    15_000,
   );
+  const cancel = () => controller.abort(signal?.reason);
+  signal?.addEventListener("abort", cancel, { once: true });
+  if (signal?.aborted) cancel();
+
+  try {
+    const items: Record<string, unknown>[] = [];
+    const ids = new Set<unknown>();
+    while (true) {
+      params.set("offset", String(items.length));
+      const response = await fetch(`${API_URL}/items/${endpoint}?${params}`, {
+        cache: "no-cache",
+        credentials: "omit",
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        throw new Error(
+          `Directus ${endpoint}: HTTP ${response.status} ${response.statusText}`,
+        );
+      }
+      const { data } = await response.json();
+      if (!Array.isArray(data)) {
+        throw new Error(`Directus ${endpoint}: expected a collection`);
+      }
+      // A server-side QUERY_LIMIT_MAX can make a nonempty page shorter than
+      // requested. Continue to the end of the collection, using a stable sort.
+      if (data.length === 0) break;
+      for (const item of data) {
+        if (ids.has(item?.id)) {
+          throw new Error(`Directus ${endpoint}: repeated ID while paginating`);
+        }
+        ids.add(item?.id);
+        items.push(translateData(locale, item));
+      }
+    }
+    return schema.parse(items);
+  } finally {
+    clearTimeout(timeout);
+    signal?.removeEventListener("abort", cancel);
+  }
 }

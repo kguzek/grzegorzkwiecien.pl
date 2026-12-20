@@ -161,13 +161,13 @@ test(
             body: "window.events = []; window.umami = { track: (...event) => window.events.push(event) };",
           }),
         );
-        await page.goto(
-          `${site}/${locale}/contact?paintingId=42&paintingTitle=Painting`,
-        );
+        const paintingTitle = "Łódź, Światło i śnieg";
+        const query = new URLSearchParams({ paintingId: "42", paintingTitle });
+        await page.goto(`${site}/${locale}/contact?${query}`);
         const content = page.locator('textarea[name="content"]:enabled');
         const prefilled = await content.inputValue();
         assert.match(prefilled, /42/);
-        assert.match(prefilled, /Painting/);
+        assert.ok(prefilled.includes(paintingTitle));
         const submit = page.locator('button[type="submit"]');
         await submit.click();
         assert.equal(await page.evaluate(() => window.events.length), 0);
@@ -232,6 +232,15 @@ test(
         href,
       );
       await link.click();
+      const englishPainting = new URL(page.url());
+      const polishPainting = englishPainting.pathname.replace(
+        /^\/en\//,
+        "/pl/",
+      );
+      await page.getByRole("link", { name: "Switch to Polski" }).click();
+      await page.waitForURL(`${site}${polishPainting}`);
+      await page.getByRole("link", { name: "Switch to English" }).click();
+      await page.waitForURL(englishPainting.href);
       await page.locator("button.cursor-zoom-in").click();
       await page.getByRole("dialog").waitFor();
       await page.keyboard.press("Escape");
@@ -285,9 +294,12 @@ test(
             status: "published",
           }),
         );
+        const paintingId = url.searchParams.get("filter[id]");
         const items = url.pathname.endsWith("/Categories")
           ? categories
-          : paintings;
+          : paintings.filter(
+              ({ id }) => paintingId === null || id === Number(paintingId),
+            );
         await route.fulfill({
           json: { data: items.slice(offset, offset + 1) },
         });
@@ -297,6 +309,13 @@ test(
       await page
         .getByRole("heading", { name: "First live painting" })
         .waitFor();
+      await page
+        .getByRole("heading", { name: "Second live painting" })
+        .waitFor();
+      const newPainting = await page.goto(
+        `${site}/en/portfolio/painting/100002`,
+      );
+      assert.equal(newPainting.status(), 404);
       await page
         .getByRole("heading", { name: "Second live painting" })
         .waitFor();

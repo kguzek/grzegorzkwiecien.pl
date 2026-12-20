@@ -1,6 +1,6 @@
 # GitHub Pages deployment
 
-`.github/workflows/pages.yml` builds and tests the Vite artifact, uploads only
+`.github/workflows/cd.yml` builds and tests the Vite artifact, uploads only
 `dist/`, and deploys through GitHub's official Pages actions. Pushes to `main`
 deploy automatically; the workflow can also be run manually on `main`. Feature
 branches and pull requests cannot deploy production through this workflow.

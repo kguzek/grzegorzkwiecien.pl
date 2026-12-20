@@ -6,11 +6,93 @@ import { after, before, test } from "node:test";
 import { chromium } from "playwright";
 
 const site = process.env.STATIC_TEST_URL;
+const canonicalSite = "https://malarstwo.grzegorzkwiecien.pl";
 const assetPath = /\/assets\//;
 const trackerURL = "https://analytics.guzek.uk/script.js";
 const timeout = { timeout: 30_000 };
+const fixedPaths = [
+  "/",
+  "/about",
+  "/portfolio",
+  "/contact",
+  "/data-protection",
+  "/privacy-policy",
+  "/terms-of-service",
+];
 let browser;
 let paintingPath;
+let categoryPath;
+let dynamicUrls;
+
+async function readSitemap(name) {
+  const response = await fetch(`${site}/${name}`);
+  assert.equal(response.status, 200);
+  return [...(await response.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(
+    ([, url]) => url,
+  );
+}
+
+async function assertHomepages(origin) {
+  const suffix = "?source=homepage#hero";
+  for (const javaScriptEnabled of [false, true]) {
+    const context = await browser.newContext({
+      javaScriptEnabled,
+      locale: "en-GB",
+    });
+    try {
+      await context.addCookies([
+        { name: "NEXT_LOCALE", value: "en", url: origin },
+      ]);
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.route(trackerURL, (route) => route.abort());
+      await page.route(/\/items\//, (route) => route.abort());
+      await page.route(assetPath, (route) =>
+        route.request().url().startsWith(origin)
+          ? route.continue()
+          : route.abort(),
+      );
+      for (const path of ["/", "/pl", "/pl/", "/en", "/en/"]) {
+        const english = path.startsWith("/en");
+        const url = `${origin}${path}${suffix}`;
+        assert.equal((await page.goto(url)).status(), 200);
+        const locale = english ? "en" : "pl";
+        const translatedPath = english ? "/" : "/en";
+        const nav = page.locator("nav");
+        await nav
+          .locator(
+            `a[href="${translatedPath}${javaScriptEnabled ? suffix : ""}"]`,
+          )
+          .waitFor();
+        assert.equal(await page.locator("html").getAttribute("lang"), locale);
+        assert.match(
+          await page.locator("#hero h1").innerText(),
+          english ? /Paintings/ : /Malarstwo/,
+        );
+        assert.equal(page.url(), url);
+        assert.equal(
+          await nav
+            .getByRole("link", { name: english ? "Contact" : "Kontakt" })
+            .getAttribute("href"),
+          english ? "/en/contact" : "/contact",
+        );
+      }
+      if (javaScriptEnabled) {
+        await page.getByRole("link", { name: "Switch to Polski" }).click();
+        await page.waitForURL(`${origin}/${suffix}`);
+        assert.match(await page.locator("#hero h1").innerText(), /Malarstwo/);
+        assert.equal(
+          await page.evaluate(() => document.cookie),
+          "NEXT_LOCALE=en",
+        );
+      }
+      assert.deepEqual(errors, []);
+    } finally {
+      await context.close();
+    }
+  }
+}
 
 async function fillContactDetails(page) {
   await page.locator('input[name="name"]').fill("Temporary Test");
@@ -19,9 +101,16 @@ async function fillContactDetails(page) {
 }
 
 before(async () => {
-  const sitemap = await (await fetch(`${site}/server-sitemap.xml`)).text();
-  paintingPath = sitemap.match(/\/en\/portfolio\/painting\/\d+/)?.[0];
+  dynamicUrls = await readSitemap("server-sitemap.xml");
+  const dynamicPaths = dynamicUrls.map((url) => new URL(url).pathname);
+  paintingPath = dynamicPaths.find((path) =>
+    /^\/en\/portfolio\/painting\/\d+$/.test(path),
+  );
+  categoryPath = dynamicPaths.find((path) =>
+    /^\/en\/portfolio\/category\/\d+$/.test(path),
+  );
   assert.ok(paintingPath, "The dynamic sitemap contains a localized painting");
+  assert.ok(categoryPath, "The dynamic sitemap contains a localized category");
   browser = await chromium.launch({
     executablePath: process.env.BROWSER_EXECUTABLE || undefined,
   });
@@ -32,55 +121,106 @@ after(async () => {
 });
 
 test(
-  "nginx serves localized content, redirects, and real 404 responses",
+  "nginx serves canonical and legacy pages directly with localized SEO and 404s",
   timeout,
   async () => {
-    const paths = [
-      "/en",
-      "/en/about",
-      "/en/portfolio",
-      "/en/contact",
-      paintingPath,
-    ];
-    for (const path of paths) {
-      const response = await fetch(`${site}${path}`, { redirect: "manual" });
-      assert.equal(response.status, 200, path);
-      const html = await response.text();
-      assert.match(html, /<html lang="en"/);
-      assert.match(html, /<footer/);
-      assert.ok(
-        html.includes(
-          `rel="canonical" href="https://malarstwo.grzegorzkwiecien.pl${path}"`,
-        ),
-      );
+    const paths = [...fixedPaths, paintingPath.slice(3), categoryPath.slice(3)];
+    for (const polishPath of paths) {
+      const suffix = polishPath === "/" ? "" : polishPath;
+      const englishPath = `/en${suffix}`;
+      const polishUrl = `${canonicalSite}${polishPath}`;
+      const englishUrl = `${canonicalSite}${englishPath}`;
+      for (const [path, locale, canonical] of [
+        [polishPath, "pl", polishUrl],
+        [`/pl${suffix}`, "pl", polishUrl],
+        [englishPath, "en", englishUrl],
+      ]) {
+        const response = await fetch(`${site}${path}?source=legacy`, {
+          redirect: "manual",
+          headers: {
+            "Accept-Language": "en-GB,pl;q=0.8",
+            Cookie: "NEXT_LOCALE=en",
+          },
+        });
+        assert.equal(response.status, 200, path);
+        assert.equal(response.headers.get("location"), null, path);
+        const html = await response.text();
+        assert.match(html, new RegExp(`<html lang="${locale}"`));
+        assert.match(html, /<footer/);
+        assert.deepEqual(
+          [...html.matchAll(/rel="canonical" href="([^"]+)"/g)].map(
+            ([, url]) => url,
+          ),
+          [canonical],
+          path,
+        );
+        assert.ok(
+          html.includes(`property="og:url" content="${canonical}"`),
+          path,
+        );
+        assert.deepEqual(
+          Object.fromEntries(
+            [
+              ...html.matchAll(
+                /rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi,
+              ),
+            ].map(([, language, url]) => [language, url]),
+          ),
+          { en: englishUrl, pl: polishUrl, "x-default": polishUrl },
+          path,
+        );
+      }
     }
-    const redirect = await fetch(`${site}/contact?paintingId=42`, {
-      redirect: "manual",
-      headers: { "Accept-Language": "en-GB,pl;q=0.8" },
-    });
-    assert.equal(redirect.status, 307);
-    assert.equal(redirect.headers.get("location"), "/en/contact?paintingId=42");
-    for (const [language, expected] of [
-      ["en;q=0,fr", "/pl"],
-      ["fr,de,en-US;q=.8", "/en"],
-      ["fr,pl-PL;q=.9,en-US;q=.8", "/pl"],
-      ["fr,EN-GB;q=.9,pl;q=.8", "/en"],
-      ["en-US;q=0,en;q=.8", "/en"],
-    ]) {
-      const response = await fetch(site, {
-        redirect: "manual",
-        headers: { "Accept-Language": language },
-      });
-      assert.equal(response.headers.get("location"), expected, language);
-    }
-    for (const locale of ["en", "pl"]) {
+    for (const prefix of ["", "/pl", "/en"]) {
       const notFound = await fetch(
-        `${site}/${locale}/portfolio/painting/999999999`,
+        `${site}${prefix}/portfolio/painting/999999999`,
+        { redirect: "manual" },
       );
       assert.equal(notFound.status, 404);
-      assert.match(await notFound.text(), new RegExp(`<html lang="${locale}"`));
+      const html = await notFound.text();
+      assert.match(
+        html,
+        new RegExp(`<html lang="${prefix === "/en" ? "en" : "pl"}"`),
+      );
+      assert.match(html, /name="robots" content="noindex"/);
+      assert.doesNotMatch(html, /rel="canonical"/);
     }
   },
+);
+
+test(
+  "sitemaps list each canonical URL once and exclude aliases",
+  timeout,
+  async () => {
+    const fixedUrls = await readSitemap("sitemap.xml");
+    const expected = fixedPaths.flatMap((path) => [
+      `${canonicalSite}${path}`,
+      `${canonicalSite}/en${path === "/" ? "" : path}`,
+    ]);
+    assert.deepEqual(fixedUrls.toSorted(), expected.toSorted());
+    const allUrls = [...fixedUrls, ...dynamicUrls];
+    assert.equal(new Set(allUrls).size, allUrls.length);
+    const polishPaths = [];
+    const englishPaths = [];
+    for (const url of dynamicUrls) {
+      const { origin, pathname, search, hash } = new URL(url);
+      assert.equal(origin, canonicalSite);
+      assert.equal(search + hash, "");
+      assert.match(
+        pathname,
+        /^(?:\/en)?\/portfolio\/(?:category|painting)\/\d+$/,
+      );
+      if (pathname.startsWith("/en")) englishPaths.push(pathname.slice(3));
+      else polishPaths.push(pathname);
+    }
+    assert.deepEqual(polishPaths.toSorted(), englishPaths.toSorted());
+  },
+);
+
+test(
+  "nginx homepages render in the URL's language with and without JavaScript",
+  timeout,
+  () => assertHomepages(site),
 );
 
 test(
@@ -155,7 +295,7 @@ test(
   "painting inquiry prefills a usable form and valid submission only emits analytics",
   timeout,
   async () => {
-    for (const locale of ["en", "pl"]) {
+    for (const path of ["/en/contact", "/contact", "/pl/contact"]) {
       const context = await browser.newContext();
       try {
         const page = await context.newPage();
@@ -174,7 +314,9 @@ test(
         );
         const paintingTitle = "Łódź, Światło i śnieg";
         const query = new URLSearchParams({ paintingId: "42", paintingTitle });
-        await page.goto(`${site}/${locale}/contact?${query}`);
+        const url = `${site}${path}?${query}#contact`;
+        assert.equal((await page.goto(url)).status(), 200);
+        const locale = path.startsWith("/en/") ? "en" : "pl";
         const content = page.locator('textarea[name="content"]:enabled');
         const prefilled = await content.inputValue();
         assert.match(prefilled, /42/);
@@ -196,12 +338,13 @@ test(
             {
               action: "contact-form-submit",
               locale,
-              path: `/${locale}/contact`,
+              path,
             },
           ],
         ]);
         assert.deepEqual(writes, []);
         assert.deepEqual(errors, []);
+        assert.equal(page.url(), url);
       } finally {
         await context.close();
       }
@@ -242,14 +385,21 @@ test(
       );
       await link.click();
       const englishPainting = new URL(page.url());
-      const polishPainting = englishPainting.pathname.replace(
-        /^\/en\//,
-        "/pl/",
-      );
-      await page.getByRole("link", { name: "Switch to Polski" }).click();
-      await page.waitForURL(`${site}${polishPainting}`);
-      await page.getByRole("link", { name: "Switch to English" }).click();
-      await page.waitForURL(englishPainting.href);
+      const polishPainting = englishPainting.pathname.slice(3);
+      const suffix = "?source=legacy#painting";
+      const alias = `${site}/pl${polishPainting}${suffix}`;
+      assert.equal((await page.goto(alias)).status(), 200);
+      assert.equal(page.url(), alias);
+      await page
+        .locator(`nav a[href="${englishPainting.pathname}${suffix}"]`)
+        .click();
+      await page.waitForURL(`${englishPainting.href}${suffix}`);
+      await page.locator(`nav a[href="${polishPainting}${suffix}"]`).click();
+      await page.waitForURL(`${site}${polishPainting}${suffix}`);
+      await page
+        .locator(`nav a[href="${englishPainting.pathname}${suffix}"]`)
+        .click();
+      await page.waitForURL(`${englishPainting.href}${suffix}`);
       await page.locator("button.cursor-zoom-in").click();
       await page.getByRole("dialog").waitFor();
       await page.keyboard.press("Escape");
@@ -468,7 +618,7 @@ test(
 );
 
 test(
-  "a plain static host selects the root locale and recovers generic 404 routes",
+  "a plain static host serves both languages and recovers generic 404 routes",
   timeout,
   async () => {
     const types = {
@@ -500,23 +650,9 @@ test(
     });
     await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
     const plainSite = `http://127.0.0.1:${server.address().port}`;
-    const offline = await browser.newContext({ javaScriptEnabled: false });
     const context = await browser.newContext({ locale: "en-GB" });
     try {
-      const noJsPage = await offline.newPage();
-      await noJsPage.goto(plainSite);
-      assert.equal(
-        await noJsPage
-          .getByRole("link", { name: "Polski" })
-          .getAttribute("href"),
-        "/pl",
-      );
-      assert.equal(
-        await noJsPage
-          .getByRole("link", { name: "English" })
-          .getAttribute("href"),
-        "/en",
-      );
+      await assertHomepages(plainSite);
 
       const page = await context.newPage();
       const errors = [];
@@ -528,33 +664,44 @@ test(
           : route.abort(),
       );
       await page.route(/\/items\//, (route) => route.abort());
-      await page.goto(`${plainSite}/?source=plain#top`);
-      await page.waitForURL(`${plainSite}/en?source=plain#top`);
+      for (const prefix of ["", "/pl", "/en"]) {
+        const english = prefix === "/en";
+        const polishPainting = paintingPath.slice(3);
+        const paintingUrl = `${plainSite}${prefix}${polishPainting}#painting`;
+        assert.equal((await page.goto(paintingUrl)).status(), 200);
+        assert.ok(await page.locator("h1").innerText());
+        assert.equal(page.url(), paintingUrl);
+        assert.equal(
+          await page.locator('link[rel="canonical"]').getAttribute("href"),
+          `${canonicalSite}${english ? paintingPath : polishPainting}`,
+        );
 
-      await context.addCookies([
-        { name: "NEXT_LOCALE", value: "pl", url: plainSite },
-      ]);
-      await page.goto(`${plainSite}/?source=cookie`);
-      await page.waitForURL(`${plainSite}/pl?source=cookie`);
+        const contactUrl = `${plainSite}${prefix}/contact?paintingId=42#contact`;
+        assert.equal((await page.goto(contactUrl)).status(), 200);
+        const content = page.locator('textarea[name="content"]:enabled');
+        await content.waitFor();
+        assert.match(await content.inputValue(), /42/);
+        assert.equal(page.url(), contactUrl);
 
-      await page.goto(`${plainSite}/contact?paintingId=42`);
-      await page.waitForURL(`${plainSite}/pl/contact?paintingId=42`);
-
-      const english404 = await page.goto(`${plainSite}/en/missing-page`);
-      assert.equal(english404.status(), 404);
-      await page.getByText("Not found", { exact: true }).waitFor();
-      assert.equal(await page.locator("html").getAttribute("lang"), "en");
-      assert.equal(
+        const missingUrl = `${plainSite}${prefix}/missing-page?source=404#top`;
+        assert.equal((await page.goto(missingUrl)).status(), 404);
         await page
-          .getByRole("link", { name: "Back to homepage" })
-          .getAttribute("href"),
-        "/en",
-      );
-
-      const polish404 = await page.goto(`${plainSite}/pl/missing-page`);
-      assert.equal(polish404.status(), 404);
-      await page.getByText("Nie znaleziono", { exact: true }).waitFor();
-      assert.equal(await page.locator("html").getAttribute("lang"), "pl");
+          .getByText(english ? "Not found" : "Nie znaleziono", { exact: true })
+          .waitFor();
+        assert.equal(
+          await page.locator("html").getAttribute("lang"),
+          english ? "en" : "pl",
+        );
+        assert.equal(
+          await page
+            .getByRole("link", {
+              name: english ? "Back to homepage" : "Powrót do strony głównej",
+            })
+            .getAttribute("href"),
+          english ? "/en" : "/",
+        );
+        assert.equal(page.url(), missingUrl);
+      }
 
       const paintingDocument = await readFile(
         join("dist", paintingPath, "index.html"),
@@ -577,17 +724,21 @@ test(
             : [];
         return route.fulfill({ json: { data } });
       });
-      const newRoute = await page.goto(
-        `${plainSite}/en/portfolio/painting/100003`,
-      );
-      assert.equal(newRoute.status(), 404);
-      await page
-        .getByRole("heading", { name: newPainting.description })
-        .waitFor();
-      assert.equal(await page.locator("html").getAttribute("lang"), "en");
+      for (const prefix of ["", "/pl", "/en"]) {
+        const newUrl = `${plainSite}${prefix}/portfolio/painting/100003?source=cms#painting`;
+        assert.equal((await page.goto(newUrl)).status(), 404);
+        await page
+          .getByRole("heading", { name: newPainting.description })
+          .waitFor();
+        assert.equal(
+          await page.locator("html").getAttribute("lang"),
+          prefix === "/en" ? "en" : "pl",
+        );
+        assert.equal(page.url(), newUrl);
+      }
       assert.deepEqual(errors, []);
     } finally {
-      await Promise.all([offline.close(), context.close()]);
+      await context.close();
       await new Promise((resolve) => server.close(resolve));
     }
   },

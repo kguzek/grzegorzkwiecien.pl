@@ -55,15 +55,31 @@ try {
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
     );
 
-  // A default-document-only host can still open the default localized home.
+  // Static hosts without nginx serve these documents directly.
+  const localeRedirect = '<script src="/locale-redirect.js" defer></script>';
+  const defaultNotFound = await readFile(
+    join(output, "pl", "404.html"),
+    "utf8",
+  );
   await Promise.all([
     writeFile(
       join(output, "index.html"),
-      '<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/pl"><link rel="canonical" href="/pl"><title>Grzegorz Kwiecień</title></head><body><a href="/pl">Polski</a> · <a href="/en">English</a></body></html>\n',
+      `<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="${WEBSITE_URL}/pl">
+    <title>Grzegorz Kwiecień</title>
+    ${localeRedirect}
+  </head>
+  <body><a href="/pl" hreflang="pl">Polski</a> · <a href="/en" hreflang="en" lang="en">English</a></body>
+</html>
+`,
     ),
     writeFile(
       join(output, "404.html"),
-      await readFile(join(output, "pl", "404.html")),
+      defaultNotFound.replace("</head>", `${localeRedirect}\n</head>`),
     ),
     writeSitemap("sitemap.xml", sitemap),
     writeSitemap("server-sitemap.xml", dynamicSitemap),

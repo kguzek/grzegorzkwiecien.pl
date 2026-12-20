@@ -33,9 +33,14 @@ their data with anonymous GET requests and keep the baked content if the
 CMS is unreachable or a response fails validation. Run a fresh build when
 CMS changes should also appear in search results and without JavaScript.
 
+For GitHub Pages setup and custom-domain cutover, see the
+[GitHub Pages deployment guide](docs/github-pages.md).
+
 Serve `dist/` at the site root with an index document of `index.html`. Use
 `nginx.conf` (adjust `root` and `listen` if needed) for locale-aware
-redirects from unprefixed URLs and localized HTTP 404 responses.
+redirects from unprefixed URLs and localized HTTP 404 responses. nginx uses
+the locale cookie or the first supported language with nonzero quality in
+header order; it does not reorder arbitrary `q` values.
 `pnpm start` previews the artifact with Vite; use nginx to test production
 HTTP routing. To build the included nginx image:
 

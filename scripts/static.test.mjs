@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import { extname, join } from "node:path";
 import { after, before, test } from "node:test";
 import { chromium } from "playwright";
 
@@ -60,6 +63,8 @@ test(
     for (const [language, expected] of [
       ["en;q=0,fr", "/pl"],
       ["fr,de,en-US;q=.8", "/en"],
+      ["fr,pl-PL;q=.9,en-US;q=.8", "/pl"],
+      ["fr,EN-GB;q=.9,pl;q=.8", "/en"],
       ["en-US;q=0,en;q=.8", "/en"],
     ]) {
       const response = await fetch(site, {
@@ -458,6 +463,132 @@ test(
       } finally {
         await page.close();
       }
+    }
+  },
+);
+
+test(
+  "a plain static host selects the root locale and recovers generic 404 routes",
+  timeout,
+  async () => {
+    const types = {
+      ".html": "text/html",
+      ".js": "application/javascript",
+      ".css": "text/css",
+      ".svg": "image/svg+xml",
+    };
+    // Only serve files, directory index documents and the generic error page.
+    // This deliberately provides no nginx language or path rules.
+    const server = createServer(async (request, response) => {
+      const { pathname } = new URL(request.url, "http://localhost");
+      const extension = extname(pathname);
+      const file = extension ? pathname : join(pathname, "index.html");
+      try {
+        const body = await readFile(join("dist", file));
+        response.writeHead(200, {
+          "Content-Type": types[extname(file)] ?? "application/octet-stream",
+        });
+        response.end(body);
+      } catch (error) {
+        if (error.code !== "ENOENT") {
+          response.writeHead(500).end();
+          return;
+        }
+        response.writeHead(404, { "Content-Type": "text/html" });
+        response.end(await readFile("dist/404.html"));
+      }
+    });
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const plainSite = `http://127.0.0.1:${server.address().port}`;
+    const offline = await browser.newContext({ javaScriptEnabled: false });
+    const context = await browser.newContext({ locale: "en-GB" });
+    try {
+      const noJsPage = await offline.newPage();
+      await noJsPage.goto(plainSite);
+      assert.equal(
+        await noJsPage
+          .getByRole("link", { name: "Polski" })
+          .getAttribute("href"),
+        "/pl",
+      );
+      assert.equal(
+        await noJsPage
+          .getByRole("link", { name: "English" })
+          .getAttribute("href"),
+        "/en",
+      );
+
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.route(trackerURL, (route) => route.abort());
+      await page.route(assetPath, (route) =>
+        route.request().url().startsWith(plainSite)
+          ? route.continue()
+          : route.abort(),
+      );
+      await page.route(/\/items\//, (route) => route.abort());
+      await page.goto(`${plainSite}/?source=plain#top`);
+      await page.waitForURL(`${plainSite}/en?source=plain#top`);
+
+      await context.addCookies([
+        { name: "NEXT_LOCALE", value: "pl", url: plainSite },
+      ]);
+      await page.goto(`${plainSite}/?source=cookie`);
+      await page.waitForURL(`${plainSite}/pl?source=cookie`);
+
+      await page.goto(`${plainSite}/contact?paintingId=42`);
+      await page.waitForURL(`${plainSite}/pl/contact?paintingId=42`);
+
+      const english404 = await page.goto(`${plainSite}/en/missing-page`);
+      assert.equal(english404.status(), 404);
+      await page.getByText("Not found", { exact: true }).waitFor();
+      assert.equal(await page.locator("html").getAttribute("lang"), "en");
+      assert.equal(
+        await page
+          .getByRole("link", { name: "Back to homepage" })
+          .getAttribute("href"),
+        "/en",
+      );
+
+      const polish404 = await page.goto(`${plainSite}/pl/missing-page`);
+      assert.equal(polish404.status(), 404);
+      await page.getByText("Nie znaleziono", { exact: true }).waitFor();
+      assert.equal(await page.locator("html").getAttribute("lang"), "pl");
+
+      const paintingDocument = await readFile(
+        join("dist", paintingPath, "index.html"),
+        "utf8",
+      );
+      const snapshot = paintingDocument.match(
+        /id="site-snapshot" type="application\/json">(.*?)<\/script>/s,
+      );
+      const painting = JSON.parse(snapshot[1]).content.paintings[0];
+      const newPainting = {
+        ...painting,
+        id: 100003,
+        description: "New painting on the plain static host",
+      };
+      await page.route(/\/items\/Paintings\?/, (route) => {
+        const params = new URL(route.request().url()).searchParams;
+        const data =
+          params.get("offset") === "0" && params.get("filter[id]") === "100003"
+            ? [newPainting]
+            : [];
+        return route.fulfill({ json: { data } });
+      });
+      const newRoute = await page.goto(
+        `${plainSite}/en/portfolio/painting/100003`,
+      );
+      assert.equal(newRoute.status(), 404);
+      await page
+        .getByRole("heading", { name: newPainting.description })
+        .waitFor();
+      assert.equal(await page.locator("html").getAttribute("lang"), "en");
+      assert.deepEqual(errors, []);
+    } finally {
+      await Promise.all([offline.close(), context.close()]);
+      await new Promise((resolve) => server.close(resolve));
     }
   },
 );

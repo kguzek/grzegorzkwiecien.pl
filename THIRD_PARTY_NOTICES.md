@@ -29,8 +29,14 @@ The full license texts below are included in the repository under
 
 ## Portfolio content and site assets
 
-Rights in Grzegorz Kwiecień's artwork remain with the artist. Rights in
-photographs, other portfolio content, and original site assets remain with
-their respective rights holders. Social media logos and trademarks belong
-to their respective owners. The project's MIT license (see `LICENSE`) covers
-the original site code; it does not grant rights in those materials.
+Copyright in the paintings, photographs and other images of Grzegorz
+Kwiecień's works—whether served by the CMS, shown on the website, included
+in this repository, or present in its history—belongs to Grzegorz Kwiecień.
+All rights reserved. No permission is granted to copy, redistribute, modify,
+or otherwise reuse those materials, in whole or in part, except to view the
+website or with the rights holder's prior written permission. This website
+was created at the request of Grzegorz Kwiecień. Rights in other portfolio
+content and original site assets remain with their respective rights holders,
+and social media logos and trademarks belong to their respective owners. The
+project's MIT license (see `LICENSE`) covers the original site code only; it
+does not grant rights in those materials.

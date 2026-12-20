@@ -47,7 +47,7 @@
     "@next/eslint-plugin-next": "^16.1.1",
     "@solvro/config": "^2.3.0",
     "@tailwindcss/postcss": "^4",
-    "@tailwindcss/typography": "^0.5.19",
+    "@tailwindcss/typography": "^0.5.20",
     "@trivago/prettier-plugin-sort-imports": "^6.0.2",
     "@types/node": "^20",
     "@types/react": "^19",

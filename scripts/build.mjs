@@ -22,9 +22,13 @@ try {
     build: { outDir: renderer, ssr: "src/entry-prerender.tsx" },
   });
 
-  const { getLocalizedPages, renderPage, WEBSITE_URL } = await import(
-    pathToFileURL(join(renderer, "entry-prerender.js")).href
-  );
+  const {
+    DEFAULT_LOCALE,
+    getLocalizedPages,
+    localizedPath,
+    renderPage,
+    WEBSITE_URL,
+  } = await import(pathToFileURL(join(renderer, "entry-prerender.js")).href);
   const template = await readFile(join(output, "index.html"), "utf8");
   const snapshots = await getLocalizedPages();
   const sitemap = [];
@@ -32,16 +36,24 @@ try {
 
   for (const snapshot of snapshots) {
     const { locale, pathname, page } = snapshot.route;
-    const urlPath = `/${locale}${pathname === "/" ? "" : pathname}`;
-    const file =
-      page === "not-found"
-        ? join(output, locale, "404.html")
-        : join(output, urlPath, "index.html");
+    const urlPath = localizedPath(locale, pathname);
+    const destinations = [join(output, urlPath)];
+    if (locale === DEFAULT_LOCALE) {
+      // Old Polish links remain usable as static documents with canonical metadata.
+      destinations.push(join(output, locale, pathname));
+    }
     const locales = snapshots
       .filter(({ route }) => route.pathname === pathname)
       .map(({ route }) => route.locale);
-    await mkdir(dirname(file), { recursive: true });
-    await writeFile(file, renderPage(snapshot, template, locales));
+    const html = renderPage(snapshot, template, locales);
+    for (const destination of destinations) {
+      const file =
+        page === "not-found"
+          ? `${destination}.html`
+          : join(destination, "index.html");
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(file, html);
+    }
     if (page !== "not-found") {
       const urls =
         page === "category" || page === "painting" ? dynamicSitemap : sitemap;
@@ -55,32 +67,7 @@ try {
       `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
     );
 
-  // Static hosts without nginx serve these documents directly.
-  const localeRedirect = '<script src="/locale-redirect.js" defer></script>';
-  const defaultNotFound = await readFile(
-    join(output, "pl", "404.html"),
-    "utf8",
-  );
   await Promise.all([
-    writeFile(
-      join(output, "index.html"),
-      `<!doctype html>
-<html lang="pl">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="canonical" href="${WEBSITE_URL}/pl">
-    <title>Grzegorz Kwiecień</title>
-    ${localeRedirect}
-  </head>
-  <body><a href="/pl" hreflang="pl">Polski</a> · <a href="/en" hreflang="en" lang="en">English</a></body>
-</html>
-`,
-    ),
-    writeFile(
-      join(output, "404.html"),
-      defaultNotFound.replace("</head>", `${localeRedirect}\n</head>`),
-    ),
     writeSitemap("sitemap.xml", sitemap),
     writeSitemap("server-sitemap.xml", dynamicSitemap),
     writeFile(

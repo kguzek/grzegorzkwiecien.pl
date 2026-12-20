@@ -3,14 +3,18 @@ import { renderToString } from "react-dom/server";
 import { getAboutSections } from "@/api/get-about-sections";
 import { getCategories } from "@/api/get-categories";
 import { getPaintings } from "@/api/get-paintings";
-import { SUPPORTED_LOCALES, WEBSITE_URL } from "@/constants";
-import { localizedPath } from "@/i18n/navigation";
-import { DEFAULT_CATEGORY_ID, FIXED_PATHS, matchRoute } from "@/routes";
+import { DEFAULT_LOCALE, SUPPORTED_LOCALES, WEBSITE_URL } from "@/constants";
+import {
+  DEFAULT_CATEGORY_ID,
+  FIXED_PATHS,
+  localizedPath,
+  matchRoute,
+} from "@/routes";
 import { Site } from "@/site";
 import type { SiteSnapshot } from "@/site";
 import type { Locale } from "@/types";
 
-export { WEBSITE_URL };
+export { DEFAULT_LOCALE, localizedPath, WEBSITE_URL };
 
 async function getPages(locale: Locale) {
   const [sections, categories, paintings] = await Promise.all([
@@ -105,6 +109,13 @@ export function renderPage(
               href={`${WEBSITE_URL}${localizedPath(item, pathname)}`}
             />
           ))}
+          {locales.includes(DEFAULT_LOCALE) && (
+            <link
+              rel="alternate"
+              hrefLang="x-default"
+              href={`${WEBSITE_URL}${localizedPath(DEFAULT_LOCALE, pathname)}`}
+            />
+          )}
           <meta property="og:url" content={canonical} />
         </>
       )}

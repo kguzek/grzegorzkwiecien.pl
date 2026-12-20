@@ -22,6 +22,11 @@ const fixedPages = {
 
 export const FIXED_PATHS = Object.keys(fixedPages);
 
+export function localizedPath(locale: Locale, pathname: string) {
+  if (locale === DEFAULT_LOCALE) return pathname;
+  return `/${locale}${pathname.replace(/^\/(?=$|[?#])/, "")}`;
+}
+
 export type PageRoute = {
   pathname: string;
   locale: Locale;

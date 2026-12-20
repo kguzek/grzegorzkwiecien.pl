@@ -12,9 +12,6 @@ const snapshot = document.getElementById("site-snapshot");
 
 const route = matchRoute(window.location.pathname);
 document.documentElement.lang = route.locale;
-if (/^\/(en|pl)(\/|$)/.test(window.location.pathname)) {
-  document.cookie = `NEXT_LOCALE=${route.locale}; Path=/; SameSite=Lax`;
-}
 
 if (snapshot) {
   const props: SiteSnapshot = JSON.parse(snapshot.textContent!);

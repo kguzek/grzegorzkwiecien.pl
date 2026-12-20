@@ -2,14 +2,11 @@ import { createContext, useContext } from "react";
 import type { ComponentProps } from "react";
 import { useLocale } from "use-intl";
 
+import { localizedPath } from "@/routes";
 import type { Locale } from "@/types";
 
 export const PathnameContext = createContext("/");
 export const usePathname = () => useContext(PathnameContext);
-
-export function localizedPath(locale: Locale, pathname: string) {
-  return `/${locale}${pathname === "/" ? "" : pathname}`;
-}
 
 export function Link({
   href,

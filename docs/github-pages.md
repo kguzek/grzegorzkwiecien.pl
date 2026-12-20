@@ -31,13 +31,17 @@ change production DNS. Those are separate cutover steps.
 
 ## Static hosting behavior
 
-Pages serves the generated localized documents and the root `404.html` directly;
-it does not run `nginx.conf`, server-side redirects, or a Next.js proxy. Root
-locale selection and recovery from missing or newly created CMS routes therefore
-need to work in the browser as well as under nginx. Unknown URLs retain the
-host's HTTP 404 response even when the browser can recover newly published CMS
-content. Search engines and visitors without JavaScript receive the last build's
-content; rebuild after CMS changes to update those documents.
+Pages serves the generated directory index documents directly: `/` and other
+unprefixed paths are Polish, `/en` paths are English, and `/pl` paths are Polish
+aliases with canonical metadata pointing to their unprefixed equivalents.
+These documents work without JavaScript and are independent of browser language
+and cookies.
+
+Unknown URLs serve the root `404.html` with HTTP 404. This document starts in
+Polish; after hydration it uses the requested path to show an English 404 where
+appropriate or fetch a newly published CMS entry without changing the URL. Search
+engines and visitors without JavaScript receive the last build's content; rebuild
+after CMS changes to update those documents.
 
 CMS images and post-hydration read-only refreshes still use the public Directus
 origin. Keep that origin reachable and allow the website origin through CORS.

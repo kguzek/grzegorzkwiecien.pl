@@ -37,10 +37,16 @@ For GitHub Pages setup and custom-domain cutover, see the
 [GitHub Pages deployment guide](docs/github-pages.md).
 
 Serve `dist/` at the site root with an index document of `index.html`. Use
-`nginx.conf` (adjust `root` and `listen` if needed) for locale-aware
-redirects from unprefixed URLs and localized HTTP 404 responses. nginx uses
-the locale cookie or the first supported language with nonzero quality in
-header order; it does not reorder arbitrary `q` values.
+unprefixed routes such as `/` and `/portfolio` for Polish and `/en` routes
+for English. Existing `/pl` routes serve the same Polish HTML and point to
+the unprefixed canonical URLs in their metadata. Navigation, language links
+and sitemaps use the canonical paths. The homepage always serves Polish,
+regardless of browser language or cookies.
+
+Use `nginx.conf` (adjust `root` and `listen` if needed) for localized HTTP 404
+responses. Hosts with a single `404.html` serve the Polish fallback first;
+after hydration the site reads the requested path to show the appropriate
+language or fetch a newly published CMS entry, keeping the original URL.
 `pnpm start` previews the artifact with Vite; use nginx to test production
 HTTP routing. To build the included nginx image:
 
@@ -51,8 +57,8 @@ docker run --rm -p 3000:3000 gkp-portfolio
 ```
 
 Run `pnpm exec playwright install chromium` and `pnpm test:static` after
-building to check the artifact against nginx and exercise browser
-hydration, CMS updates, and the contact form.
+building to check the artifact against nginx and a default-document static
+host, with and without JavaScript, and to exercise CMS updates and the contact form.
 
 The inquiry link still prefills the contact form and form validation still
 runs. Submitting valid data shows a localized temporarily-unavailable

@@ -1,6 +1,7 @@
 import { useTranslations } from "use-intl";
 
-import backgroundImage from "@/assets/background.jpg";
+import backgroundMobile from "@/assets/background-mobile.webp";
+import backgroundImage from "@/assets/background.webp";
 
 import { Section } from "../section";
 
@@ -21,6 +22,8 @@ export function Hero() {
       </header>
       <img
         src={backgroundImage}
+        srcSet={`${backgroundMobile} 800w, ${backgroundImage} 1830w`}
+        sizes="100vw"
         alt={t("paintingOfClothes")}
         className="absolute inset-0 -z-10 size-full object-cover opacity-50"
         fetchPriority="high"

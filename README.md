@@ -45,6 +45,10 @@ docker build --build-arg DIRECTUS_PUBLIC_URL=https://cms.grzegorzkwiecien.pl \
 docker run --rm -p 3000:3000 gkp-portfolio
 ```
 
+Run `pnpm exec playwright install chromium` and `pnpm test:static` after
+building to check the artifact against nginx and exercise browser
+hydration, CMS updates, and the contact form.
+
 The inquiry link still prefills the contact form and form validation still
 runs. Submitting valid data shows a localized temporarily-unavailable
 message and records the Umami event `backend-action-unavailable` with

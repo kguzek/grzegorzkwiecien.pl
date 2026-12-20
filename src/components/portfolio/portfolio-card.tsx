@@ -1,7 +1,5 @@
-"use client";
-
-import { useTranslations } from "next-intl";
-import type { ImageProps } from "next/image";
+import type { ComponentProps } from "react";
+import { useTranslations } from "use-intl";
 
 import { Link } from "@/components/link";
 import { getPaintingPaints } from "@/lib/get-painting-paints";
@@ -18,7 +16,7 @@ export function PortfolioCard({
   hasHeader = false,
   className,
   ...props
-}: Omit<ImageProps, "src" | "alt"> & {
+}: Omit<ComponentProps<"img">, "src" | "alt"> & {
   isLink?: boolean;
   isHoverable?: boolean;
   hasHeader?: boolean;

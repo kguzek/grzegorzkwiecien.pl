@@ -20,5 +20,6 @@ export const paintingSchema = orderedModelSchema.extend({
   paints: z.array(z.object({ Paints_id: paintSchema })),
   category: categorySchema,
   material: materialSchema,
+  showInCarousel: z.boolean().nullish(),
   status: z.enum(STATUS_TYPES),
 });

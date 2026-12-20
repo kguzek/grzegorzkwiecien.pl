@@ -1,12 +1,11 @@
-import type { formats } from "@/i18n/request";
-import type { routing } from "@/i18n/routing";
+/// <reference types="vite/client" />
+import type { SUPPORTED_LOCALES } from "@/constants/i18n";
 
 import type messages from "./messages/pl.json";
 
-declare module "next-intl" {
+declare module "use-intl" {
   interface AppConfig {
-    Locale: (typeof routing.locales)[number];
+    Locale: (typeof SUPPORTED_LOCALES)[number];
     Messages: typeof messages;
-    Formats: typeof formats;
   }
 }

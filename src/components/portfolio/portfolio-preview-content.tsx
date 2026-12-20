@@ -1,10 +1,8 @@
-"use client";
-
-import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 
 import { getPaintingTitle } from "@/lib/get-painting-title";
-import type { Painting } from "@/types";
+import type { PaintingWithUrl } from "@/types";
 
 import { SeeMore } from "../navigation-links";
 import { PortfolioCarousel } from "./portfolio-carousel";
@@ -12,7 +10,7 @@ import { PortfolioCarousel } from "./portfolio-carousel";
 export function PortfolioPreviewContent({
   paintings,
 }: {
-  paintings: Painting[];
+  paintings: PaintingWithUrl[];
 }) {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const t = useTranslations("portfolio");

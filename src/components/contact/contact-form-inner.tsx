@@ -1,13 +1,8 @@
-"use client";
-
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { useTranslations } from "use-intl";
 
-import { sendMessage } from "@/actions/send-message";
 import { Heading } from "@/components/heading";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +15,7 @@ import {
 } from "@/components/ui/field";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { Textarea } from "@/components/ui/textarea";
+import { trackUnavailableAction } from "@/lib/analytics";
 import { getPaintingTitle } from "@/lib/get-painting-title";
 import { cn } from "@/lib/utils";
 
@@ -27,17 +23,11 @@ import { contactFormSchema } from "./contact-form-schema";
 import { StyledInput } from "./styled-input";
 import type { ContactFormValues } from "./types";
 
-export function ContactFormInner() {
+export function ContactFormInner({ location }: { location: string }) {
   const t = useTranslations("contact");
-  const submit = useMutation({
-    mutationKey: ["contact-form-submit"],
-    mutationFn: async (values: ContactFormValues) => {
-      await sendMessage(values);
-      form.reset();
-      return null;
-    },
-  });
-  const searchParams = useSearchParams();
+  const searchParams = location
+    ? new URL(location).searchParams
+    : new URLSearchParams();
 
   const prefillPaintingId = searchParams.get("paintingId");
   const prefillPaintingTitle = searchParams.get("paintingTitle") ?? "";
@@ -67,15 +57,12 @@ export function ContactFormInner() {
   });
   return (
     <form
-      onSubmit={form.handleSubmit((values) =>
-        toast.promise(submit.mutateAsync(values), {
-          loading: t("sending"),
-          success: t("success"),
-          error: t("error"),
-        }),
-      )}
+      onSubmit={form.handleSubmit(() => {
+        toast.error(t("temporarilyUnavailable"));
+        trackUnavailableAction("contact-form-submit");
+      })}
     >
-      <FieldSet className="w-full">
+      <FieldSet className="w-full" disabled={!location}>
         <FieldLegend className="my-10 w-full">
           <Heading heading={t("orderPainting")} />
         </FieldLegend>

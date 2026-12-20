@@ -1,11 +1,11 @@
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "use-intl";
 
 import { Heading } from "../heading";
 import { Section } from "../section";
 import { ContactAddress } from "./contact-address";
 
-export async function ContactDetails() {
-  const t = await getTranslations("contact");
+export function ContactDetails() {
+  const t = useTranslations("contact");
 
   return (
     <Section id="contact-details" className="mt-10">

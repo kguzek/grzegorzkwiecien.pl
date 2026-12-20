@@ -1,12 +1,12 @@
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "use-intl";
 
 import { PageTitle } from "../page-title";
 import { Section } from "../section";
 import { ContactDetails } from "./contact-details";
 import { ContactForm } from "./contact-form";
 
-export async function Contact() {
-  const t = await getTranslations("contact");
+export function Contact() {
+  const t = useTranslations("contact");
 
   return (
     <Section id="contact">

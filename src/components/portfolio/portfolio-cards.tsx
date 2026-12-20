@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "use-intl";
 
 import { cn } from "@/lib/utils";
 import { PaintingWithUrl } from "@/types";
@@ -8,12 +8,12 @@ import { PortfolioCard } from "./portfolio-card";
 
 const UNKNOWN_YEAR = "unknown-year" satisfies PropertyKey;
 
-export async function PortfolioCards({
+export function PortfolioCards({
   paintings,
 }: {
   paintings: PaintingWithUrl[];
 }) {
-  const t = await getTranslations("portfolio");
+  const t = useTranslations("portfolio");
 
   const paintingsByYear = paintings.reduce<
     Partial<Record<number | typeof UNKNOWN_YEAR, PaintingWithUrl[]>>
@@ -25,7 +25,7 @@ export async function PortfolioCards({
     current[year]!.push(painting);
     return current;
   }, {});
-  const sortedPaintings = Object.entries(paintingsByYear).toSorted(
+  const sortedPaintings = Object.entries(paintingsByYear).sort(
     ([yearA], [yearB]) =>
       yearA === UNKNOWN_YEAR
         ? 1

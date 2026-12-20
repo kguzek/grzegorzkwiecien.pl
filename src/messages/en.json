@@ -67,10 +67,8 @@
     "phonePlaceholder": "Phone number",
     "contentPlaceholder": "Content",
     "submit": "Send",
-    "sending": "Sending...",
-    "success": "Form submitted successfully!",
-    "error": "An error occurred while submitting the form",
-    "inquiryPrefix": "Inquiry regarding painting: {paintingId} ({paintingTitle}): "
+    "inquiryPrefix": "Inquiry regarding painting: {paintingId} ({paintingTitle}): ",
+    "temporarilyUnavailable": "The contact form is temporarily unavailable. Please contact me by email or phone."
   },
   "about": {
     "title": "About Me",

@@ -67,10 +67,8 @@
     "phonePlaceholder": "Numer telefonu",
     "contentPlaceholder": "Treść",
     "submit": "Wyślij",
-    "sending": "Trwa przesyłanie...",
-    "success": "Formularz przesłany pomyślnie!",
-    "error": "Nastąpił błąd podczas przesyłania formularza",
-    "inquiryPrefix": "Zapytanie dotyczące obrazu: {paintingId} ({paintingTitle}): "
+    "inquiryPrefix": "Zapytanie dotyczące obrazu: {paintingId} ({paintingTitle}): ",
+    "temporarilyUnavailable": "Formularz kontaktowy jest tymczasowo niedostępny. Skontaktuj się ze mną e-mailem lub telefonicznie."
   },
   "about": {
     "title": "O Mnie",

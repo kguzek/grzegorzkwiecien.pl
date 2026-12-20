@@ -1,17 +1,15 @@
-"use client";
-import type { Route } from "next";
 import type { ComponentProps } from "react";
 
 import { Link } from "@/components/link";
 import { Button } from "@/components/ui/button";
-import { usePathname } from "@/hooks";
+import { usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 export function NavbarItem({
   label,
   ...props
 }: ComponentProps<typeof Link> & {
-  href: Route;
+  href: string;
   label: string;
 }) {
   const pathname = usePathname();

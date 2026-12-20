@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "use-intl";
 
 import { Bar } from "../bar";
 import { ContactAddress } from "../contact/contact-address";
@@ -7,8 +7,8 @@ import { FooterLink } from "./footer-link";
 import { FooterSocial } from "./footer-social";
 import { ScrollToTop } from "./scroll-to-top";
 
-export async function Footer() {
-  const t = await getTranslations("footer");
+export function Footer() {
+  const t = useTranslations("footer");
 
   return (
     <footer className="mt-10 w-full">

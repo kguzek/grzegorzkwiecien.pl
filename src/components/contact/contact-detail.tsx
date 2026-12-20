@@ -1,5 +1,4 @@
 import { LucideIcon } from "lucide-react";
-import { Route } from "next";
 
 import { Link } from "@/components/link";
 import { cn } from "@/lib/utils";
@@ -11,7 +10,7 @@ export function ContactDetail({
 }: {
   icon: LucideIcon | null;
   label: string;
-  href: Route;
+  href: string;
 }) {
   return (
     <div className="flex items-center gap-8">

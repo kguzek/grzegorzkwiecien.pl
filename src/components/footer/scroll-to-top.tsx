@@ -1,6 +1,5 @@
-"use client";
 import { ArrowUp } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
 import { scrollToTop } from "@/lib/scroll-to-top";
 

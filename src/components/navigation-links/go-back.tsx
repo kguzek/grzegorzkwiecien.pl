@@ -1,7 +1,5 @@
-"use client";
-
 import { ArrowLeft } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "use-intl";
 
 import { NavigationLink } from "./navigation-link";
 import { NavigationLinkProps } from "./types";

@@ -1,3 +1,3 @@
-import type { AppConfig } from "next-intl";
+import type { AppConfig } from "use-intl";
 
 export type Locale = AppConfig["Locale"];

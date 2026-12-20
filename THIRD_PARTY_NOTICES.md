@@ -32,5 +32,5 @@ The full license texts below are included in the repository under
 Rights in Grzegorz Kwiecień's artwork remain with the artist. Rights in
 photographs, other portfolio content, and original site assets remain with
 their respective rights holders. Social media logos and trademarks belong
-to their respective owners. These notices grant no rights to use those
-materials or the original site code.
+to their respective owners. The project's MIT license (see `LICENSE`) covers
+the original site code; it does not grant rights in those materials.

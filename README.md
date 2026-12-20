@@ -67,3 +67,9 @@ The inquiry link still prefills the contact form and form validation still
 runs. Submitting valid data shows a localized temporarily-unavailable
 message and records the Umami event `backend-action-unavailable` with
 `action: contact-form-submit`. No form values are sent or added to analytics. Umami excludes query parameters from pageview URLs.
+
+## License
+
+Released under the MIT License; see [LICENSE](LICENSE). Artwork, photographs,
+social-media trademarks and other portfolio content are excluded—see
+[Third-party notices](THIRD_PARTY_NOTICES.md).

@@ -1,13 +1,11 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
-import { sendMessage } from "@/actions/send-message";
 import { Heading } from "@/components/heading";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,6 +18,7 @@ import {
 } from "@/components/ui/field";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { Textarea } from "@/components/ui/textarea";
+import { trackUnavailableAction } from "@/lib/analytics";
 import { getPaintingTitle } from "@/lib/get-painting-title";
 import { cn } from "@/lib/utils";
 
@@ -29,14 +28,6 @@ import type { ContactFormValues } from "./types";
 
 export function ContactFormInner() {
   const t = useTranslations("contact");
-  const submit = useMutation({
-    mutationKey: ["contact-form-submit"],
-    mutationFn: async (values: ContactFormValues) => {
-      await sendMessage(values);
-      form.reset();
-      return null;
-    },
-  });
   const searchParams = useSearchParams();
 
   const prefillPaintingId = searchParams.get("paintingId");
@@ -67,13 +58,10 @@ export function ContactFormInner() {
   });
   return (
     <form
-      onSubmit={form.handleSubmit((values) =>
-        toast.promise(submit.mutateAsync(values), {
-          loading: t("sending"),
-          success: t("success"),
-          error: t("error"),
-        }),
-      )}
+      onSubmit={form.handleSubmit(() => {
+        toast.error(t("temporarilyUnavailable"));
+        trackUnavailableAction("contact-form-submit");
+      })}
     >
       <FieldSet className="w-full">
         <FieldLegend className="my-10 w-full">

@@ -2,6 +2,9 @@
 
 The frontend is a static Vite site. Directus provides public content and images.
 
+See [Third-party notices](THIRD_PARTY_NOTICES.md) for attribution and full
+license texts. The deployed site publishes the license texts at `/licenses/`.
+
 ## Development
 
 Use Node.js 22.12+ (or 24) and pnpm 10. Set `DIRECTUS_PUBLIC_URL` in `.env`

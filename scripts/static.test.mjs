@@ -19,6 +19,14 @@ const fixedPaths = [
   "/privacy-policy",
   "/terms-of-service",
 ];
+const licenseFiles = [
+  "MIT-flag-icons.txt",
+  "MIT-react-stacked-center-carousel.txt",
+  "MIT-shadcn-phone-input.txt",
+  "MIT-shadcn.txt",
+  "OFL-CormorantGaramond.txt",
+  "OFL-YsabeauOffice.txt",
+];
 let browser;
 let paintingPath;
 let categoryPath;
@@ -30,6 +38,20 @@ async function readSitemap(name) {
   return [...(await response.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(
     ([, url]) => url,
   );
+}
+
+async function assertPublishedLicenses(origin) {
+  for (const filename of licenseFiles) {
+    const path = join("licenses", filename);
+    const source = await readFile(join("public", path));
+    const response = await fetch(`${origin}/licenses/${filename}`, {
+      redirect: "manual",
+    });
+    assert.equal(response.status, 200, path);
+    assert.match(response.headers.get("content-type") ?? "", /^text\/plain\b/);
+    const published = Buffer.from(await response.arrayBuffer());
+    assert.ok(published.equals(source), `Published notice differs: ${path}`);
+  }
 }
 
 async function assertHomepages(origin) {
@@ -119,6 +141,20 @@ before(async () => {
 after(async () => {
   await browser?.close();
 });
+
+test(
+  "nginx serves the full license texts copied into dist",
+  timeout,
+  async () => {
+    for (const filename of licenseFiles) {
+      const path = join("licenses", filename);
+      const source = await readFile(join("public", path));
+      const artifact = await readFile(join("dist", path));
+      assert.ok(artifact.equals(source), `Built notice differs: ${path}`);
+    }
+    await assertPublishedLicenses(site);
+  },
+);
 
 test(
   "nginx serves canonical and legacy pages directly with localized SEO and 404s",
@@ -626,6 +662,7 @@ test(
       ".js": "application/javascript",
       ".css": "text/css",
       ".svg": "image/svg+xml",
+      ".txt": "text/plain",
     };
     // Only serve files, directory index documents and the generic error page.
     // This deliberately provides no nginx language or path rules.
@@ -652,6 +689,7 @@ test(
     const plainSite = `http://127.0.0.1:${server.address().port}`;
     const context = await browser.newContext({ locale: "en-GB" });
     try {
+      await assertPublishedLicenses(plainSite);
       await assertHomepages(plainSite);
 
       const page = await context.newPage();

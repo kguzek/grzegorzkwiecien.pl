@@ -113,6 +113,7 @@ export async function fetchData<T extends z.ZodSchema>({
 
   const response = await fetch(`${API_URL}/items/${endpoint}?${params}`, {
     cache: "no-cache",
+    credentials: "omit",
     signal: signal ?? AbortSignal.timeout(15000),
   });
   if (!response.ok) {

@@ -12,7 +12,7 @@ import type { Locale } from "@/types";
 
 export { WEBSITE_URL };
 
-export async function getPages(locale: Locale) {
+async function getPages(locale: Locale) {
   const [sections, categories, paintings] = await Promise.all([
     getAboutSections({ locale }),
     getCategories({ locale }),

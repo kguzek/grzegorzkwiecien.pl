@@ -7,7 +7,7 @@ services:
       - ${VOLUME_PATH_PREFIX}/database:/var/lib/postgresql/data:Z
     environment:
       POSTGRES_USER: "directus"
-      POSTGRES_PASSWORD: "directus"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-directus}"
       POSTGRES_DB: "directus"
     healthcheck:
       test: ["CMD", "pg_isready", "--host=localhost", "--username=directus"]
@@ -51,7 +51,7 @@ services:
       DB_PORT: "5432"
       DB_DATABASE: "directus"
       DB_USER: "directus"
-      DB_PASSWORD: "directus"
+      DB_PASSWORD: "${DB_PASSWORD:-${POSTGRES_PASSWORD:-directus}}"
 
       CACHE_ENABLED: "true"
       CACHE_AUTO_PURGE: "true"

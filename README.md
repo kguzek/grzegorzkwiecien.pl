@@ -67,3 +67,20 @@ The inquiry link still prefills the contact form and form validation still
 runs. Submitting valid data shows a localized temporarily-unavailable
 message and records the Umami event `backend-action-unavailable` with
 `action: contact-form-submit`. No form values are sent or added to analytics. Umami excludes query parameters from pageview URLs.
+
+## License and rights
+
+The original website code is released under the MIT License; see
+[LICENSE](LICENSE).
+
+Copyright in the paintings, photographs and other images of Grzegorz
+Kwiecień's works—whether served by the CMS, shown on the website, included
+in this repository, or present in its history—belongs to Grzegorz Kwiecień.
+All rights reserved. No permission is granted to copy, redistribute, modify,
+or otherwise reuse those materials, in whole or in part, except to view the
+website or with the rights holder's prior written permission. The MIT license
+does not apply to them.
+
+This website was created at the request of Grzegorz Kwiecień. Social-media
+trademarks belong to their respective owners; see
+[Third-party notices](THIRD_PARTY_NOTICES.md).

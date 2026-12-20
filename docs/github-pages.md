@@ -18,7 +18,7 @@ branches and pull requests cannot deploy production through this workflow.
    This is a public build URL, not a credential. No CMS write token, mail key,
    deployment PAT, or other application secret is needed.
 4. Restrict the `github-pages` deployment environment to `main`. Merge the static
-   migration PR and inspect the **Deploy GitHub Pages** workflow. A failed build
+   migration PR and inspect the **CD** workflow. A failed build
    or artifact test prevents deployment; the previously deployed site remains.
 5. Once ready to move traffic, change the DNS record for
    `malarstwo.grzegorzkwiecien.pl` to a `CNAME` pointing to **kguzek.github.io**

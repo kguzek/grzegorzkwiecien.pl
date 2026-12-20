@@ -1,10 +1,19 @@
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import {
+  mkdir,
+  mkdtemp,
+  readFile,
+  rename,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { build } from "vite";
 
-const output = resolve("dist");
-const renderer = await mkdtemp(resolve(".prerender-"));
+const dist = resolve("dist");
+const staging = await mkdtemp(resolve(".prerender-"));
+const output = join(staging, "site");
+const renderer = join(staging, "renderer");
 
 try {
   await build({ build: { outDir: output } });
@@ -64,7 +73,11 @@ try {
     ),
   ]);
 
+  // Keep the previous artifact intact if a CMS request or prerender fails.
+  await rm(dist, { recursive: true, force: true });
+  await rename(output, dist);
+
   console.log(`Prerendered ${snapshots.length} localized pages into dist/.`);
 } finally {
-  await rm(renderer, { recursive: true, force: true });
+  await rm(staging, { recursive: true, force: true });
 }

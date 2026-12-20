@@ -30,7 +30,7 @@ export function trackUnavailableAction(action: "contact-form-submit") {
     void send();
   } else {
     document
-      .getElementById("umami")
+      .getElementById("umami-tracker")
       ?.addEventListener("load", () => void send(), {
         once: true,
       });

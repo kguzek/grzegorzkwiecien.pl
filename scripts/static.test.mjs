@@ -9,6 +9,12 @@ const timeout = { timeout: 30_000 };
 let browser;
 let paintingPath;
 
+async function fillContactDetails(page) {
+  await page.locator('input[name="name"]').fill("Temporary Test");
+  await page.locator('input[name="email"]').fill("example@example.com");
+  await page.locator('input[name="phone"]').fill("+48500100200");
+}
+
 before(async () => {
   const sitemap = await (await fetch(`${site}/server-sitemap.xml`)).text();
   paintingPath = sitemap.match(/\/en\/portfolio\/painting\/\d+/)?.[0];
@@ -171,9 +177,7 @@ test(
         const submit = page.locator('button[type="submit"]');
         await submit.click();
         assert.equal(await page.evaluate(() => window.events.length), 0);
-        await page.locator('input[name="name"]').fill("Temporary Test");
-        await page.locator('input[name="email"]').fill("example@example.com");
-        await page.locator('input[name="phone"]').fill("+48500100200");
+        await fillContactDetails(page);
         await submit.click();
         const notice =
           locale === "pl"
@@ -357,16 +361,21 @@ test(
 );
 
 test(
-  "Umami's real automatic pageview drops the contact URL's search parameters",
+  "Umami pageview and event URLs exclude the contact search parameters",
   timeout,
   async () => {
     const page = await browser.newPage();
     try {
       const autoPageview = Promise.withResolvers();
+      const unavailableEvent = Promise.withResolvers();
       await page.route("https://analytics.guzek.uk/api/send", async (route) => {
         const request = route.request();
-        if (request.method() === "POST")
-          autoPageview.resolve(request.postDataJSON().payload);
+        if (request.method() === "POST") {
+          const { payload } = request.postDataJSON();
+          if (!payload.name) autoPageview.resolve(payload);
+          if (payload.name === "backend-action-unavailable")
+            unavailableEvent.resolve(payload);
+        }
         await route.fulfill({
           headers: {
             "Access-Control-Allow-Origin": "*",
@@ -379,10 +388,21 @@ test(
       await page.goto(
         `${site}/en/contact?paintingId=42&paintingTitle=Do-not-track-this`,
       );
-      const payload = await autoPageview.promise;
-      const url = new URL(payload.url, site);
-      assert.equal(url.pathname, "/en/contact");
-      assert.equal(url.search, "");
+      await autoPageview.promise;
+      await fillContactDetails(page);
+      await page.locator('button[type="submit"]').click();
+      await page.getByText(/temporarily unavailable/).waitFor();
+      const tracked = await unavailableEvent.promise;
+      for (const payload of [await autoPageview.promise, tracked]) {
+        const url = new URL(payload.url, site);
+        assert.equal(url.pathname, "/en/contact");
+        assert.equal(url.search, "");
+      }
+      assert.deepEqual(tracked.data, {
+        action: "contact-form-submit",
+        locale: "en",
+        path: "/en/contact",
+      });
     } finally {
       await page.close();
     }
@@ -390,16 +410,23 @@ test(
 );
 
 test(
-  "invalid, throwing, and rejecting Umami trackers do not affect the form",
+  "absent, invalid, throwing, and rejecting Umami trackers do not affect the form",
   timeout,
   async () => {
-    for (const tracker of ["malformed", "throw", "reject", "delayedReject"]) {
+    for (const tracker of [
+      "absent",
+      "malformed",
+      "throw",
+      "reject",
+      "delayedReject",
+    ]) {
       const page = await browser.newPage();
       try {
         const errors = [];
         const release = Promise.withResolvers();
         page.on("pageerror", (error) => errors.push(error.message));
         await page.route(trackerURL, async (route) => {
+          if (tracker === "absent") return route.abort();
           if (tracker === "delayedReject") await release.promise;
           const implementation = {
             malformed: "true",
@@ -416,9 +443,7 @@ test(
         await page.goto(`${site}/en/contact`, {
           waitUntil: tracker === "delayedReject" ? "domcontentloaded" : "load",
         });
-        await page.locator('input[name="name"]').fill("Temporary Test");
-        await page.locator('input[name="email"]').fill("example@example.com");
-        await page.locator('input[name="phone"]').fill("+48500100200");
+        await fillContactDetails(page);
         await page
           .locator('textarea[name="content"]')
           .fill("A valid contact form test message.");
